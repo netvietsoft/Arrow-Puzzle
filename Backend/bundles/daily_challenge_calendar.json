@@ -1,0 +1,251 @@
+{
+  "bundleId": "nextai_daily_challenge_calendar_2026",
+  "year": 2026,
+  "month": 10,
+  "monthName": "October 2026",
+  "cupMilestones": [
+    {
+      "completedDays": 5,
+      "tier": "Bronze Cup",
+      "rewardCoins": 250,
+      "rewardHint": 1
+    },
+    {
+      "completedDays": 15,
+      "tier": "Silver Cup",
+      "rewardCoins": 750,
+      "rewardEraser": 2
+    },
+    {
+      "completedDays": 25,
+      "tier": "Gold Cup",
+      "rewardCoins": 1500,
+      "rewardWand": 2
+    },
+    {
+      "completedDays": 31,
+      "tier": "Diamond Grand Cup",
+      "rewardCoins": 3500,
+      "rewardAllBoosters": 3
+    }
+  ],
+  "days": [
+    {
+      "dayOfMonth": 1,
+      "levelNumber": 1,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 2,
+      "levelNumber": 18,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 3,
+      "levelNumber": 35,
+      "difficulty": "Medium",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 4,
+      "levelNumber": 52,
+      "difficulty": "Hard",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 5,
+      "levelNumber": 69,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 6,
+      "levelNumber": 86,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 7,
+      "levelNumber": 103,
+      "difficulty": "Medium",
+      "starReward": 3,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 8,
+      "levelNumber": 120,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 9,
+      "levelNumber": 137,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 10,
+      "levelNumber": 154,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 11,
+      "levelNumber": 171,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 12,
+      "levelNumber": 188,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 13,
+      "levelNumber": 205,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 14,
+      "levelNumber": 222,
+      "difficulty": "Easy",
+      "starReward": 3,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 15,
+      "levelNumber": 239,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 16,
+      "levelNumber": 256,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 17,
+      "levelNumber": 273,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 18,
+      "levelNumber": 290,
+      "difficulty": "Medium",
+      "starReward": 1,
+      "completedByDefault": true
+    },
+    {
+      "dayOfMonth": 19,
+      "levelNumber": 307,
+      "difficulty": "Medium",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 20,
+      "levelNumber": 324,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 21,
+      "levelNumber": 341,
+      "difficulty": "Easy",
+      "starReward": 3,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 22,
+      "levelNumber": 358,
+      "difficulty": "Hard",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 23,
+      "levelNumber": 375,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 24,
+      "levelNumber": 392,
+      "difficulty": "Expert",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 25,
+      "levelNumber": 409,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 26,
+      "levelNumber": 426,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 27,
+      "levelNumber": 443,
+      "difficulty": "Easy",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 28,
+      "levelNumber": 460,
+      "difficulty": "Easy",
+      "starReward": 3,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 29,
+      "levelNumber": 477,
+      "difficulty": "Medium",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 30,
+      "levelNumber": 494,
+      "difficulty": "Medium",
+      "starReward": 1,
+      "completedByDefault": false
+    },
+    {
+      "dayOfMonth": 31,
+      "levelNumber": 511,
+      "difficulty": "Medium",
+      "starReward": 1,
+      "completedByDefault": false
+    }
+  ]
+}

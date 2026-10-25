@@ -1,0 +1,10 @@
+{
+  "moduleId": "dice_expedition",
+  "folder": "08_liveops_map_simple_dice",
+  "title": "Crystal Caverns Dice Expedition",
+  "category": "LiveOps Board Metagame",
+  "description": "Earn Dice Tokens by clearing arrows and roll across the 35-tile isometric board to unlock Milestone Chests.",
+  "bundledLevelsCount": 25,
+  "totalAvailableInPack": 35,
+  "webPortalUrl": "../../WebGame/index.html?mode=dice_expedition"
+}

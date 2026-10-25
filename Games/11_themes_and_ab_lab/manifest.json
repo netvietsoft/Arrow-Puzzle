@@ -1,0 +1,10 @@
+{
+  "moduleId": "ab_lab",
+  "folder": "11_themes_and_ab_lab",
+  "title": "954 A/B Levels & Mesh Renderer Lab",
+  "category": "A/B Pack & Visual Customizer",
+  "description": "Play all 954 levels from ab_levels2_data_new.dat while live-tuning arrow thickness, bezier corner rounding, arrowhead chevrons, and color palettes.",
+  "bundledLevelsCount": 50,
+  "totalAvailableInPack": 954,
+  "webPortalUrl": "../../WebGame/index.html?mode=ab_lab"
+}

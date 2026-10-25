@@ -1,0 +1,39 @@
+{
+  "bundleId": "nextai_liveops_postcard_album_v2",
+  "eventId": "ev_postcard_alpine_s2",
+  "title": "Alpine Horizon Postcard Studio",
+  "stages": [
+    {
+      "stageNumber": 1,
+      "title": "Emerald Valley Dawn",
+      "requiredStickers": 6,
+      "rewardCoins": 300,
+      "rewardItem": "Hint x2",
+      "paletteUnlock": "palette_emerald_dawn"
+    },
+    {
+      "stageNumber": 2,
+      "title": "Golden Summit Reflections",
+      "requiredStickers": 6,
+      "rewardCoins": 600,
+      "rewardItem": "Eraser x2",
+      "paletteUnlock": "palette_golden_summit"
+    },
+    {
+      "stageNumber": 3,
+      "title": "Aurora Borealis Express",
+      "requiredStickers": 6,
+      "rewardCoins": 1000,
+      "rewardItem": "Magic Wand x2",
+      "paletteUnlock": "palette_aurora_express"
+    },
+    {
+      "stageNumber": 4,
+      "title": "Celestial Observatory Grand Finale",
+      "requiredStickers": 6,
+      "rewardCoins": 2500,
+      "rewardItem": "Grand Frame + Infinite Hearts 2h",
+      "paletteUnlock": "palette_celestial_grand"
+    }
+  ]
+}

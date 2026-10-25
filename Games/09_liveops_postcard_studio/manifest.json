@@ -1,0 +1,10 @@
+{
+  "moduleId": "postcard_studio",
+  "folder": "09_liveops_postcard_studio",
+  "title": "Alpine Horizon Postcard Studio",
+  "category": "LiveOps Collection Metagame",
+  "description": "Collect seasonal sticker fragments from Key Arrows to assemble 4 multi-layered illustrated postcards.",
+  "bundledLevelsCount": 25,
+  "totalAvailableInPack": 24,
+  "webPortalUrl": "../../WebGame/index.html?mode=postcard_studio"
+}

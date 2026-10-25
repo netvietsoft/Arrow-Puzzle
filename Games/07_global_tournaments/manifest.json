@@ -1,0 +1,10 @@
+{
+  "moduleId": "tournaments",
+  "folder": "07_global_tournaments",
+  "title": "Global Star Rush Tournaments",
+  "category": "Competitive Leaderboard Mode",
+  "description": "50-player Sapphire Division bracket where fast, mistake-free arrow clears earn Star Multipliers.",
+  "bundledLevelsCount": 30,
+  "totalAvailableInPack": 200,
+  "webPortalUrl": "../../WebGame/index.html?mode=tournaments"
+}

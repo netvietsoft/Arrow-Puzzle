@@ -1,0 +1,10 @@
+{
+  "moduleId": "awards_hall",
+  "folder": "10_awards_trophy_hall",
+  "title": "Awards & Spatial IQ Hall",
+  "category": "Progression & Mastery Showcase",
+  "description": "Interactive Trophy Room tracking 8 milestone achievements and real-time Spatial IQ rating evolution.",
+  "bundledLevelsCount": 20,
+  "totalAvailableInPack": 100,
+  "webPortalUrl": "../../WebGame/index.html?mode=awards_hall"
+}

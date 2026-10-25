@@ -1,0 +1,91 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.nextai.technology.arrowpuzzle'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.nextai.technology.arrowpuzzle"
+        minSdk 24
+        targetSdk 36
+        versionCode 11100060
+        versionName "1.11.0"
+
+        // Official Google AdMob Test IDs (Requirement #3)
+        buildConfigField "String", "ADMOB_TEST_APP_ID", "\"ca-app-pub-3940256099942544~3347511713\""
+        buildConfigField "String", "ADMOB_TEST_BANNER_ID", "\"ca-app-pub-3940256099942544/6300978111\""
+        buildConfigField "String", "ADMOB_TEST_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\""
+        buildConfigField "String", "ADMOB_TEST_NATIVE_ID", "\"ca-app-pub-3940256099942544/2247696110\""
+        buildConfigField "String", "ADMOB_TEST_REWARDED_ID", "\"ca-app-pub-3940256099942544/5224354917\""
+
+        // Internal NextAI Backend & HMAC Configuration
+        buildConfigField "String", "NEXTAI_DEFAULT_BACKEND_URL", "\"http://127.0.0.1:3480\""
+        buildConfigField "String", "NEXTAI_HMAC_SECRET", "\"nextai-arrow-puzzle-hmac-v2-key-2026\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            debuggable true
+        }
+    }
+
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.14'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    aaptOptions {
+        noCompress "dat", "fsb", "wav", "json", "bin"
+    }
+
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-common:1.9.24'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.20'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.20'
+        force 'com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava'
+    }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2024.06.00')
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.4'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.8.4'
+    implementation 'androidx.activity:activity-compose:1.9.1'
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3:1.2.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    testImplementation 'junit:junit:4.13.2'
+}

@@ -1,0 +1,54 @@
+{
+  "defaultLocale": "en",
+  "supportedLocales": [
+    "en",
+    "vi",
+    "ja",
+    "ko",
+    "de",
+    "fr",
+    "es"
+  ],
+  "strings": {
+    "en": {
+      "app_title": "Arrow Puzzle: NextAI Edition",
+      "tab_home": "Campaign",
+      "tab_daily": "Daily",
+      "tab_tournament": "Tournaments",
+      "tab_events": "Events",
+      "tab_shop": "Store & Lab",
+      "booster_hint": "Hint",
+      "booster_eraser": "Eraser",
+      "booster_wand": "Magic Wand",
+      "booster_grid": "Grid Lines",
+      "iq_title": "Spatial IQ Rating",
+      "lives_label": "Hearts",
+      "streak_label": "Win Streak",
+      "victory_praise_1": "Brilliant Solve!",
+      "victory_praise_2": "Eagle Eye Precision!",
+      "victory_praise_3": "Grandmaster Pathfinding!",
+      "out_of_lives_title": "Out of Hearts!",
+      "out_of_lives_desc": "Watch a brief test ad or spend 150 Coins to restore +1 Heart and keep your streak alive."
+    },
+    "vi": {
+      "app_title": "Giải Đố Mũi Tên: NextAI",
+      "tab_home": "Chiến Dịch",
+      "tab_daily": "Hàng Ngày",
+      "tab_tournament": "Giải Đấu",
+      "tab_events": "Sự Kiện",
+      "tab_shop": "Cửa Hàng",
+      "booster_hint": "Gợi Ý",
+      "booster_eraser": "Xóa Mũi Tên",
+      "booster_wand": "Đũa Thần",
+      "booster_grid": "Lưới Tọa Độ",
+      "iq_title": "Chỉ Số IQ Không Gian",
+      "lives_label": "Tim",
+      "streak_label": "Chuỗi Thắng",
+      "victory_praise_1": "Xuất Sắc!",
+      "victory_praise_2": "Tầm Nhìn Đại Bàng!",
+      "victory_praise_3": "Bậc Thầy Giải Đố!",
+      "out_of_lives_title": "Hết Tim Rồi!",
+      "out_of_lives_desc": "Xem quảng cáo thử nghiệm hoặc dùng 150 Xu để hồi ngay +1 Tim."
+    }
+  }
+}

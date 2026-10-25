@@ -1,0 +1,10 @@
+{
+  "moduleId": "daily_challenge",
+  "folder": "06_daily_challenge_calendar",
+  "title": "Daily Challenge Calendar & Cups",
+  "category": "Monthly Calendar Mode",
+  "description": "31 curated daily boards per month with Bronze, Silver, Gold, and Diamond Trophy Cups.",
+  "bundledLevelsCount": 31,
+  "totalAvailableInPack": 365,
+  "webPortalUrl": "../../WebGame/index.html?mode=daily_challenge"
+}

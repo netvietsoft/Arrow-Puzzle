@@ -1,0 +1,10 @@
+{
+  "moduleId": "binded_arrows",
+  "folder": "04_binded_arrows_twin",
+  "title": "Binded Arrows Twin Sync",
+  "category": "Synchronized Pair Mode",
+  "description": "Linked arrow pairs (BindedArrowLink) move simultaneously when tapped—both trajectories must be unblocked for the pair to escape.",
+  "bundledLevelsCount": 30,
+  "totalAvailableInPack": 150,
+  "webPortalUrl": "../../WebGame/index.html?mode=binded_arrows"
+}

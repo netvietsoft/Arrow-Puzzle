@@ -1,0 +1,14 @@
+project:
+  name: "Arrow Puzzle: NextAI Edition"
+  package_id: "com.nextai.technology.arrowpuzzle"
+  version: "1.11.0"
+  standard: "V2.1.2-Design-Gated"
+stack:
+  android: "Kotlin 1.9.24 + Jetpack Compose BOM 2024.06.00 + AGP 8.4.2 + Gradle 8.9 + JDK 17"
+  backend: "TypeScript 5.4 + Node.js v20.20.2 + SQLite 3 (OLTP + OLAP)"
+  webgame: "HTML5 Canvas 2D Procedural Mesh + ES2022"
+gates:
+  brand_sanitization: "PASSED (0 legacy vendor matches)"
+  admob_test_ids: "PASSED (Google Official Test IDs)"
+  backend_tests: "PASSED (7/7 integration test groups)"
+  android_build_and_tests: "PASSED (:apps:android:testDebugUnitTest + :apps:android:assembleDebug)"

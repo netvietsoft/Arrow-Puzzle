@@ -1,0 +1,3 @@
+budget:
+  max_context_tokens: 200000
+  compaction_strategy: "read_targeted_slices_and_summary_ledgers"

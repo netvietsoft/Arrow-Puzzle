@@ -1,0 +1,15 @@
+{
+  "generator": "NextAI Level Extractor v2.1",
+  "mainPackVersion": 10503,
+  "mainLevelCount": 1055,
+  "abPackVersion": 10501,
+  "abLevelCount": 954,
+  "difficultyDistribution": {
+    "Easy": 692,
+    "Medium": 252,
+    "Hard": 74,
+    "Expert": 37
+  },
+  "sequenceSampleMain": [],
+  "sequenceSampleAb": []
+}

@@ -1,0 +1,287 @@
+{
+  "updatedAt": "2026-10-25T09:50:33.508Z",
+  "players": [
+    {
+      "playerId": "usr_local_hero",
+      "displayName": "You (NextAI Pro)",
+      "countryCode": "VN",
+      "currentLevel": 42,
+      "abPackVariant": "main_1055",
+      "coins": 3600,
+      "hearts": 3,
+      "maxHearts": 3,
+      "spatialIq": 128,
+      "winStreak": 6,
+      "tournamentStars": 1280,
+      "diceTokens": 25,
+      "diceTileIndex": 12,
+      "postcardStickers": 14,
+      "boosterHint": 5,
+      "boosterEraser": 4,
+      "boosterWand": 3,
+      "noAdsEntitled": false,
+      "updatedAt": "2026-10-25T09:50:33.495Z"
+    },
+    {
+      "playerId": "usr_bot_01",
+      "displayName": "Elena_Vortex",
+      "countryCode": "DE",
+      "currentLevel": 318,
+      "abPackVariant": "main_1055",
+      "coins": 14200,
+      "hearts": 3,
+      "maxHearts": 3,
+      "spatialIq": 164,
+      "winStreak": 19,
+      "tournamentStars": 1420,
+      "diceTokens": 80,
+      "diceTileIndex": 28,
+      "postcardStickers": 24,
+      "boosterHint": 12,
+      "boosterEraser": 9,
+      "boosterWand": 8,
+      "noAdsEntitled": true,
+      "updatedAt": "2026-10-25T09:50:33.416Z"
+    },
+    {
+      "playerId": "usr_bot_02",
+      "displayName": "Kenji_Solver",
+      "countryCode": "JP",
+      "currentLevel": 275,
+      "abPackVariant": "new_954",
+      "coins": 9850,
+      "hearts": 3,
+      "maxHearts": 3,
+      "spatialIq": 158,
+      "winStreak": 14,
+      "tournamentStars": 1315,
+      "diceTokens": 50,
+      "diceTileIndex": 21,
+      "postcardStickers": 20,
+      "boosterHint": 8,
+      "boosterEraser": 7,
+      "boosterWand": 6,
+      "noAdsEntitled": true,
+      "updatedAt": "2026-10-25T09:50:33.416Z"
+    }
+  ],
+  "abExperiments": [
+    {
+      "experimentKey": "ab_levels2",
+      "activeVariant": "new",
+      "variants": [
+        "control_1055",
+        "new"
+      ],
+      "allocationPct": 50,
+      "description": "Switches between arrowsdata.dat (1,055 levels) and ab_levels2_data_new.dat (954 levels)"
+    },
+    {
+      "experimentKey": "ab_arrow_thickness_new",
+      "activeVariant": "thick_v2",
+      "variants": [
+        "standard",
+        "thick_v2",
+        "ultra_bold"
+      ],
+      "allocationPct": 100,
+      "description": "Controls procedural mesh stroke width ratio relative to grid cell"
+    },
+    {
+      "experimentKey": "ab_arrow_tip_new",
+      "activeVariant": "sleek_chevron",
+      "variants": [
+        "classic_triangle",
+        "sleek_chevron",
+        "diamond_head"
+      ],
+      "allocationPct": 100,
+      "description": "Controls procedural arrowhead geometry"
+    },
+    {
+      "experimentKey": "ab_arrow_rounding_new",
+      "activeVariant": "smooth_bezier",
+      "variants": [
+        "sharp_90",
+        "smooth_bezier",
+        "high_arc"
+      ],
+      "allocationPct": 100,
+      "description": "Controls quadratic bezier corner radius on 90-degree bends"
+    },
+    {
+      "experimentKey": "ab_color_palettes",
+      "activeVariant": "palette_nextai_vibrant",
+      "variants": [
+        "palette_nextai_vibrant",
+        "palette_cyber_neon",
+        "palette_nordic_minimal",
+        "palette_sunset_gold"
+      ],
+      "allocationPct": 100,
+      "description": "Controls high-contrast arrow mesh color palette"
+    },
+    {
+      "experimentKey": "ab_eagle_eye",
+      "activeVariant": "enabled",
+      "variants": [
+        "disabled",
+        "enabled"
+      ],
+      "allocationPct": 100,
+      "description": "Enables Eagle Eye blocker raycast preview and praise callouts"
+    },
+    {
+      "experimentKey": "ab_autoplay",
+      "activeVariant": "enabled",
+      "variants": [
+        "disabled",
+        "enabled"
+      ],
+      "allocationPct": 100,
+      "description": "Triggers AutoFinishController cascade when <= 3 unblocked arrows remain"
+    },
+    {
+      "experimentKey": "ab_boosters",
+      "activeVariant": "all_4_boosters",
+      "variants": [
+        "hint_only",
+        "all_4_boosters"
+      ],
+      "allocationPct": 100,
+      "description": "Enables Hint, Eraser, Magic Wand, and Grid Toggle dock"
+    },
+    {
+      "experimentKey": "ab_zoom_out_between_2_15",
+      "activeVariant": "enabled",
+      "variants": [
+        "disabled",
+        "enabled"
+      ],
+      "allocationPct": 100,
+      "description": "Smooth camera zoom-out framing on boards larger than 10x10"
+    },
+    {
+      "experimentKey": "ab_lives_gen",
+      "activeVariant": "regen_15m_max3",
+      "variants": [
+        "regen_30m_max3",
+        "regen_15m_max3",
+        "regen_10m_max5"
+      ],
+      "allocationPct": 100,
+      "description": "Heart regeneration timer and maximum capacity"
+    },
+    {
+      "experimentKey": "ab_iq_score",
+      "activeVariant": "enabled",
+      "variants": [
+        "disabled",
+        "enabled"
+      ],
+      "allocationPct": 100,
+      "description": "Displays real-time Spatial IQ rating on HUD and Victory modal"
+    },
+    {
+      "experimentKey": "ab_victory_dance",
+      "activeVariant": "confetti_ripple",
+      "variants": [
+        "minimal",
+        "confetti_ripple"
+      ],
+      "allocationPct": 100,
+      "description": "Plays solved dot matrix ripple wave and celebratory fanfare"
+    }
+  ],
+  "iapReceipts": [
+    {
+      "receiptId": "rcpt_nextai_0001",
+      "playerId": "usr_bot_01",
+      "skuId": "com.nextai.technology.arrowpuzzle.bundle_vip",
+      "purchaseToken": "tok_nextai_vip_99182",
+      "priceUsd": 19.99,
+      "status": "VERIFIED",
+      "verifiedAt": "2026-10-24T14:20:00Z"
+    },
+    {
+      "receiptId": "rcpt_nextai_0002",
+      "playerId": "usr_local_hero",
+      "skuId": "com.nextai.technology.arrowpuzzle.starter_pack",
+      "purchaseToken": "tok_nextai_start_10042",
+      "priceUsd": 0.99,
+      "status": "VERIFIED",
+      "verifiedAt": "2026-10-25T09:15:00Z"
+    },
+    {
+      "receiptId": "rcpt_nextai_1792921833495",
+      "playerId": "usr_local_hero",
+      "skuId": "com.nextai.technology.arrowpuzzle.coins_1000",
+      "purchaseToken": "tok_test_9911",
+      "priceUsd": 1.99,
+      "status": "VERIFIED",
+      "verifiedAt": "2026-10-25T09:50:33.495Z"
+    }
+  ],
+  "telemetryEvents": [
+    {
+      "eventId": 1,
+      "playerId": "usr_local_hero",
+      "eventName": "level_complete",
+      "levelNumber": 42,
+      "packType": "main_1055",
+      "durationMs": 28400,
+      "mistakesCount": 0,
+      "payload": {
+        "iqAfter": 130
+      },
+      "createdAt": "2026-10-25T09:50:33.491Z"
+    }
+  ],
+  "olapMetrics": [
+    {
+      "metricDate": "2026-10-23",
+      "dau": 1685,
+      "newInstalls": 410,
+      "d1RetentionPct": 52,
+      "d7RetentionPct": 23.9,
+      "levelsAttempted": 12100,
+      "levelsCompleted": 10250,
+      "avgSpatialIq": 124.5,
+      "adImpressionsBanner": 33700,
+      "adImpressionsInterstitial": 3790,
+      "adImpressionsRewarded": 2490,
+      "simulatedAdRevenueUsd": 110.15,
+      "iapRevenueUsd": 89.9
+    },
+    {
+      "metricDate": "2026-10-24",
+      "dau": 1790,
+      "newInstalls": 450,
+      "d1RetentionPct": 53.1,
+      "d7RetentionPct": 24.5,
+      "levelsAttempted": 13050,
+      "levelsCompleted": 11120,
+      "avgSpatialIq": 125.2,
+      "adImpressionsBanner": 35800,
+      "adImpressionsInterstitial": 4020,
+      "adImpressionsRewarded": 2680,
+      "simulatedAdRevenueUsd": 118.6,
+      "iapRevenueUsd": 104.7
+    },
+    {
+      "metricDate": "2026-10-25",
+      "dau": 1860,
+      "newInstalls": 475,
+      "d1RetentionPct": 53.8,
+      "d7RetentionPct": 25.1,
+      "levelsAttempted": 13680,
+      "levelsCompleted": 11740,
+      "avgSpatialIq": 126,
+      "adImpressionsBanner": 37200,
+      "adImpressionsInterstitial": 4190,
+      "adImpressionsRewarded": 2850,
+      "simulatedAdRevenueUsd": 125.4,
+      "iapRevenueUsd": 118.85
+    }
+  ]
+}

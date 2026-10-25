@@ -1,0 +1,10 @@
+{
+  "moduleId": "portals",
+  "folder": "02_portals_maze",
+  "title": "Quantum Portals Maze",
+  "category": "Spatial Teleportation Mode",
+  "description": "Arrows entering Portal_In teleport instantaneously to Portal_Out and continue raycasting along their exit vector.",
+  "bundledLevelsCount": 30,
+  "totalAvailableInPack": 150,
+  "webPortalUrl": "../../WebGame/index.html?mode=portals"
+}

@@ -1,0 +1,10 @@
+{
+  "moduleId": "two_sided",
+  "folder": "05_two_sided_arrows",
+  "title": "Two-Sided Split Arrows",
+  "category": "Bidirectional Split Mode",
+  "description": "Dual-headed arrows split from their midpoint and exit along opposite vectors simultaneously.",
+  "bundledLevelsCount": 30,
+  "totalAvailableInPack": 120,
+  "webPortalUrl": "../../WebGame/index.html?mode=two_sided"
+}

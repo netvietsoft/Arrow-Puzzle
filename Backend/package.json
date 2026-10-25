@@ -1,0 +1,28 @@
+{
+  "name": "@nextai.technology/arrowpuzzle-backend",
+  "version": "1.11.0",
+  "description": "NextAI Arrow Puzzle Internal REST API, LiveOps Coordinator, Store Receipt Validator, On-Demand Level & Bundle Server, Web CMS & OLAP Analytics Backend",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "node dist/server.js",
+    "test": "node dist/tests/backend.test.js",
+    "db:init": "E:\\Decompiler\\tools\\sqlite\\sqlite3.exe database/nextai_arrow_puzzle.db < database/schema_and_seed.sql"
+  },
+  "keywords": [
+    "next",
+    "nextai",
+    "next.ai",
+    "nextai.solution",
+    "nextai.technology",
+    "nextai.global",
+    "arrowpuzzle"
+  ],
+  "author": "NextAI Technology <engineering@nextai.technology>",
+  "license": "PROPRIETARY",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

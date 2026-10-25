@@ -1,0 +1,10 @@
+{
+  "service": "NextAI Arrow Puzzle Internal Backend",
+  "packageId": "com.nextai.technology.arrowpuzzle",
+  "port": 3480,
+  "portRangeConstraint": "1000-10000",
+  "baseUrl": "http://127.0.0.1:3480",
+  "cmsUrl": "http://127.0.0.1:3480/cms",
+  "webGameUrl": "http://127.0.0.1:3480/webgame/index.html",
+  "startedAt": "2026-10-25T09:50:41.470Z"
+}

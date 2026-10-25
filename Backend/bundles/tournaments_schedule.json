@@ -1,0 +1,141 @@
+{
+  "bundleId": "nextai_tournaments_star_rush_v2",
+  "tournamentId": "tour_star_rush_weekly_19",
+  "title": "Grandmaster Star Rush League",
+  "leagueName": "Sapphire Division",
+  "durationHours": 72,
+  "rewardTiers": [
+    {
+      "rankRange": "1",
+      "rewardCoins": 5000,
+      "rewardBoosters": {
+        "hint": 5,
+        "eraser": 5,
+        "wand": 5
+      },
+      "badge": "Crown_Gold"
+    },
+    {
+      "rankRange": "2",
+      "rewardCoins": 3000,
+      "rewardBoosters": {
+        "hint": 3,
+        "eraser": 3,
+        "wand": 3
+      },
+      "badge": "Crown_Silver"
+    },
+    {
+      "rankRange": "3",
+      "rewardCoins": 1500,
+      "rewardBoosters": {
+        "hint": 2,
+        "eraser": 2,
+        "wand": 2
+      },
+      "badge": "Crown_Bronze"
+    },
+    {
+      "rankRange": "4-10",
+      "rewardCoins": 600,
+      "rewardBoosters": {
+        "hint": 1,
+        "eraser": 1,
+        "wand": 1
+      },
+      "badge": "Star_Elite"
+    },
+    {
+      "rankRange": "11-25",
+      "rewardCoins": 250,
+      "rewardBoosters": {
+        "hint": 1,
+        "eraser": 0,
+        "wand": 0
+      },
+      "badge": "Star_Participant"
+    }
+  ],
+  "standings": [
+    {
+      "rank": 1,
+      "playerId": "usr_bot_01",
+      "displayName": "Elena_Vortex",
+      "avatar": "avatar_crown",
+      "score": 1420,
+      "country": "DE"
+    },
+    {
+      "rank": 2,
+      "playerId": "usr_bot_02",
+      "displayName": "Kenji_Solver",
+      "avatar": "avatar_samurai",
+      "score": 1315,
+      "country": "JP"
+    },
+    {
+      "rank": 3,
+      "playerId": "usr_local_hero",
+      "displayName": "You (NextAI Pro)",
+      "avatar": "avatar_nextai",
+      "score": 1280,
+      "country": "VN"
+    },
+    {
+      "rank": 4,
+      "playerId": "usr_bot_03",
+      "displayName": "Sophia_Grid",
+      "avatar": "avatar_owl",
+      "score": 1190,
+      "country": "FR"
+    },
+    {
+      "rank": 5,
+      "playerId": "usr_bot_04",
+      "displayName": "Marcus_Arrow",
+      "avatar": "avatar_falcon",
+      "score": 1110,
+      "country": "US"
+    },
+    {
+      "rank": 6,
+      "playerId": "usr_bot_05",
+      "displayName": "MinSeo_Logic",
+      "avatar": "avatar_star",
+      "score": 985,
+      "country": "KR"
+    },
+    {
+      "rank": 7,
+      "playerId": "usr_bot_06",
+      "displayName": "Liam_Path",
+      "avatar": "avatar_compass",
+      "score": 910,
+      "country": "GB"
+    },
+    {
+      "rank": 8,
+      "playerId": "usr_bot_07",
+      "displayName": "Chloe_Zen",
+      "avatar": "avatar_lotus",
+      "score": 845,
+      "country": "CA"
+    },
+    {
+      "rank": 9,
+      "playerId": "usr_bot_08",
+      "displayName": "Mateo_Quick",
+      "avatar": "avatar_bolt",
+      "score": 790,
+      "country": "ES"
+    },
+    {
+      "rank": 10,
+      "playerId": "usr_bot_09",
+      "displayName": "Ananya_Mind",
+      "avatar": "avatar_prism",
+      "score": 740,
+      "country": "IN"
+    }
+  ]
+}

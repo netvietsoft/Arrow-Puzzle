@@ -1,0 +1,10 @@
+# Build & Runtime Artifacts
+.gradle/
+build/
+apps/android/build/
+Backend/node_modules/
+*.iml
+.idea/
+local.properties
+.DS_Store
+*.log

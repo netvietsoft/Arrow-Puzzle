@@ -1,0 +1,10 @@
+{
+  "moduleId": "stop_points",
+  "folder": "03_stop_points_relay",
+  "title": "StopPoints Relay Checkpoints",
+  "category": "Two-Phase Tactical Mode",
+  "description": "Arrows advance to intermediate StopPoint anchors on first tap and require a second clear-path tap to exit the board.",
+  "bundledLevelsCount": 30,
+  "totalAvailableInPack": 150,
+  "webPortalUrl": "../../WebGame/index.html?mode=stop_points"
+}

@@ -1,0 +1,113 @@
+openapi: 3.0.3
+info:
+  title: NextAI Arrow Puzzle Internal Backend API
+  version: 1.11.0
+  description: Replaces all 20 external endpoints for com.nextai.technology.arrowpuzzle
+paths:
+  /health:
+    get:
+      summary: Health check and active level/player counts
+      responses:
+        '200':
+          description: OK
+  /api/v2/init:
+    get:
+      summary: Remote config initialization, Google AdMob Test IDs, and 12 A/B experiments
+      responses:
+        '200':
+          description: OK
+  /api/v1/personalization:
+    get:
+      summary: Player segment & adaptive pacing configuration
+      responses:
+        '200':
+          description: OK
+  /api/v1/telemetry/track:
+    post:
+      summary: Single telemetry event ingestion (HMAC NextAI-Signature verified)
+      responses:
+        '200':
+          description: OK
+  /api/v1/telemetry/pack:
+    post:
+      summary: Batched telemetry event ingestion
+      responses:
+        '200':
+          description: OK
+  /api/v1/bib/events:
+    post:
+      summary: Behavioural & Spatial IQ progression ingestion
+      responses:
+        '200':
+          description: OK
+  /api/v1/store/validator:
+    post:
+      summary: Server-side receipt verification for 16 NextAI IAP SKUs
+      responses:
+        '200':
+          description: VERIFIED
+  /api/v2/liveops/coord:
+    get:
+      summary: Active LiveOps events schedule (Dice Expedition, Postcard Studio, Star Rush)
+      responses:
+        '200':
+          description: OK
+  /api/v2/liveops/event_core:
+    get:
+      summary: Full configuration bundles for MapSimple Dice and Postcard Album
+      responses:
+        '200':
+          description: OK
+  /api/v2/liveops/dice/roll:
+    post:
+      summary: Server-validated dice roll on 35-tile Crystal Caverns board
+      responses:
+        '200':
+          description: OK
+  /api/v2/awards:
+    get:
+      summary: Trophy Hall achievements catalog
+      responses:
+        '200':
+          description: OK
+  /api/v1/tournaments:
+    get:
+      summary: 50-player Sapphire Division Star Rush leaderboard
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Submit tournament stars earned
+      responses:
+        '200':
+          description: OK
+  /api/v1/daily-challenge:
+    get:
+      summary: 31-day monthly Daily Challenge calendar & Trophy Cups
+      responses:
+        '200':
+          description: OK
+  /api/v1/rcs/levels:
+    get:
+      summary: Remote level overrides & seasonal packs
+      responses:
+        '200':
+          description: OK
+  /api/v2/cross-promo/config:
+    get:
+      summary: Internal NextAI portfolio cross-promotion campaigns
+      responses:
+        '200':
+          description: OK
+  /api/v1/consent:
+    get:
+      summary: Privacy & GDPR/CCPA consent policy status
+      responses:
+        '200':
+          description: OK
+  /api/v1/olap/summary:
+    get:
+      summary: Real-time OLAP analytical metrics (DAU, D1/D7 retention, Spatial IQ, revenue)
+      responses:
+        '200':
+          description: OK

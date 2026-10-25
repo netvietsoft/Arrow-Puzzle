@@ -1,0 +1,10 @@
+{
+  "moduleId": "campaign",
+  "folder": "01_core_campaign_1055",
+  "title": "Core Campaign (1,055 Levels)",
+  "category": "Core Logic Puzzle",
+  "description": "The complete 1,055-level campaign extracted from arrowsdata.dat with multi-segment curved arrows, heart economy, win streaks, and Spatial IQ progression.",
+  "bundledLevelsCount": 50,
+  "totalAvailableInPack": 1055,
+  "webPortalUrl": "../../WebGame/index.html?mode=campaign"
+}

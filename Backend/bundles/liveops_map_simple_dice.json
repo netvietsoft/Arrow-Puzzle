@@ -1,0 +1,221 @@
+{
+  "bundleId": "nextai_liveops_map_simple_dice_v2",
+  "eventId": "ev_dice_expedition_s4",
+  "title": "Crystal Caverns Dice Expedition",
+  "seasonNumber": 4,
+  "boardSize": 35,
+  "tokenPerArrowCleared": 1,
+  "tokensPerDiceRoll": 10,
+  "tiles": [
+    {
+      "tileIndex": 0,
+      "tileType": "START",
+      "rewardCoins": 500,
+      "rewardBooster": "eraser_x2"
+    },
+    {
+      "tileIndex": 1,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 2,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 3,
+      "tileType": "COIN_POCKET",
+      "rewardCoins": 75,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 4,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 5,
+      "tileType": "BOOSTER_CRATE",
+      "rewardCoins": 20,
+      "rewardBooster": "hint_x1"
+    },
+    {
+      "tileIndex": 6,
+      "tileType": "COIN_POCKET",
+      "rewardCoins": 75,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 7,
+      "tileType": "MILESTONE_CHEST",
+      "rewardCoins": 500,
+      "rewardBooster": "eraser_x2"
+    },
+    {
+      "tileIndex": 8,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 9,
+      "tileType": "COIN_POCKET",
+      "rewardCoins": 75,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 10,
+      "tileType": "BOOSTER_CRATE",
+      "rewardCoins": 20,
+      "rewardBooster": "hint_x1"
+    },
+    {
+      "tileIndex": 11,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 12,
+      "tileType": "COIN_POCKET",
+      "rewardCoins": 75,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 13,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 14,
+      "tileType": "MILESTONE_CHEST",
+      "rewardCoins": 500,
+      "rewardBooster": "eraser_x2"
+    },
+    {
+      "tileIndex": 15,
+      "tileType": "BOOSTER_CRATE",
+      "rewardCoins": 75,
+      "rewardBooster": "hint_x1"
+    },
+    {
+      "tileIndex": 16,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 17,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 18,
+      "tileType": "COIN_POCKET",
+      "rewardCoins": 75,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 19,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 20,
+      "tileType": "BOOSTER_CRATE",
+      "rewardCoins": 20,
+      "rewardBooster": "hint_x1"
+    },
+    {
+      "tileIndex": 21,
+      "tileType": "MILESTONE_CHEST",
+      "rewardCoins": 500,
+      "rewardBooster": "eraser_x2"
+    },
+    {
+      "tileIndex": 22,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 23,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 24,
+      "tileType": "COIN_POCKET",
+      "rewardCoins": 75,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 25,
+      "tileType": "BOOSTER_CRATE",
+      "rewardCoins": 20,
+      "rewardBooster": "hint_x1"
+    },
+    {
+      "tileIndex": 26,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 27,
+      "tileType": "COIN_POCKET",
+      "rewardCoins": 75,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 28,
+      "tileType": "MILESTONE_CHEST",
+      "rewardCoins": 500,
+      "rewardBooster": "eraser_x2"
+    },
+    {
+      "tileIndex": 29,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 30,
+      "tileType": "BOOSTER_CRATE",
+      "rewardCoins": 75,
+      "rewardBooster": "hint_x1"
+    },
+    {
+      "tileIndex": 31,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 32,
+      "tileType": "NORMAL_STEP",
+      "rewardCoins": 20,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 33,
+      "tileType": "COIN_POCKET",
+      "rewardCoins": 75,
+      "rewardBooster": null
+    },
+    {
+      "tileIndex": 34,
+      "tileType": "GRAND_CHEST",
+      "rewardCoins": 2500,
+      "rewardBooster": "magic_wand_x3"
+    }
+  ]
+}

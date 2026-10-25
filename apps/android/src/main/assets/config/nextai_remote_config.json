@@ -1,0 +1,100 @@
+{
+  "phone": {
+    "brand": "NextAI Technology",
+    "packageId": "com.nextai.technology.arrowpuzzle",
+    "version": "1.11.0-nextai",
+    "admobTestConfig": {
+      "appId": "ca-app-pub-3940256099942544~3347511713",
+      "bannerAdUnitId": "ca-app-pub-3940256099942544/6300978111",
+      "interstitialAdUnitId": "ca-app-pub-3940256099942544/1033173712",
+      "nativeAdUnitId": "ca-app-pub-3940256099942544/2247696110",
+      "rewardedAdUnitId": "ca-app-pub-3940256099942544/5224354917"
+    },
+    "placements": {
+      "banner": [
+        "game_screen"
+      ],
+      "interstitial": [
+        "game_start",
+        "game_continue",
+        "game_finish"
+      ],
+      "rewarded": [
+        "second_chance",
+        "game_hint",
+        "game_eraser",
+        "game_magicstick",
+        "game_grid"
+      ]
+    },
+    "pacing": {
+      "bannerRefreshSeconds": 10,
+      "interstitialDelaySeconds": 60,
+      "firstInitDelaySeconds": 1800,
+      "minLevelAttemptForInterstitial": 10
+    },
+    "abExperimentsDefault": {
+      "ab_levels2": "new",
+      "ab_arrow_thickness_new": "thick_v2",
+      "ab_arrow_tip_new": "sleek_chevron",
+      "ab_arrow_rounding_new": "smooth_bezier",
+      "ab_color_palettes": "palette_nextai_vibrant",
+      "ab_eagle_eye": "enabled",
+      "ab_autoplay": "enabled",
+      "ab_boosters": "all_4_boosters",
+      "ab_zoom_out_between_2_15": "enabled",
+      "ab_lives_gen": "regen_15m_max3",
+      "ab_iq_score": "enabled",
+      "ab_victory_dance": "confetti_ripple"
+    }
+  },
+  "tablet": {
+    "brand": "NextAI Technology",
+    "packageId": "com.nextai.technology.arrowpuzzle",
+    "version": "1.11.0-nextai",
+    "admobTestConfig": {
+      "appId": "ca-app-pub-3940256099942544~3347511713",
+      "bannerAdUnitId": "ca-app-pub-3940256099942544/6300978111",
+      "interstitialAdUnitId": "ca-app-pub-3940256099942544/1033173712",
+      "nativeAdUnitId": "ca-app-pub-3940256099942544/2247696110",
+      "rewardedAdUnitId": "ca-app-pub-3940256099942544/5224354917"
+    },
+    "placements": {
+      "banner": [
+        "game_screen"
+      ],
+      "interstitial": [
+        "game_start",
+        "game_continue",
+        "game_finish"
+      ],
+      "rewarded": [
+        "second_chance",
+        "game_hint",
+        "game_eraser",
+        "game_magicstick",
+        "game_grid"
+      ]
+    },
+    "pacing": {
+      "bannerRefreshSeconds": 10,
+      "interstitialDelaySeconds": 60,
+      "firstInitDelaySeconds": 1800,
+      "minLevelAttemptForInterstitial": 10
+    },
+    "abExperimentsDefault": {
+      "ab_levels2": "new",
+      "ab_arrow_thickness_new": "thick_v2",
+      "ab_arrow_tip_new": "sleek_chevron",
+      "ab_arrow_rounding_new": "smooth_bezier",
+      "ab_color_palettes": "palette_nextai_vibrant",
+      "ab_eagle_eye": "enabled",
+      "ab_autoplay": "enabled",
+      "ab_boosters": "all_4_boosters",
+      "ab_zoom_out_between_2_15": "enabled",
+      "ab_lives_gen": "regen_15m_max3",
+      "ab_iq_score": "enabled",
+      "ab_victory_dance": "confetti_ripple"
+    }
+  }
+}

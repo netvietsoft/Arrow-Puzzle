@@ -1,0 +1,69 @@
+{
+  "bundleId": "nextai_awards_catalog_v2",
+  "awards": [
+    {
+      "id": "aw_first_solve",
+      "title": "First Launch",
+      "desc": "Clear your very first Arrow Puzzle board.",
+      "target": 1,
+      "rewardCoins": 100,
+      "icon": "trophy_bronze"
+    },
+    {
+      "id": "aw_campaign_50",
+      "title": "Pathfinder Apprentice",
+      "desc": "Complete 50 Campaign Levels.",
+      "target": 50,
+      "rewardCoins": 350,
+      "icon": "trophy_silver"
+    },
+    {
+      "id": "aw_campaign_250",
+      "title": "Grid Architect",
+      "desc": "Complete 250 Campaign Levels.",
+      "target": 250,
+      "rewardCoins": 1000,
+      "icon": "trophy_gold"
+    },
+    {
+      "id": "aw_campaign_1055",
+      "title": "Grandmaster of 1,055",
+      "desc": "Complete all 1,055 Campaign Levels.",
+      "target": 1055,
+      "rewardCoins": 10000,
+      "icon": "trophy_diamond"
+    },
+    {
+      "id": "aw_flawless_10",
+      "title": "Eagle Eye Streak",
+      "desc": "Win 10 levels in a row without a single blocked tap.",
+      "target": 10,
+      "rewardCoins": 500,
+      "icon": "eye_gold"
+    },
+    {
+      "id": "aw_portal_master",
+      "title": "Quantum Jumper",
+      "desc": "Teleport 50 arrows through Spatial Portals.",
+      "target": 50,
+      "rewardCoins": 400,
+      "icon": "portal_cyan"
+    },
+    {
+      "id": "aw_binded_sync",
+      "title": "Twin Harmony",
+      "desc": "Clear 30 Binded Arrow pairs simultaneously.",
+      "target": 30,
+      "rewardCoins": 450,
+      "icon": "link_amber"
+    },
+    {
+      "id": "aw_daily_cup",
+      "title": "Calendar Champion",
+      "desc": "Earn the Monthly Diamond Cup in Daily Challenge.",
+      "target": 1,
+      "rewardCoins": 1500,
+      "icon": "cup_diamond"
+    }
+  ]
+}

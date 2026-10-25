@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arrow Puzzle: NextAI Edition — Interactive HTML5 Web Game Portal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0B0F19;
+      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #0F172A;
+      border-bottom: 1px solid #1E293B;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284C7, #38BDF8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: #0F172A;
+    }
+    .hud-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 24px;
+      background: #111827;
+      border-bottom: 1px solid #1E293B;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      background: #1E293B;
+      color: #CBD5E1;
+      border: 1px solid #334155;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover {
+      border-color: #38BDF8;
+      color: #F8FAFC;
+    }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 20px;
+      padding: 20px 24px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .board-stage {
+      background: #0F172A;
+      border: 1px solid #1E293B;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .board-topbar {
+      padding: 12px 16px;
+      background: #1E293B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    #arrow-board-canvas {
+      width: 100%;
+      height: 520px;
+      display: block;
+      cursor: pointer;
+    }
+    .booster-dock {
+      padding: 12px 16px;
+      background: #1E293B;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .booster-btn {
+      background: #0F172A;
+      border: 1px solid #334155;
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .booster-btn:hover {
+      border-color: #38BDF8;
+    }
+    .badge {
+      background: #0284C7;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+    .side-card {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .admob-test-banner {
+      background: #0F172A;
+      border-top: 1px dashed #334155;
+      text-align: center;
+      padding: 6px;
+      font-size: 11px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">➔</div>
+      <div>
+        <div style="font-weight:800;font-size:17px;">Arrow Puzzle: NextAI Edition</div>
+        <div style="font-size:11px;color:#94A3B8;">com.nextai.technology.arrowpuzzle • 1,055 Main + 954 A/B Levels • Procedural Mesh</div>
+      </div>
+    </div>
+    <div class="hud-pills">
+      <div class="pill" style="color:#FBBF24;">🪙 <span id="hud-coins">2,450</span></div>
+      <div class="pill" style="color:#F87171;">❤️ <span id="hud-hearts">3/3</span> <button onclick="window.NextAiGame.refillHearts()" style="background:#EF4444;color:#fff;border:none;border-radius:6px;padding:2px 6px;cursor:pointer;font-size:11px;">+Heart</button></div>
+      <div class="pill" style="color:#38BDF8;">🧠 <span id="hud-iq">IQ 118</span></div>
+      <div class="pill" style="color:#A855F7;">⚡ <span id="hud-mode">CAMPAIGN</span></div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-btn" onclick="window.NextAiGame.setTab('play')">🎯 Level Browser (1–1,055)</button>
+    <button class="nav-btn" onclick="window.NextAiGame.setTab('modules')">🕹️ 11 Game Modes (CONVERT/Games)</button>
+    <button class="nav-btn" onclick="window.NextAiGame.setTab('daily')">📅 Daily Challenge</button>
+    <button class="nav-btn" onclick="window.NextAiGame.setTab('tournament')">🏆 Star Rush League</button>
+    <button class="nav-btn" onclick="window.NextAiGame.setTab('liveops')">🎲 Dice & Postcards</button>
+    <button class="nav-btn" onclick="window.NextAiGame.setTab('ab_lab')">🔬 954 A/B Levels & Mesh Lab</button>
+  </nav>
+
+  <main>
+    <section class="board-stage">
+      <div class="board-topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="nav-btn" onclick="window.NextAiGame.prevLevel()">◀ Prev</button>
+          <div>
+            <div id="hud-level" style="font-weight:800;font-size:15px;">Level 1 / 1055</div>
+            <div id="hud-diff" style="font-size:12px;color:#94A3B8;">Easy (6×6)</div>
+          </div>
+          <button class="nav-btn" onclick="window.NextAiGame.nextLevel()">Next ▶</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="hud-remaining" style="font-size:13px;color:#38BDF8;font-weight:700;">12 Arrows</span>
+          <button class="nav-btn" onclick="window.NextAiGame.resetCamera()">🔍 Fit Zoom</button>
+        </div>
+      </div>
+
+      <canvas id="arrow-board-canvas"></canvas>
+
+      <div class="booster-dock">
+        <button class="booster-btn" onclick="window.NextAiGame.useBoosterHint()">
+          💡 Hint <span class="badge" id="badge-hint">5</span>
+        </button>
+        <button class="booster-btn" onclick="window.NextAiGame.useBoosterEraser()">
+          🧹 Eraser <span class="badge" id="badge-eraser">4</span>
+        </button>
+        <button class="booster-btn" onclick="window.NextAiGame.useBoosterWand()">
+          🪄 Magic Wand <span class="badge" id="badge-wand">3</span>
+        </button>
+        <button class="booster-btn" onclick="window.NextAiGame.useBoosterGrid()">
+          🌐 Grid <span class="badge" id="badge-grid">ON</span>
+        </button>
+      </div>
+      <div class="admob-test-banner">
+        Google AdMob Test Banner Placement (<code>ca-app-pub-3940256099942544/6300978111</code>) — NextAI Sanitized Build
+      </div>
+    </section>
+
+    <aside class="side-card">
+      <div id="dynamic-side-panel"></div>
+    </aside>
+  </main>
+
+  <script src="levels-bundle.js"></script>
+  <script src="games-engine.js"></script>
+</body>
+</html>
