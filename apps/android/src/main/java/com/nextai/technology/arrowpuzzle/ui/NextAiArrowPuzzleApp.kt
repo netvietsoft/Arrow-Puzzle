@@ -1,6 +1,14 @@
 package com.nextai.technology.arrowpuzzle.ui
 
 import android.graphics.BitmapFactory
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,6 +22,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -46,6 +55,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -68,7 +79,6 @@ import com.nextai.technology.arrowpuzzle.services.NextAiSoundManager
 import com.nextai.technology.arrowpuzzle.services.NextAiStoreBillingClient
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.random.Random
 
 @Composable
 fun rememberOriginalSprite(spriteFileName: String): ImageBitmap? {
@@ -103,6 +113,85 @@ fun OriginalSpriteImage(
 }
 
 @Composable
+fun OriginalCompositeEmojiView(
+    emojiId: Int,
+    pulseScale: Float,
+    floatY: Float,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .scale(pulseScale)
+            .offset(y = (floatY * 0.4f).dp)
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        when (emojiId % 8) {
+            1 -> {
+                // Emoji1: Surprised
+                OriginalSpriteImage("Face.png", Modifier.size(44.dp))
+                OriginalSpriteImage("imgEM5Eye_Left.png", Modifier.size(10.dp).offset(x = (-8).dp, y = (-3).dp))
+                OriginalSpriteImage("imgEM5Eye_Right.png", Modifier.size(10.dp).offset(x = 8.dp, y = (-3).dp))
+                OriginalSpriteImage("imgEM5Eyebrow_Left.png", Modifier.size(13.dp).offset(x = (-9).dp, y = (-12).dp))
+                OriginalSpriteImage("imgEM5Eyebrow_Right.png", Modifier.size(13.dp).offset(x = 9.dp, y = (-12).dp))
+                OriginalSpriteImage("imgEM5Mouth.png", Modifier.size(16.dp).offset(y = 10.dp))
+            }
+            2 -> {
+                // Emoji2: Party Cone & Horn
+                OriginalSpriteImage("Face.png", Modifier.size(44.dp))
+                OriginalSpriteImage("imgEM4Face_Element.png", Modifier.size(34.dp))
+                OriginalSpriteImage("imgEM4Cone.png", Modifier.size(22.dp).offset(x = (-12).dp, y = (-18).dp))
+                OriginalSpriteImage("imgEM4Horn.png", Modifier.size(15.dp).offset(x = 12.dp, y = 8.dp))
+            }
+            3 -> {
+                // Emoji3: Cool Sunglasses & Thumbs Up
+                OriginalSpriteImage("Face.png", Modifier.size(44.dp))
+                OriginalSpriteImage("imgEM1Mouth@3x.png", Modifier.size(18.dp).offset(y = 9.dp))
+                OriginalSpriteImage("imgEM1Glasses@3x.png", Modifier.size(44.dp).offset(y = (-2).dp))
+                OriginalSpriteImage("imgEM1Hand_1.png", Modifier.size(22.dp).offset(x = (-18).dp, y = 10.dp))
+            }
+            4 -> {
+                // Emoji5: Fedora Hat & OK Hand
+                OriginalSpriteImage("Face.png", Modifier.size(44.dp))
+                OriginalSpriteImage("imgEM3Eye_Left.png", Modifier.size(12.dp).offset(x = (-8).dp, y = (-1).dp))
+                OriginalSpriteImage("imgEM3Eye_Right.png", Modifier.size(12.dp).offset(x = 8.dp, y = (-1).dp))
+                OriginalSpriteImage("imgEM3Mouth.png", Modifier.size(18.dp).offset(y = 10.dp))
+                OriginalSpriteImage("imgEM3Hat.png", Modifier.size(48.dp).offset(y = (-14).dp))
+                OriginalSpriteImage("imgEM3Hand_Left.png", Modifier.size(20.dp).offset(x = (-18).dp, y = 8.dp))
+            }
+            5 -> {
+                // Emoji7: Star Eyes
+                OriginalSpriteImage("Face.png", Modifier.size(44.dp))
+                OriginalSpriteImage("imgEM7Mouth.png", Modifier.size(26.dp).offset(y = 9.dp))
+                OriginalSpriteImage("imgEM7StarLeft.png", Modifier.size(22.dp).offset(x = (-10).dp, y = (-6).dp))
+                OriginalSpriteImage("imgEM7StarRight.png", Modifier.size(22.dp).offset(x = 10.dp, y = (-6).dp))
+            }
+            6 -> {
+                // Emoji14: Laughing Tears
+                OriginalSpriteImage("Face.png", Modifier.size(44.dp))
+                OriginalSpriteImage("imgEM7Mouth.png", Modifier.size(26.dp).offset(y = 8.dp))
+                OriginalSpriteImage("imgEM14TearLeft.png", Modifier.size(12.dp).offset(x = (-16).dp, y = 2.dp))
+                OriginalSpriteImage("imgEM14TearRight.png", Modifier.size(12.dp).offset(x = 16.dp, y = 2.dp))
+            }
+            7 -> {
+                // Emoji15: Mind-Blown Exploding Smoke Head
+                OriginalSpriteImage("imgEM15BodyBottom.png", Modifier.size(42.dp).offset(y = 6.dp))
+                OriginalSpriteImage("imgEM15SmokeBottom.png", Modifier.size(38.dp).offset(y = (-6).dp))
+                OriginalSpriteImage("imgEM15SmokeTop.png", Modifier.size(40.dp).offset(y = (-15).dp))
+                OriginalSpriteImage("imgEM15Mouth.png", Modifier.size(15.dp).offset(y = 11.dp))
+            }
+            else -> {
+                // Emoji16: Clapping Sparkle Hands
+                OriginalSpriteImage("Hand.png", Modifier.size(32.dp).offset(x = (-5).dp, y = 2.dp))
+                OriginalSpriteImage("Hand.png", Modifier.size(32.dp).offset(x = 5.dp, y = (-2).dp))
+                OriginalSpriteImage("imgEM16Particl.png", Modifier.size(12.dp).offset(x = 0.dp, y = (-16).dp))
+            }
+        }
+    }
+}
+
+@Composable
 fun NextAiArrowPuzzleApp() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -127,6 +216,45 @@ fun NextAiArrowPuzzleApp() {
         }
     }
 
+    // Continuous Original Unity DOTween / Animator Infinite Transitions
+    val infiniteTransition = rememberInfiniteTransition(label = "orig_unity_anims")
+    val floatOffset by infiniteTransition.animateFloat(
+        initialValue = -5f,
+        targetValue = 5f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1800, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "floatOffset"
+    )
+    val raysRotation by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 8000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "raysRotation"
+    )
+    val heartPulseScale by infiniteTransition.animateFloat(
+        initialValue = 0.96f,
+        targetValue = 1.09f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 900, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "heartPulseScale"
+    )
+    val emojiPulseScale by infiniteTransition.animateFloat(
+        initialValue = 0.97f,
+        targetValue = 1.05f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1200, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "emojiPulseScale"
+    )
+
     // UI Presentation Mode: Defaults to 1:1 Original Game UI (Giao Diện Gốc Ghép Chuẩn 1:1)
     var useOriginal1to1Ui by remember { mutableStateOf(true) }
     var originalDarkTheme by remember { mutableStateOf(false) }
@@ -136,6 +264,21 @@ fun NextAiArrowPuzzleApp() {
     var activeTab by remember { mutableIntStateOf(0) }
     var activeMode by remember { mutableStateOf(GameModeModule.CAMPAIGN) }
     var currentLevelNumber by remember { mutableIntStateOf(1) }
+    var activeEmojiId by remember { mutableIntStateOf(3) }
+
+    // Triggered VFX States (Spine Coin Fly-To-Wallet & Confetti Burst)
+    var coinFlyActive by remember { mutableStateOf(false) }
+    val coinFlyProgress by animateFloatAsState(
+        targetValue = if (coinFlyActive) 1f else 0f,
+        animationSpec = tween(durationMillis = 650, easing = FastOutSlowInEasing),
+        label = "coinFlyProgress"
+    )
+    var walletBounceActive by remember { mutableStateOf(false) }
+    val walletScale by animateFloatAsState(
+        targetValue = if (walletBounceActive) 1.22f else 1f,
+        animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+        label = "walletScale"
+    )
 
     // Economy & Progression State
     var coins by remember { mutableIntStateOf(1250) }
@@ -145,9 +288,21 @@ fun NextAiArrowPuzzleApp() {
     var winStreak by remember { mutableIntStateOf(4) }
     var tournamentStars by remember { mutableIntStateOf(1280) }
     var diceTokens by remember { mutableIntStateOf(35) }
-    var diceTileIndex by remember { mutableIntStateOf(6) }
     var postcardStickers by remember { mutableIntStateOf(14) }
     var noAdsEntitled by remember { mutableStateOf(false) }
+
+    fun triggerSpineCoinFlyVfx(grantAmount: Int = 25) {
+        scope.launch {
+            coinFlyActive = true
+            soundManager.play("win")
+            delay(450)
+            coins += grantAmount
+            walletBounceActive = true
+            delay(220)
+            walletBounceActive = false
+            coinFlyActive = false
+        }
+    }
 
     // Boosters
     var hintCount by remember { mutableIntStateOf(3) }
@@ -238,17 +393,18 @@ fun NextAiArrowPuzzleApp() {
         board = board.copy(arrows = remaining)
         coins += 2
         diceTokens += 1
+        activeEmojiId = listOf(3, 4, 5, 7, 8).random()
         if (arrow.isKeyArrow) {
             postcardStickers = (postcardStickers + 1).coerceAtMost(24)
         }
 
         if (remaining.isEmpty()) {
-            soundManager.play("win")
             val reward = 25 + board.difficulty.code * 10
-            coins += reward
+            triggerSpineCoinFlyVfx(reward)
             tournamentStars += 15 + winStreak * 5
             winStreak += 1
             spatialIq = (spatialIq + 2).coerceAtMost(220)
+            activeEmojiId = 5
             statusBanner = "Level $currentLevelNumber Completed! +$reward Coins"
             scope.launch {
                 NextAiBackendClient.trackLevelComplete(
@@ -308,6 +464,7 @@ fun NextAiArrowPuzzleApp() {
             blockerCell = hit?.second
             hearts = (hearts - 1).coerceAtLeast(0)
             winStreak = 0
+            activeEmojiId = if (hearts == 1) 6 else 1
             soundManager.play(if (hearts == 0) "out_of_lives" else "error")
             statusBanner = if (hearts == 0) {
                 "Out of Lives! Refill hearts to continue."
@@ -337,7 +494,6 @@ fun NextAiArrowPuzzleApp() {
         Scaffold(
             containerColor = bgPrimary,
             topBar = {
-                // Top Switcher Bar: 1:1 Original Game UI vs NextAI Redesigned UI
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -352,9 +508,9 @@ fun NextAiArrowPuzzleApp() {
                             modifier = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp))
                         )
                         Text(
-                            text = if (useOriginal1to1Ui) "Giao Diện Gốc 1:1" else "Giao Diện Mới NextAI",
+                            text = if (useOriginal1to1Ui) "Giao Diện Gốc 1:1 (Animated)" else "Giao Diện Mới NextAI",
                             color = Color.White,
-                            fontSize = 12.sp,
+                            fontSize = 11.5.sp,
                             fontWeight = FontWeight.ExtraBold
                         )
                     }
@@ -401,7 +557,6 @@ fun NextAiArrowPuzzleApp() {
                 }
             },
             bottomBar = {
-                // Hide TabBar when inside GameWindow_Standard in 1:1 Original Mode (exact Unity behavior)
                 if (!useOriginal1to1Ui || !inGameplayScreen || activeTab != 0) {
                     Column {
                         if (!noAdsEntitled && !useOriginal1to1Ui) {
@@ -419,7 +574,6 @@ fun NextAiArrowPuzzleApp() {
                                 )
                             }
                         }
-                        // Exact 4-Tab InAppGameTabBar in 1:1 Original Mode (Main, Daily, Store, Me)
                         NavigationBar(containerColor = cardSurface) {
                             val origTabs = listOf(
                                 Triple("Main", "icn_main.png", 0),
@@ -438,7 +592,9 @@ fun NextAiArrowPuzzleApp() {
                                     icon = {
                                         OriginalSpriteImage(
                                             spriteFileName = sprite,
-                                            modifier = Modifier.size(22.dp)
+                                            modifier = Modifier
+                                                .size(22.dp)
+                                                .scale(if (activeTab == idx) 1.12f else 1f)
                                         )
                                     },
                                     label = {
@@ -497,15 +653,15 @@ fun NextAiArrowPuzzleApp() {
                                     )
                                 }
                             }
-                            // CoinsWallet_Light (ing_Coin.png + balance + img_wallet_add_coins.png)
+                            // CoinsWallet_Light with Animated Bounce
                             Row(
                                 modifier = Modifier
+                                    .scale(walletScale)
                                     .clip(RoundedCornerShape(16.dp))
                                     .background(cardSurface)
                                     .border(1.dp, Color(0x1A000000), RoundedCornerShape(16.dp))
                                     .clickable {
-                                        soundManager.play("button_click")
-                                        activeTab = 2
+                                        triggerSpineCoinFlyVfx(25)
                                     }
                                     .padding(horizontal = 8.dp, vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -528,7 +684,6 @@ fun NextAiArrowPuzzleApp() {
                             }
                         }
 
-                        // Center Title
                         Text(
                             text = when {
                                 activeTab == 0 && inGameplayScreen -> "Level $currentLevelNumber"
@@ -542,7 +697,6 @@ fun NextAiArrowPuzzleApp() {
                             fontSize = 17.sp
                         )
 
-                        // Right Icons: Awards Cup + NoAds + Settings
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -603,14 +757,13 @@ fun NextAiArrowPuzzleApp() {
                         0 -> {
                             if (useOriginal1to1Ui && !inGameplayScreen) {
                                 // ---------------------------------------------------------
-                                // 1:1 ORIGINAL MainMenu_InApp (sharedassets1.assets RT#2873)
+                                // 1:1 ORIGINAL MainMenu_InApp (with MainMenuViewAnimator)
                                 // ---------------------------------------------------------
                                 Column(
                                     modifier = Modifier.fillMaxSize(),
                                     verticalArrangement = Arrangement.SpaceBetween,
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
-                                    // BannersArea: Mechanics Widgets Carousel
                                     val mechanics = listOf(
                                         Triple("Portal Arrows", "Teleport", "img_portal.png"),
                                         Triple("Key & Lock", "Unlock", "img_key_lock.png"),
@@ -657,13 +810,15 @@ fun NextAiArrowPuzzleApp() {
                                                 }
                                                 OriginalSpriteImage(
                                                     spriteFileName = art,
-                                                    modifier = Modifier.size(52.dp)
+                                                    modifier = Modifier
+                                                        .size(52.dp)
+                                                        .offset(y = (floatOffset * 0.6f).dp)
                                                 )
                                             }
                                         }
                                     }
 
-                                    // LogoArea (AppIcon.png + "Arrow Puzzle" + bg_arrows_body.png)
+                                    // LogoArea with Floating Background Arrows & Levitating AppIcon
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -672,7 +827,9 @@ fun NextAiArrowPuzzleApp() {
                                     ) {
                                         OriginalSpriteImage(
                                             spriteFileName = "bg_arrows_body.png",
-                                            modifier = Modifier.size(250.dp)
+                                            modifier = Modifier
+                                                .size(250.dp)
+                                                .offset(y = (-floatOffset).dp)
                                         )
                                         Column(
                                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -682,6 +839,7 @@ fun NextAiArrowPuzzleApp() {
                                                 spriteFileName = "AppIcon.png",
                                                 modifier = Modifier
                                                     .size(104.dp)
+                                                    .offset(y = floatOffset.dp)
                                                     .clip(RoundedCornerShape(24.dp))
                                             )
                                             Text(
@@ -700,7 +858,9 @@ fun NextAiArrowPuzzleApp() {
                                             ) {
                                                 OriginalSpriteImage(
                                                     spriteFileName = "Icn_Heart_Active_Full.png",
-                                                    modifier = Modifier.size(18.dp)
+                                                    modifier = Modifier
+                                                        .size(18.dp)
+                                                        .scale(heartPulseScale)
                                                 )
                                                 Text(
                                                     text = "Win Streak: $winStreak • Level $currentLevelNumber / 1,055",
@@ -712,7 +872,7 @@ fun NextAiArrowPuzzleApp() {
                                         }
                                     }
 
-                                    // ButtonsArea (width = 295pt: Continue Game + New Game)
+                                    // ButtonsArea (Continue Game + New Game)
                                     Column(
                                         modifier = Modifier
                                             .width(295.dp)
@@ -768,9 +928,8 @@ fun NextAiArrowPuzzleApp() {
                                 }
                             } else {
                                 // ---------------------------------------------------------
-                                // 1:1 ORIGINAL GameWindow_Standard (sharedassets2 RT#2718)
+                                // 1:1 ORIGINAL GameWindow_Standard (with Full Animations)
                                 // ---------------------------------------------------------
-                                // GameStatsBar (ArrowsCounter left | 3 3D Hearts center | Difficulty right)
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -781,7 +940,6 @@ fun NextAiArrowPuzzleApp() {
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    // Left: ArrowsCounterContentColored
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(5.dp)
@@ -798,7 +956,7 @@ fun NextAiArrowPuzzleApp() {
                                         )
                                     }
 
-                                    // Center: LivesContent (3 Real 3D Hearts)
+                                    // Center: 3 Animated 3D Hearts
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -806,12 +964,13 @@ fun NextAiArrowPuzzleApp() {
                                         for (h in 1..maxHearts) {
                                             OriginalSpriteImage(
                                                 spriteFileName = if (h <= hearts) "Icn_Heart_Active_Full.png" else "Icn_Heart_Inactive_Body.png",
-                                                modifier = Modifier.size(22.dp)
+                                                modifier = Modifier
+                                                    .size(22.dp)
+                                                    .scale(if (h <= hearts) heartPulseScale else 1f)
                                             )
                                         }
                                     }
 
-                                    // Right: DifficultyLabelColored + Quick Prev/Next Level
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -839,7 +998,7 @@ fun NextAiArrowPuzzleApp() {
 
                                 Spacer(modifier = Modifier.height(6.dp))
 
-                                // EmojiView (Composite Face.png + Eyes.png + Mouth.png + imgEM1Glasses@3x.png + Toast)
+                                // EmojiView (16 Original Composite Animated Emojis)
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -847,25 +1006,15 @@ fun NextAiArrowPuzzleApp() {
                                     horizontalArrangement = Arrangement.Center,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(42.dp)
-                                            .clickable { soundManager.play("emoji") },
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        OriginalSpriteImage(
-                                            spriteFileName = "Face.png",
-                                            modifier = Modifier.size(40.dp)
-                                        )
-                                        OriginalSpriteImage(
-                                            spriteFileName = "Eyes.png",
-                                            modifier = Modifier.size(22.dp)
-                                        )
-                                        OriginalSpriteImage(
-                                            spriteFileName = "imgEM1Glasses@3x.png",
-                                            modifier = Modifier.size(32.dp)
-                                        )
-                                    }
+                                    OriginalCompositeEmojiView(
+                                        emojiId = activeEmojiId,
+                                        pulseScale = emojiPulseScale,
+                                        floatY = floatOffset,
+                                        onClick = {
+                                            soundManager.play("emoji")
+                                            activeEmojiId = (activeEmojiId % 8) + 1
+                                        }
+                                    )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Box(
                                         modifier = Modifier
@@ -884,13 +1033,18 @@ fun NextAiArrowPuzzleApp() {
 
                                 Spacer(modifier = Modifier.height(6.dp))
 
-                                // GameBoard Card
+                                // GameBoard Card with Red Mistake Flash & Spine Tutorial Finger
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .weight(1f)
                                         .clip(RoundedCornerShape(22.dp))
                                         .background(cardSurface)
+                                        .border(
+                                            width = if (shakeArrowId != null) 4.dp else 0.dp,
+                                            color = if (shakeArrowId != null) Color(0xFFEF4444) else Color.Transparent,
+                                            shape = RoundedCornerShape(22.dp)
+                                        )
                                         .padding(6.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -903,11 +1057,34 @@ fun NextAiArrowPuzzleApp() {
                                         solvedDots = solvedDots,
                                         onArrowTapped = { handleArrowTap(it) }
                                     )
+
+                                    // Spine Tutorial Finger + Ripple Wave when Hint is active
+                                    if (hintArrowId != null) {
+                                        Box(
+                                            modifier = Modifier
+                                                .align(Alignment.BottomEnd)
+                                                .padding(18.dp),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            OriginalSpriteImage(
+                                                spriteFileName = "spine_round_wave.png",
+                                                modifier = Modifier
+                                                    .size(56.dp)
+                                                    .scale(heartPulseScale * 1.15f)
+                                            )
+                                            OriginalSpriteImage(
+                                                spriteFileName = "spine_cursor_finger.png",
+                                                modifier = Modifier
+                                                    .size(44.dp)
+                                                    .offset(x = floatOffset.dp, y = floatOffset.dp)
+                                            )
+                                        }
+                                    }
                                 }
 
                                 Spacer(modifier = Modifier.height(8.dp))
 
-                                // BoostersContent (4 Real 3D Sticker Boosters at bottom of GameWindow_Standard)
+                                // BoostersContent (4 Real 3D Sticker Boosters)
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -915,12 +1092,11 @@ fun NextAiArrowPuzzleApp() {
                                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    // 1. Hint Booster (img_booster_hint_light_theme.png)
                                     OriginalBoosterButton(
                                         modifier = Modifier.weight(1f),
                                         spriteName = "img_booster_hint_light_theme.png",
                                         badgeText = "$hintCount",
-                                        isActive = false,
+                                        isActive = hintArrowId != null,
                                         cardSurface = cardSurface,
                                         onClick = {
                                             if (hintCount <= 0) hintCount += 2
@@ -934,7 +1110,6 @@ fun NextAiArrowPuzzleApp() {
                                         }
                                     )
 
-                                    // 2. Eraser Booster (img_booster_eraser_light_theme.png)
                                     OriginalBoosterButton(
                                         modifier = Modifier.weight(1f),
                                         spriteName = "img_booster_eraser_light_theme.png",
@@ -949,7 +1124,6 @@ fun NextAiArrowPuzzleApp() {
                                         }
                                     )
 
-                                    // 3. Magic Stick Booster (img_booster_magic_stick_light_theme.png)
                                     OriginalBoosterButton(
                                         modifier = Modifier.weight(1f),
                                         spriteName = "img_booster_magic_stick_light_theme.png",
@@ -973,7 +1147,6 @@ fun NextAiArrowPuzzleApp() {
                                         }
                                     )
 
-                                    // 4. Grid Ruler Booster (img_booster_grid_light_theme.png)
                                     OriginalBoosterButton(
                                         modifier = Modifier.weight(1f),
                                         spriteName = "img_booster_grid_light_theme.png",
@@ -990,7 +1163,7 @@ fun NextAiArrowPuzzleApp() {
                         }
 
                         // =================================================================
-                        // TAB 1: DailyChallengeCalendarWindow (dailyChallengeCup1@2x.png)
+                        // TAB 1: DailyChallengeCalendarWindow
                         // =================================================================
                         1 -> {
                             Column(
@@ -1008,10 +1181,20 @@ fun NextAiArrowPuzzleApp() {
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                                 ) {
-                                    OriginalSpriteImage(
-                                        spriteFileName = "dailyChallengeCup1@2x.png",
-                                        modifier = Modifier.size(68.dp)
-                                    )
+                                    Box(contentAlignment = Alignment.Center) {
+                                        OriginalSpriteImage(
+                                            spriteFileName = "dc_win_ray.png",
+                                            modifier = Modifier
+                                                .size(78.dp)
+                                                .rotate(raysRotation)
+                                        )
+                                        OriginalSpriteImage(
+                                            spriteFileName = "dailyChallengeCup1@2x.png",
+                                            modifier = Modifier
+                                                .size(64.dp)
+                                                .offset(y = (floatOffset * 0.5f).dp)
+                                        )
+                                    }
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = "October 2026 Trophy",
@@ -1104,7 +1287,7 @@ fun NextAiArrowPuzzleApp() {
                         }
 
                         // =================================================================
-                        // TAB 2: StoreFrontWindow (starter_pack, master_offer, coins_icon_1..6)
+                        // TAB 2: StoreFrontWindow (with Spine Coin Fly-To-Wallet)
                         // =================================================================
                         2 -> {
                             Column(
@@ -1121,9 +1304,8 @@ fun NextAiArrowPuzzleApp() {
                                         modifier = Modifier
                                             .weight(1f)
                                             .clickable {
-                                                coins += 1000
                                                 hintCount += 3
-                                                soundManager.play("win")
+                                                triggerSpineCoinFlyVfx(1000)
                                             },
                                         shape = RoundedCornerShape(18.dp),
                                         colors = CardDefaults.cardColors(containerColor = Color(0xFF3568FF))
@@ -1136,7 +1318,9 @@ fun NextAiArrowPuzzleApp() {
                                             Spacer(modifier = Modifier.height(6.dp))
                                             OriginalSpriteImage(
                                                 spriteFileName = "starter_pack_icon_floating.png",
-                                                modifier = Modifier.size(64.dp)
+                                                modifier = Modifier
+                                                    .size(64.dp)
+                                                    .offset(y = (floatOffset * 0.6f).dp)
                                             )
                                             Spacer(modifier = Modifier.height(6.dp))
                                             Text("+1,000 Coins", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -1147,9 +1331,8 @@ fun NextAiArrowPuzzleApp() {
                                         modifier = Modifier
                                             .weight(1f)
                                             .clickable {
-                                                coins += 5000
                                                 wandCount += 5
-                                                soundManager.play("win")
+                                                triggerSpineCoinFlyVfx(5000)
                                             },
                                         shape = RoundedCornerShape(18.dp),
                                         colors = CardDefaults.cardColors(containerColor = Color(0xFFD97706))
@@ -1162,7 +1345,9 @@ fun NextAiArrowPuzzleApp() {
                                             Spacer(modifier = Modifier.height(6.dp))
                                             OriginalSpriteImage(
                                                 spriteFileName = "master_offer_icon_floating.png",
-                                                modifier = Modifier.size(64.dp)
+                                                modifier = Modifier
+                                                    .size(64.dp)
+                                                    .offset(y = (-floatOffset * 0.6f).dp)
                                             )
                                             Spacer(modifier = Modifier.height(6.dp))
                                             Text("+5,000 Coins", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -1193,8 +1378,7 @@ fun NextAiArrowPuzzleApp() {
                                                         scope.launch {
                                                             val sku = NextAiStoreBillingClient.CATALOG.firstOrNull()?.skuId ?: "coins_pack"
                                                             NextAiBackendClient.validateStoreReceipt(sku)
-                                                            coins += amount
-                                                            soundManager.play("win")
+                                                            triggerSpineCoinFlyVfx(amount)
                                                         }
                                                     }
                                                     .padding(10.dp),
@@ -1283,7 +1467,9 @@ fun NextAiArrowPuzzleApp() {
                                             ) {
                                                 OriginalSpriteImage(
                                                     spriteFileName = sprite,
-                                                    modifier = Modifier.size(60.dp)
+                                                    modifier = Modifier
+                                                        .size(60.dp)
+                                                        .offset(y = (floatOffset * 0.5f).dp)
                                                 )
                                                 Text(title, color = textPrimary, fontWeight = FontWeight.Black, fontSize = 13.sp)
                                                 Text(sub, color = textSecondary, fontSize = 11.sp)
@@ -1292,7 +1478,6 @@ fun NextAiArrowPuzzleApp() {
                                     }
                                 }
 
-                                // A/B Pack & Procedural Mesh Controls
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -1332,10 +1517,36 @@ fun NextAiArrowPuzzleApp() {
                 }
 
                 // =====================================================================
+                // SPINE 3D SPINNING COINS FLY-TO-WALLET OVERLAY (CurrencyItemFlyToCounterAnimation)
+                // =====================================================================
+                if (coinFlyActive) {
+                    val coinSprites = listOf(
+                        "spine_coin_01.png",
+                        "spine_coin_02.png",
+                        "spine_coin_03.png",
+                        "spine_coin_08.png",
+                        "spine_coin_09.png"
+                    )
+                    for (i in 0 until 8) {
+                        val spreadX = ((i % 4) - 1.5f) * 38f
+                        val spreadY = ((i / 4) - 0.5f) * 38f
+                        val curX = (160f + spreadX) * (1f - coinFlyProgress) + 46f * coinFlyProgress
+                        val curY = (360f + spreadY) * (1f - coinFlyProgress) + 18f * coinFlyProgress
+                        OriginalSpriteImage(
+                            spriteFileName = coinSprites[i % coinSprites.size],
+                            modifier = Modifier
+                                .offset(x = curX.dp, y = curY.dp)
+                                .size(28.dp)
+                                .rotate(coinFlyProgress * 360f)
+                        )
+                    }
+                }
+
+                // =====================================================================
                 // ORIGINAL POPUP OVERLAYS (WinScreen / SecondChancePopup / Settings)
                 // =====================================================================
                 if (activeTab == 0 && inGameplayScreen && board.arrows.isEmpty()) {
-                    // Original WinScreen + DoubleCoinsScreen
+                    // Original WinScreen + DoubleCoinsScreen with Rotating Rays & Star-Eyes Emoji7
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -1355,11 +1566,33 @@ fun NextAiArrowPuzzleApp() {
                             Box(contentAlignment = Alignment.Center) {
                                 OriginalSpriteImage(
                                     spriteFileName = "img_boost_rays.png",
-                                    modifier = Modifier.size(130.dp)
+                                    modifier = Modifier
+                                        .size(140.dp)
+                                        .rotate(raysRotation)
                                 )
                                 OriginalSpriteImage(
                                     spriteFileName = "Face.png",
                                     modifier = Modifier.size(74.dp)
+                                )
+                                OriginalSpriteImage(
+                                    spriteFileName = "imgEM7StarLeft.png",
+                                    modifier = Modifier
+                                        .size(26.dp)
+                                        .offset(x = (-14).dp, y = (-8).dp)
+                                        .scale(heartPulseScale)
+                                )
+                                OriginalSpriteImage(
+                                    spriteFileName = "imgEM7StarRight.png",
+                                    modifier = Modifier
+                                        .size(26.dp)
+                                        .offset(x = 14.dp, y = (-8).dp)
+                                        .scale(heartPulseScale)
+                                )
+                                OriginalSpriteImage(
+                                    spriteFileName = "imgEM7Mouth.png",
+                                    modifier = Modifier
+                                        .size(30.dp)
+                                        .offset(y = 14.dp)
                                 )
                             }
                             Text(
@@ -1373,8 +1606,10 @@ fun NextAiArrowPuzzleApp() {
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 OriginalSpriteImage(
-                                    spriteFileName = "img_boost_coins.png",
-                                    modifier = Modifier.size(36.dp)
+                                    spriteFileName = "spine_coin_01.png",
+                                    modifier = Modifier
+                                        .size(34.dp)
+                                        .scale(heartPulseScale)
                                 )
                                 Text(
                                     text = "+25 Coins",
@@ -1385,7 +1620,7 @@ fun NextAiArrowPuzzleApp() {
                             }
                             Button(
                                 onClick = {
-                                    coins += 25
+                                    triggerSpineCoinFlyVfx(25)
                                     startNewLevel(currentLevelNumber + 1)
                                 },
                                 modifier = Modifier.fillMaxWidth().height(48.dp),
@@ -1405,7 +1640,7 @@ fun NextAiArrowPuzzleApp() {
                         }
                     }
                 } else if (activeTab == 0 && inGameplayScreen && hearts == 0) {
-                    // Original SecondChancePopup (uipkg_img_out_of_lives_heart@3x.png)
+                    // Original SecondChancePopup
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -1430,7 +1665,9 @@ fun NextAiArrowPuzzleApp() {
                             )
                             OriginalSpriteImage(
                                 spriteFileName = "uipkg_img_out_of_lives_heart@3x.png",
-                                modifier = Modifier.size(104.dp)
+                                modifier = Modifier
+                                    .size(104.dp)
+                                    .scale(heartPulseScale)
                             )
                             Text(
                                 text = "Refill your hearts to keep your Win Streak alive and continue playing!",

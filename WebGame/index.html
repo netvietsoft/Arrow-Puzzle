@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Arrow Puzzle — Giao Diện Gốc 1:1 &amp; NextAI Edition</title>
+  <title>Arrow Puzzle — Giao Diện Gốc 1:1 &amp; Full Animations</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     body {
@@ -16,6 +16,126 @@
       align-items: center;
       justify-content: flex-start;
     }
+
+    /* ======================================================================
+       ORIGINAL UNITY DOTWEEN / ANIMATOR / SPINE KEYFRAMES
+       ====================================================================== */
+    @keyframes bgArrowsFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.02); }
+    }
+    @keyframes logoFloatBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-1.5deg); }
+    }
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-25deg); }
+      35%, 100% { transform: translateX(220%) skewX(-25deg); }
+    }
+    @keyframes widgetBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+    @keyframes portalSpin {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+    @keyframes keyFloat {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-4px) rotate(8deg); }
+    }
+    @keyframes magnetPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(53,104,255,0)); }
+      50% { transform: scale(1.14); filter: drop-shadow(0 0 6px rgba(53,104,255,0.7)); }
+    }
+    @keyframes heartBeatIdle {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.12); }
+      30% { transform: scale(0.96); }
+      45% { transform: scale(1.06); }
+    }
+    @keyframes heartShatterLoss {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.45) rotate(-12deg); filter: brightness(1.5); }
+      50% { transform: scale(0.8) rotate(12deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes mistakeShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-7px, 2px); }
+      30% { transform: translate(7px, -2px); }
+      45% { transform: translate(-5px, -1px); }
+      60% { transform: translate(5px, 1px); }
+      75% { transform: translate(-3px, 0); }
+    }
+    @keyframes errorOverlayPulse {
+      0% { opacity: 0; }
+      25% { opacity: 0.78; }
+      100% { opacity: 0; }
+    }
+    @keyframes raysSpinSlow {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes popupSpringIn {
+      0% { opacity: 0; transform: scale(0.68) translateY(24px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes windowSlideFadeIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes emojiBreathing {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      50% { transform: translateY(-3px) scale(1.03, 0.97); }
+    }
+    @keyframes emojiBlink {
+      0%, 44%, 52%, 100% { transform: scaleY(1); }
+      48% { transform: scaleY(0.12); }
+    }
+    @keyframes emojiBrowWave {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-2.5px) rotate(-5deg); }
+    }
+    @keyframes emojiHandWave {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(14deg) translateY(-3px); }
+    }
+    @keyframes emojiStarEyeSpin {
+      0%, 100% { transform: scale(1) rotate(-8deg); }
+      50% { transform: scale(1.18) rotate(12deg); }
+    }
+    @keyframes emojiSmokeRise {
+      0% { transform: translateY(4px) scale(0.85); opacity: 0.7; }
+      50% { transform: translateY(-5px) scale(1.12); opacity: 1; }
+      100% { transform: translateY(4px) scale(0.85); opacity: 0.7; }
+    }
+    @keyframes boosterWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-8deg) scale(1.08); }
+      75% { transform: rotate(8deg) scale(1.08); }
+    }
+    @keyframes walletBounce {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.24); }
+      75% { transform: scale(0.95); }
+    }
+    @keyframes cursorFingerTap {
+      0%, 100% { transform: translate(0, 0) scale(1) rotate(-10deg); }
+      45% { transform: translate(-6px, -8px) scale(0.88) rotate(-18deg); }
+    }
+    @keyframes roundWaveExpand {
+      0% { transform: scale(0.25); opacity: 0.95; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes hintArrowGlow {
+      0%, 100% { filter: drop-shadow(0 0 2px #F59E0B) brightness(1); }
+      50% { filter: drop-shadow(0 0 10px #10B981) brightness(1.25); }
+    }
+
     /* Top Switcher Bar */
     .top-switcher {
       width: 100%;
@@ -36,11 +156,7 @@
       font-size: 13px;
       font-weight: 800;
     }
-    .top-switcher-brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-    }
+    .top-switcher-brand img { width: 28px; height: 28px; border-radius: 7px; }
     .ui-switch-group {
       display: flex;
       gap: 6px;
@@ -48,6 +164,7 @@
       padding: 3px;
       border-radius: 9px;
       border: 1px solid rgba(255,255,255,0.12);
+      flex-wrap: wrap;
     }
     .ui-switch-btn {
       border: none;
@@ -131,19 +248,14 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .orig-icon-btn img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-    }
-    .game-shell:not(.orig-dark):not(.nextai-cyber) .orig-icon-btn img.tint-adapt {
-      filter: brightness(0.12);
-    }
+    .orig-icon-btn:active { transform: scale(0.84); }
+    .orig-icon-btn img { width: 22px; height: 22px; object-fit: contain; }
+    .game-shell:not(.orig-dark):not(.nextai-cyber) .orig-icon-btn img.tint-adapt { filter: brightness(0.12); }
     .game-shell.orig-dark .orig-icon-btn img.tint-adapt,
-    .game-shell.nextai-cyber .orig-icon-btn img.tint-adapt {
-      filter: brightness(0) invert(1);
-    }
+    .game-shell.nextai-cyber .orig-icon-btn img.tint-adapt { filter: brightness(0) invert(1); }
+
     .orig-wallet {
       height: 30px;
       background: #FFFFFF;
@@ -155,6 +267,10 @@
       box-shadow: 0 2px 6px rgba(22, 26, 36, 0.08);
       cursor: pointer;
       border: 1px solid rgba(22, 26, 36, 0.06);
+      transition: transform 0.15s;
+    }
+    .orig-wallet.wallet-pop {
+      animation: walletBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .game-shell.orig-dark .orig-wallet,
     .game-shell.nextai-cyber .orig-wallet {
@@ -180,6 +296,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      animation: windowSlideFadeIn 0.24s ease-out;
     }
     .orig-bg-arrows {
       position: absolute;
@@ -190,6 +307,7 @@
       background-size: 280px;
       background-position: center 75px;
       background-repeat: no-repeat;
+      animation: bgArrowsFloat 4.8s ease-in-out infinite;
     }
 
     /* BannersArea */
@@ -219,7 +337,9 @@
       box-shadow: 0 4px 12px rgba(22, 26, 36, 0.07);
       border: 1px solid rgba(22,26,36,0.06);
       flex-shrink: 0;
+      transition: transform 0.14s;
     }
+    .orig-widget-card:active { transform: scale(0.95); }
     .game-shell.orig-dark .orig-widget-card,
     .game-shell.nextai-cyber .orig-widget-card {
       background: #1F2637;
@@ -235,11 +355,7 @@
       border-radius: 6px;
       width: fit-content;
     }
-    .orig-widget-card .w-title {
-      font-size: 13px;
-      font-weight: 800;
-      z-index: 2;
-    }
+    .orig-widget-card .w-title { font-size: 13px; font-weight: 800; z-index: 2; }
     .orig-widget-card .w-art {
       position: absolute;
       right: 6px;
@@ -247,6 +363,7 @@
       width: 56px;
       height: 56px;
       object-fit: contain;
+      animation: widgetBob 3.2s ease-in-out infinite;
     }
 
     /* LogoArea */
@@ -260,17 +377,25 @@
       z-index: 5;
       padding: 8px 20px;
     }
-    .orig-logo-icon {
+    .orig-logo-wrap {
+      position: relative;
       width: 104px;
       height: 104px;
       border-radius: 24px;
-      box-shadow: 0 12px 28px rgba(53, 104, 255, 0.32);
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(53, 104, 255, 0.34);
+      animation: logoFloatBounce 3.6s ease-in-out infinite;
     }
-    .orig-logo-title {
-      font-size: 27px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
+    .orig-logo-wrap img { width: 100%; height: 100%; display: block; }
+    .orig-logo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: sheenSweep 3.8s ease-in-out infinite;
     }
+    .orig-logo-title { font-size: 27px; font-weight: 900; letter-spacing: -0.02em; }
 
     /* ButtonsArea */
     .orig-buttons-area {
@@ -295,7 +420,19 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(53, 104, 255, 0.35);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    .orig-btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: sheenSweep 3.2s ease-in-out infinite;
+    }
+    .orig-btn-primary:active { transform: scale(0.93); }
     .orig-btn-primary .sub { font-size: 11px; font-weight: 600; opacity: 0.88; }
     .orig-btn-white {
       height: 48px;
@@ -310,7 +447,9 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(22, 26, 36, 0.06);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    .orig-btn-white:active { transform: scale(0.93); }
     .game-shell.orig-dark .orig-btn-white,
     .game-shell.nextai-cyber .orig-btn-white {
       background: #1F2637;
@@ -345,16 +484,23 @@
       color: #8E95A5;
       font-size: 10.5px;
       font-weight: 700;
+      transition: transform 0.14s;
     }
+    .orig-tab-item:active { transform: scale(0.88); }
     .orig-tab-item img {
       width: 22px;
       height: 22px;
       object-fit: contain;
       opacity: 0.55;
       filter: grayscale(100%);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .orig-tab-item.active { color: #3568FF; }
-    .orig-tab-item.active img { opacity: 1; filter: none; }
+    .orig-tab-item.active img {
+      opacity: 1;
+      filter: none;
+      transform: translateY(-2px) scale(1.1);
+    }
 
     /* GameWindow_Standard */
     .orig-statsbar {
@@ -370,9 +516,7 @@
       flex-shrink: 0;
     }
     .game-shell.orig-dark .orig-statsbar,
-    .game-shell.nextai-cyber .orig-statsbar {
-      background: #1F2637;
-    }
+    .game-shell.nextai-cyber .orig-statsbar { background: #1F2637; }
     .orig-arrows-counter {
       display: flex;
       align-items: center;
@@ -384,38 +528,37 @@
     .orig-arrows-counter img { width: 18px; height: 18px; object-fit: contain; }
     .orig-hearts-row { display: flex; align-items: center; gap: 6px; }
     .orig-hearts-row img { width: 22px; height: 22px; object-fit: contain; }
+    .orig-hearts-row img.heart-alive { animation: heartBeatIdle 2.4s ease-in-out infinite; }
+    .orig-hearts-row img.heart-shatter { animation: heartShatterLoss 0.55s ease-out; }
     .orig-difficulty-label { font-size: 12px; font-weight: 800; color: #6B7280; }
 
+    /* EmojiView (16 Original Composite Emojis) */
     .orig-emoji-strip {
-      height: 52px;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       flex-shrink: 0;
     }
-    .orig-emoji-composite {
-      width: 42px;
-      height: 42px;
+    .orig-emoji-stage {
+      width: 52px;
+      height: 52px;
       position: relative;
       cursor: pointer;
+      animation: emojiBreathing 2.6s ease-in-out infinite;
+      flex-shrink: 0;
     }
-    .orig-emoji-composite img.em-face { width: 42px; height: 42px; object-fit: contain; }
-    .orig-emoji-composite img.em-eyes { position: absolute; width: 22px; top: 12px; left: 10px; object-fit: contain; }
-    .orig-emoji-composite img.em-mouth { position: absolute; width: 16px; bottom: 8px; left: 13px; object-fit: contain; }
-    .orig-emoji-composite img.em-glasses { position: absolute; width: 34px; top: 9px; left: 4px; object-fit: contain; }
     .orig-emoji-toast {
       background: #FFFFFF;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 12px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       box-shadow: 0 3px 10px rgba(22,26,36,0.08);
     }
     .game-shell.orig-dark .orig-emoji-toast,
-    .game-shell.nextai-cyber .orig-emoji-toast {
-      background: #1F2637;
-    }
+    .game-shell.nextai-cyber .orig-emoji-toast { background: #1F2637; }
 
     .orig-board-card {
       flex: 1;
@@ -430,9 +573,18 @@
       overflow: hidden;
     }
     .game-shell.orig-dark .orig-board-card,
-    .game-shell.nextai-cyber .orig-board-card {
-      background: #1B2232;
+    .game-shell.nextai-cyber .orig-board-card { background: #1B2232; }
+    .orig-error-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border: 6px solid rgba(239, 68, 68, 0.75);
+      border-radius: 22px;
+      box-shadow: inset 0 0 32px rgba(239, 68, 68, 0.55);
+      opacity: 0;
+      z-index: 12;
     }
+    .orig-error-overlay.flash { animation: errorOverlayPulse 0.55s ease-out; }
 
     .orig-boosters-bar {
       height: 84px;
@@ -456,7 +608,9 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    .orig-booster-btn:active { transform: scale(0.9); }
     .game-shell.orig-dark .orig-booster-btn,
     .game-shell.nextai-cyber .orig-booster-btn {
       background: #232A3B;
@@ -465,6 +619,7 @@
     .orig-booster-btn.active-tool {
       border: 2px solid #3568FF;
       box-shadow: 0 0 0 3px rgba(53, 104, 255, 0.25);
+      animation: boosterWobble 0.9s ease-in-out infinite;
     }
     .orig-booster-btn img.b-icon { width: 38px; height: 38px; object-fit: contain; }
     .orig-booster-badge {
@@ -508,11 +663,20 @@
       text-align: center;
       position: relative;
       gap: 12px;
+      animation: popupSpringIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .game-shell.orig-dark .orig-popup-card,
     .game-shell.nextai-cyber .orig-popup-card {
       background: #1F2637;
       color: #FFFFFF;
+    }
+
+    .vfx-overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
     }
   </style>
 </head>
@@ -522,12 +686,14 @@
   <header class="top-switcher">
     <div class="top-switcher-brand">
       <img src="original_sprites/AppIcon.png" alt="Arrow Puzzle" />
-      <span>ARROW PUZZLE — GIAO DIỆN GỐC GHÉP CHUẨN 1:1 (UNITY PREFAB + SPRITE GỐC)</span>
+      <span>ARROW PUZZLE — GIAO DIỆN GỐC 1:1 &amp; FULL ANIMATIONS</span>
     </div>
     <div class="ui-switch-group">
       <button class="ui-switch-btn active" onclick="setThemeMode('orig-light', this)">Giao Diện Gốc 1:1 (Light)</button>
       <button class="ui-switch-btn" onclick="setThemeMode('orig-dark', this)">Giao Diện Gốc 1:1 (Dark)</button>
       <button class="ui-switch-btn" onclick="setThemeMode('nextai-cyber', this)">Giao Diện Mới (NextAI)</button>
+      <button class="ui-switch-btn" onclick="triggerCoinFlyVfx()">🪙 Test Coin Fly</button>
+      <button class="ui-switch-btn" onclick="triggerConfettiRainVfx()">🎉 Test Confetti</button>
       <button class="ui-switch-btn" onclick="selectScreen('ModulesLabWindow')">11 Game Modules</button>
     </div>
   </header>
@@ -536,6 +702,7 @@
   <main class="stage-wrap">
     <div class="game-shell" id="gameShell">
       <div id="screenMount" style="flex:1; display:flex; flex-direction:column; overflow:hidden; position:relative;"></div>
+      <div class="vfx-overlay-layer" id="vfxLayer"></div>
     </div>
   </main>
 
@@ -547,16 +714,20 @@
       themeMode: 'orig-light',
       screen: 'MainMenu_InApp',
       soundOn: true,
-      musicOn: true,
-      hapticOn: true,
       coins: 1250,
       level: 1,
-      maxLevels: 1055,
       lives: 3,
+      heartLostAnim: false,
+      errorFlash: false,
       showGrid: false,
+      showTutorialFinger: true,
       activeBooster: null,
+      hintedArrowId: null,
+      shakingArrowId: null,
+      launchingArrows: {},
+      revealedDots: {},
       boosters: { hint: 3, eraser: 2, magic: 2, grid: '∞' },
-      emojiIndex: 0,
+      activeEmojiId: 3,
       mechanicIndex: 0,
       gridCols: 5,
       gridRows: 5,
@@ -573,6 +744,149 @@
       } catch (e) {}
     }
 
+    // =========================================================================
+    // 2. ALL 16 ORIGINAL COMPOSITE EMOJIS (Emoji1..16)
+    // =========================================================================
+    const ORIGINAL_16_EMOJIS = [
+      { id: 1, name: 'Emoji1', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEM5Eye_Left.png', x: -8, y: -3, w: 9, h: 13, anim: 'emojiBlink 3s infinite' },
+        { spr: 'imgEM5Eye_Right.png', x: 8, y: -3, w: 9, h: 13, anim: 'emojiBlink 3s infinite' },
+        { spr: 'imgEM5Eyebrow_Left.png', x: -10, y: -13, w: 13, h: 8, anim: 'emojiBrowWave 1.6s infinite' },
+        { spr: 'imgEM5Eyebrow_Right.png', x: 10, y: -13, w: 13, h: 8, anim: 'emojiBrowWave 1.6s infinite' },
+        { spr: 'imgEM5Mouth.png', x: 0, y: 11, w: 18, h: 9 }
+      ]},
+      { id: 2, name: 'Emoji2', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEM4Face_Element.png', x: 0, y: 0, w: 36, h: 30 },
+        { spr: 'imgEM4Cone.png', x: -14, y: -22, w: 24, h: 26, anim: 'emojiBrowWave 1.8s infinite' },
+        { spr: 'imgEM4Horn.png', x: 14, y: 9, w: 16, h: 10, anim: 'emojiHandWave 1.2s infinite' }
+      ]},
+      { id: 3, name: 'Emoji3', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEM1Mouth@3x.png', x: 0, y: 10, w: 20, h: 10 },
+        { spr: 'imgEM1Glasses@3x.png', x: 0, y: -3, w: 48, h: 17, anim: 'emojiBrowWave 2.2s infinite' },
+        { spr: 'imgEM1Hand_1.png', x: -26, y: 10, w: 26, h: 25, anim: 'emojiHandWave 1.4s infinite' }
+      ]},
+      { id: 4, name: 'Emoji4', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEM2Eye_Left.png', x: -9, y: -6, w: 14, h: 11 },
+        { spr: 'imgEM2Eye_Right.png', x: 9, y: -6, w: 14, h: 11 },
+        { spr: 'imgEM7Mouth.png', x: 0, y: 10, w: 22, h: 13 },
+        { spr: 'imgEM2Hand_Right.png', x: -22, y: -2, w: 22, h: 28, anim: 'emojiHandWave 1.1s infinite' },
+        { spr: 'imgEM2Hand_Right.png', x: 22, y: 2, w: 22, h: 28, anim: 'emojiHandWave 1.1s infinite reverse' }
+      ]},
+      { id: 5, name: 'Emoji5', parts: [
+        { spr: 'Face.png', x: 0, y: 2, w: 45, h: 45 },
+        { spr: 'imgEM3Eye_Left.png', x: -9, y: 0, w: 14, h: 10 },
+        { spr: 'imgEM3Eye_Right.png', x: 9, y: 0, w: 14, h: 10 },
+        { spr: 'imgEM3Mouth.png', x: 0, y: 11, w: 22, h: 12 },
+        { spr: 'imgEM3Hat.png', x: 0, y: -16, w: 52, h: 25, anim: 'emojiBrowWave 2s infinite' },
+        { spr: 'imgEM3Hand_Left.png', x: -24, y: 8, w: 22, h: 28, anim: 'emojiHandWave 1.5s infinite' }
+      ]},
+      { id: 6, name: 'Emoji6', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEM6Eye.png', x: -10, y: -4, w: 6, h: 6, anim: 'emojiBlink 2.8s infinite' },
+        { spr: 'imgEM6Eye.png', x: 10, y: -4, w: 6, h: 6, anim: 'emojiBlink 2.8s infinite' },
+        { spr: 'imgEM6Glasses.png', x: 0, y: -4, w: 46, h: 21 },
+        { spr: 'imgEM6Mouth.png', x: 0, y: 11, w: 9, h: 10 }
+      ]},
+      { id: 7, name: 'Emoji7', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEM7Mouth.png', x: 0, y: 10, w: 32, h: 18 },
+        { spr: 'imgEM7StarLeft.png', x: -12, y: -8, w: 24, h: 26, anim: 'emojiStarEyeSpin 1.4s ease-in-out infinite' },
+        { spr: 'imgEM7StarRight.png', x: 13, y: -8, w: 24, h: 26, anim: 'emojiStarEyeSpin 1.4s ease-in-out infinite reverse' }
+      ]},
+      { id: 8, name: 'Emoji8', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEM5Eyebrow_Left.png', x: -8, y: -11, w: 13, h: 8, anim: 'emojiBrowWave 2s infinite' },
+        { spr: 'imgEM5Eyebrow_Right.png', x: 8, y: -13, w: 13, h: 8 },
+        { spr: 'imgEM8LeftEye.png', x: -7, y: 1, w: 8, h: 8 },
+        { spr: 'imgEM8RightEye.png', x: 7, y: 1, w: 8, h: 8 },
+        { spr: 'imgEM6Mouth.png', x: 0, y: 10, w: 10, h: 11 },
+        { spr: 'imgEM8LeftHand.png', x: -6, y: 16, w: 26, h: 22, anim: 'emojiHandWave 2.2s infinite' }
+      ]},
+      { id: 9, name: 'Emoji9', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'Eyebrows1.png', x: -7, y: -14, w: 14, h: 7 },
+        { spr: 'Eyebrows2.png', x: 8, y: -13, w: 14, h: 7 },
+        { spr: 'Eyes.png', x: 0, y: -6, w: 22, h: 13, anim: 'emojiBlink 3.2s infinite' },
+        { spr: 'Mouth.png', x: -1, y: 4, w: 15, h: 8 },
+        { spr: 'Hand.png', x: 20, y: 8, w: 24, h: 22, anim: 'emojiHandWave 1s infinite' }
+      ]},
+      { id: 10, name: 'Emoji10', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgE2Eye_Left.png', x: -7, y: -7, w: 9, h: 12, anim: 'emojiBlink 2.6s infinite' },
+        { spr: 'imgE2Eye_Right.png', x: 7, y: -7, w: 9, h: 12, anim: 'emojiBlink 2.6s infinite' },
+        { spr: 'imgE2Mouth.png', x: 0, y: 7, w: 18, h: 9 },
+        { spr: 'imgE2Hand_Left.png', x: -14, y: 20, w: 22, h: 20, anim: 'emojiHandWave 1.3s infinite' },
+        { spr: 'imgE2Hand_Right.png', x: 14, y: 20, w: 22, h: 20, anim: 'emojiHandWave 1.3s infinite reverse' }
+      ]},
+      { id: 11, name: 'Emoji11', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEyebrow_Left.png', x: -9, y: -13, w: 14, h: 8 },
+        { spr: 'imgEyebrow_Right.png', x: 9, y: -13, w: 14, h: 9, anim: 'emojiBrowWave 2s infinite' },
+        { spr: 'imgE4Eye_Left.png', x: -9, y: -6, w: 10, h: 10 },
+        { spr: 'imgE4Eye_Right.png', x: 8, y: -5, w: 7, h: 8 },
+        { spr: 'imgE4Mouth.png', x: 0, y: 9, w: 18, h: 8 },
+        { spr: 'imgE4Glasses.png', x: 10, y: 4, w: 21, h: 34 }
+      ]},
+      { id: 12, name: 'Emoji12', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'EyebrowLeft.png', x: -8, y: -11, w: 12, h: 9 },
+        { spr: 'EyebrowRight.png', x: 8, y: -11, w: 12, h: 9 },
+        { spr: 'YeyLeft.png', x: -5, y: -7, w: 9, h: 10 },
+        { spr: 'YeyLeft.png', x: 11, y: -7, w: 9, h: 10 },
+        { spr: 'Mouth.png', x: 0, y: 11, w: 18, h: 5 }
+      ]},
+      { id: 13, name: 'Emoji13', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEM13EyeShadowRight.png', x: -9, y: -4, w: 14, h: 17 },
+        { spr: 'imgEM13EyeShadowRight.png', x: 9, y: -4, w: 14, h: 17 },
+        { spr: 'imgEM13PupilRight.png', x: -9, y: -7, w: 6, h: 6, anim: 'emojiBrowWave 1.5s infinite' },
+        { spr: 'imgEM13PupilRight.png', x: 9, y: -7, w: 6, h: 6, anim: 'emojiBrowWave 1.5s infinite' },
+        { spr: 'imgEM13Mouth.png', x: 0, y: 11, w: 16, h: 6 }
+      ]},
+      { id: 14, name: 'Emoji14', parts: [
+        { spr: 'Face.png', x: 0, y: 0, w: 46, h: 46 },
+        { spr: 'imgEM14EyeBrowLeft.png', x: -10, y: -8, w: 16, h: 11 },
+        { spr: 'imgEM14EyeBrowRight.png', x: 10, y: -8, w: 16, h: 11 },
+        { spr: 'imgEM7Mouth.png', x: 0, y: 8, w: 30, h: 18 },
+        { spr: 'imgEM14TearLeft.png', x: -18, y: 2, w: 12, h: 14, anim: 'emojiHandWave 1s infinite' },
+        { spr: 'imgEM14TearRight.png', x: 18, y: 2, w: 12, h: 14, anim: 'emojiHandWave 1s infinite reverse' }
+      ]},
+      { id: 15, name: 'Emoji15', parts: [
+        { spr: 'imgEM15BodyBottom.png', x: 0, y: 6, w: 46, h: 30 },
+        { spr: 'imgEM15SmokeBottom.png', x: 0, y: -8, w: 42, h: 18, anim: 'emojiSmokeRise 1.6s infinite' },
+        { spr: 'imgEM15SmokeTop.png', x: 0, y: -18, w: 44, h: 18, anim: 'emojiSmokeRise 1.3s infinite' },
+        { spr: 'imgEM15Part1.png', x: -16, y: -18, w: 8, h: 8, anim: 'emojiStarEyeSpin 1.5s infinite' },
+        { spr: 'imgEM15Part4.png', x: 16, y: -18, w: 9, h: 8, anim: 'emojiStarEyeSpin 1.5s infinite reverse' },
+        { spr: 'imgEM15Mouth.png', x: 0, y: 12, w: 16, h: 6 }
+      ]},
+      { id: 16, name: 'Emoji16', parts: [
+        { spr: 'Hand.png', x: -6, y: 4, w: 34, h: 36, anim: 'emojiHandWave 0.65s infinite' },
+        { spr: 'Hand.png', x: 6, y: 2, w: 34, h: 36, anim: 'emojiHandWave 0.65s infinite reverse' },
+        { spr: 'imgEM16Particl.png', x: -16, y: -12, w: 10, h: 10, anim: 'emojiStarEyeSpin 1s infinite' },
+        { spr: 'imgEM16Particl.png', x: 0, y: -18, w: 12, h: 12, anim: 'emojiStarEyeSpin 1.2s infinite' },
+        { spr: 'imgEM16Particl.png', x: 16, y: -10, w: 10, h: 10, anim: 'emojiStarEyeSpin 1s infinite reverse' }
+      ]}
+    ];
+
+    function renderCompositeEmojiHtml(emojiId) {
+      const em = ORIGINAL_16_EMOJIS.find(e => e.id === emojiId) || ORIGINAL_16_EMOJIS[2];
+      return `
+        <div class="orig-emoji-stage" onclick="playSfx('emoji'); appState.activeEmojiId=(appState.activeEmojiId%16)+1; renderApp();" title="Tap to cycle Emoji1..16">
+          ${em.parts.map(p => `
+            <img
+              src="original_sprites/${p.spr}"
+              style="position:absolute; left:${26 + p.x - p.w/2}px; top:${26 + p.y - p.h/2}px; width:${p.w}px; height:${p.h}px; object-fit:contain; ${p.anim ? `animation:${p.anim};` : ''}"
+              alt=""
+            />
+          `).join('')}
+        </div>
+      `;
+    }
+
     const MECHANIC_BANNERS = [
       { id: 'portal', title: 'Portal Arrows', art: 'img_portal.png', boardIcon: 'Portal_blue.png', desc: 'Tap an arrow heading into a Portal to teleport it out of the linked exit Portal!' },
       { id: 'key_lock', title: 'Key & Lock', art: 'img_key_lock.png', boardIcon: 'Key.png', desc: 'Clear the arrow carrying the Golden Key to unlock all Locked arrows on the board.' },
@@ -585,12 +899,16 @@
     const ARROW_PALETTE = ['#3568FF', '#10B981', '#F59E0B', '#EC4899', '#8B5CF6', '#06B6D4', '#EF4444'];
 
     // =========================================================================
-    // 2. LEVEL LOADER (FROM BACKEND API OR DETERMINISTIC LEVEL GENERATOR)
+    // 3. LEVEL LOADER & TRAJECTORY / VFX ENGINE
     // =========================================================================
     async function loadLevel(levelNum) {
       appState.level = Math.max(1, Math.min(1055, Number(levelNum) || 1));
       appState.lives = 3;
       appState.activeBooster = null;
+      appState.hintedArrowId = null;
+      appState.shakingArrowId = null;
+      appState.launchingArrows = {};
+      appState.revealedDots = {};
 
       try {
         const res = await fetch(`http://127.0.0.1:3480/api/levels/${appState.level}`);
@@ -606,7 +924,7 @@
               dir: a.direction === 0 ? 'U' : a.direction === 1 ? 'R' : a.direction === 2 ? 'D' : 'L',
               color: ARROW_PALETTE[idx % ARROW_PALETTE.length],
               cleared: false,
-              special: idx === 0 && appState.level >= 5 ? 'key' : idx === 1 && appState.level >= 10 ? 'portal' : null
+              special: idx === 0 ? 'key' : idx === 1 ? 'portal' : idx === 2 ? 'lock' : null
             }));
             renderApp();
             return;
@@ -614,7 +932,6 @@
         }
       } catch (e) {}
 
-      // Clean deterministic 5x5 playable board with guaranteed solvable sequence
       appState.gridCols = 5;
       appState.gridRows = 5;
       appState.difficulty = appState.level % 4 === 0 ? 'Hard' : appState.level % 2 === 0 ? 'Medium' : 'Easy';
@@ -632,7 +949,7 @@
     function isArrowBlocked(arrow) {
       const occupied = new Set();
       appState.boardArrows.forEach(a => {
-        if (!a.cleared && a.id !== arrow.id) {
+        if (!a.cleared && !appState.launchingArrows[a.id] && a.id !== arrow.id) {
           a.cells.forEach(([c, r]) => occupied.add(`${c},${r}`));
         }
       });
@@ -650,30 +967,67 @@
       return false;
     }
 
+    function launchArrowSmoothly(arrow) {
+      const dx = arrow.dir === 'R' ? 280 : arrow.dir === 'L' ? -280 : 0;
+      const dy = arrow.dir === 'D' ? 280 : arrow.dir === 'U' ? -280 : 0;
+      appState.launchingArrows[arrow.id] = { dx, dy };
+      appState.showTutorialFinger = false;
+      if (appState.hintedArrowId === arrow.id) appState.hintedArrowId = null;
+
+      arrow.cells.forEach(([c, r]) => {
+        appState.revealedDots[`${c},${r}`] = arrow.color;
+      });
+
+      if (arrow.special === 'key') {
+        triggerKeyUnlockVfx();
+        const locked = appState.boardArrows.find(a => a.special === 'lock');
+        if (locked) locked.special = null;
+      }
+
+      const happyPool = [3, 5, 7, 15, 16];
+      appState.activeEmojiId = happyPool[Math.floor(Math.random() * happyPool.length)];
+      renderApp();
+
+      setTimeout(() => {
+        arrow.cleared = true;
+        delete appState.launchingArrows[arrow.id];
+        checkBoardWin();
+      }, 310);
+    }
+
     function tapArrow(id) {
       const arrow = appState.boardArrows.find(a => a.id === id);
-      if (!arrow || arrow.cleared) return;
+      if (!arrow || arrow.cleared || appState.launchingArrows[arrow.id]) return;
 
-      if (appState.activeBooster === 'eraser' || appState.activeBooster === 'magic') {
-        arrow.cleared = true;
+      if (appState.activeBooster === 'eraser') {
         appState.activeBooster = null;
         playSfx('fill_square');
-        checkBoardWin();
+        launchArrowSmoothly(arrow);
         return;
       }
 
       if (isArrowBlocked(arrow)) {
         appState.lives = Math.max(0, appState.lives - 1);
+        appState.shakingArrowId = arrow.id;
+        appState.heartLostAnim = true;
+        appState.errorFlash = true;
+        appState.activeEmojiId = 14;
         playSfx('error');
-        if (appState.lives === 0) {
-          playSfx('out_of_lives');
-          appState.screen = 'SecondChancePopup';
-        }
         renderApp();
+
+        setTimeout(() => {
+          appState.shakingArrowId = null;
+          appState.heartLostAnim = false;
+          appState.errorFlash = false;
+          if (appState.lives === 0) {
+            playSfx('out_of_lives');
+            appState.screen = 'SecondChancePopup';
+          }
+          renderApp();
+        }, 500);
       } else {
-        arrow.cleared = true;
         playSfx('fill_square');
-        checkBoardWin();
+        launchArrowSmoothly(arrow);
       }
     }
 
@@ -682,9 +1036,14 @@
       if (remaining === 0) {
         playSfx('win');
         appState.coins += 25;
+        appState.activeEmojiId = 7;
         appState.screen = 'WinScreen';
+        renderApp();
+        triggerConfettiRainVfx();
+        triggerCoinFlyVfx();
+      } else {
+        renderApp();
       }
-      renderApp();
     }
 
     function useBooster(type) {
@@ -705,9 +1064,16 @@
         playSfx('hint');
         const free = appState.boardArrows.find(a => !a.cleared && !isArrowBlocked(a)) || appState.boardArrows.find(a => !a.cleared);
         if (free) {
-          free.cleared = true;
-          checkBoardWin();
+          appState.hintedArrowId = free.id;
+          appState.showTutorialFinger = true;
+          renderApp();
         }
+        return;
+      }
+      if (type === 'magic') {
+        playSfx('DailyChallengeStarFlyAnimation');
+        const active = appState.boardArrows.filter(a => !a.cleared);
+        active.slice(0, 2).forEach(a => launchArrowSmoothly(a));
         return;
       }
       appState.activeBooster = appState.activeBooster === type ? null : type;
@@ -715,7 +1081,102 @@
     }
 
     // =========================================================================
-    // 3. UI COMPONENTS (EXACT 1:1 UNITY PREFAB STRUCTURE)
+    // 4. VFX OVERLAY ANIMATIONS (SPINE COINS, CONFETTI, KEY-TO-LOCK)
+    // =========================================================================
+    function triggerCoinFlyVfx() {
+      playSfx('win');
+      const layer = document.getElementById('vfxLayer');
+      if (!layer) return;
+      const frames = ['spine_coin_01.png', 'spine_coin_02.png', 'spine_coin_03.png', 'spine_coin_08.png', 'spine_coin_09.png'];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('img');
+        el.src = `original_sprites/${frames[i % frames.length]}`;
+        const sx = 180 + (Math.random() - 0.5) * 90;
+        const sy = 410 + (Math.random() - 0.5) * 80;
+        el.style.cssText = `
+          position:absolute; left:${sx}px; top:${sy}px; width:28px; height:28px;
+          transition: transform 0.66s cubic-bezier(0.2, 0.85, 0.35, 1), opacity 0.66s ease-in;
+        `;
+        layer.appendChild(el);
+        setTimeout(() => {
+          el.style.transform = `translate(${68 - sx}px, ${24 - sy}px) rotate(${360 + i * 45}deg) scale(0.55)`;
+        }, 20 + i * 45);
+        setTimeout(() => {
+          el.remove();
+          if (i === 4) {
+            appState.coins += 25;
+            const w = document.querySelector('.orig-wallet');
+            if (w) {
+              w.classList.remove('wallet-pop');
+              void w.offsetWidth;
+              w.classList.add('wallet-pop');
+              const v = w.querySelector('.coin-val');
+              if (v) v.textContent = appState.coins;
+            }
+          }
+        }, 700 + i * 45);
+      }
+    }
+
+    function triggerConfettiRainVfx() {
+      const layer = document.getElementById('vfxLayer');
+      if (!layer) return;
+      const colors = ['#3568FF', '#10B981', '#F59E0B', '#EC4899', '#8B5CF6', '#06B6D4'];
+      for (let i = 0; i < 40; i++) {
+        const c = document.createElement('div');
+        const x = Math.random() * 355 + 10;
+        const dur = 1.2 + Math.random() * 1.1;
+        c.style.cssText = `
+          position:absolute; left:${x}px; top:-16px;
+          width:${7 + (i % 5)}px; height:${12 + (i % 6)}px;
+          background:${colors[i % colors.length]}; border-radius:3px;
+          transition: transform ${dur}s linear, opacity ${dur}s ease-in;
+        `;
+        layer.appendChild(c);
+        setTimeout(() => {
+          c.style.transform = `translate(${(Math.random() - 0.5) * 110}px, 820px) rotate(${360 + Math.random() * 360}deg)`;
+          c.style.opacity = '0.2';
+        }, 20 + (i % 10) * 35);
+        setTimeout(() => c.remove(), (dur + 0.4) * 1000);
+      }
+    }
+
+    function triggerKeyUnlockVfx() {
+      const layer = document.getElementById('vfxLayer');
+      if (!layer) return;
+      const key = document.createElement('img');
+      key.src = 'original_sprites/Key.png';
+      key.style.cssText = `
+        position:absolute; left:95px; top:275px; width:34px; height:34px;
+        transition: all 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+      `;
+      layer.appendChild(key);
+      setTimeout(() => {
+        key.style.left = '130px';
+        key.style.top = '475px';
+        key.style.transform = 'rotate(360deg) scale(1.35)';
+      }, 20);
+      setTimeout(() => {
+        key.remove();
+        ['Lock_parts_0.png', 'Lock_parts_1.png', 'Lock_parts_2.png'].forEach((part, idx) => {
+          const p = document.createElement('img');
+          p.src = `original_sprites/${part}`;
+          p.style.cssText = `
+            position:absolute; left:135px; top:480px; width:20px; height:20px;
+            transition: all 0.42s ease-out;
+          `;
+          layer.appendChild(p);
+          setTimeout(() => {
+            p.style.transform = `translate(${(idx - 1) * 42}px, ${-28 + idx * 18}px) rotate(${(idx - 1) * 95}deg)`;
+            p.style.opacity = '0';
+          }, 15);
+          setTimeout(() => p.remove(), 460);
+        });
+      }, 500);
+    }
+
+    // =========================================================================
+    // 5. UI COMPONENTS (EXACT 1:1 UNITY PREFAB STRUCTURE)
     // =========================================================================
     function renderTopNav({ showBack = false, backTarget = 'MainMenu_InApp', title = '', showWallet = true, showNoAds = true, showSettings = true, showTrophy = false }) {
       return `
@@ -727,7 +1188,7 @@
               </button>
             ` : ''}
             ${showWallet ? `
-              <div class="orig-wallet" onclick="selectScreen('StoreFrontWindow')">
+              <div class="orig-wallet" onclick="triggerCoinFlyVfx()">
                 <img class="coin-ic" src="original_sprites/ing_Coin.png" alt="Coin" />
                 <span class="coin-val">${appState.coins}</span>
                 <img class="plus-ic" src="original_sprites/img_wallet_add_coins.png" alt="+" />
@@ -788,15 +1249,23 @@
       for (let r = 1; r <= rows; r++) {
         for (let c = 1; c <= cols; c++) {
           const [x, y] = pt(c, r);
+          const revColor = appState.revealedDots[`${c},${r}`];
           if (appState.showGrid) {
-            dotsHtml += `<rect x="${x - stepX/2 + 2}" y="${y - stepY/2 + 2}" width="${stepX - 4}" height="${stepY - 4}" rx="7" fill="none" stroke="rgba(53,104,255,0.18)" stroke-width="1.2"/>`;
+            dotsHtml += `<rect x="${x - stepX/2 + 2}" y="${y - stepY/2 + 2}" width="${stepX - 4}" height="${stepY - 4}" rx="7" fill="none" stroke="rgba(53,104,255,0.18)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
           }
-          dotsHtml += `<circle cx="${x}" cy="${y}" r="4.2" fill="#CBD5E1" />`;
+          if (revColor) {
+            dotsHtml += `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="${revColor}" stroke-width="2" opacity="0.45" />`;
+            dotsHtml += `<circle cx="${x}" cy="${y}" r="5.2" fill="${revColor}" />`;
+          } else {
+            dotsHtml += `<circle cx="${x}" cy="${y}" r="4.2" fill="#CBD5E1" />`;
+          }
         }
       }
 
       let arrowsHtml = '';
+      let fingerHtml = '';
       const strokeW = Math.max(10, Math.min(18, Math.floor(stepX * 0.34)));
+
       appState.boardArrows.forEach(a => {
         if (a.cleared) return;
         const points = a.cells.map(([c, r]) => pt(c, r));
@@ -805,29 +1274,52 @@
         const tail = points[0];
         const rot = a.dir === 'R' ? 0 : a.dir === 'D' ? 90 : a.dir === 'L' ? 180 : -90;
 
+        const launch = appState.launchingArrows[a.id];
+        const isShaking = appState.shakingArrowId === a.id;
+        const isHinted = appState.hintedArrowId === a.id;
+        const strokeColor = isShaking ? '#EF4444' : a.color;
+
         let badgeImg = '';
-        if (a.special === 'portal') badgeImg = `<image href="original_sprites/Portal_blue.png" x="${tail[0]-12}" y="${tail[1]-12}" width="24" height="24"/>`;
-        if (a.special === 'key') badgeImg = `<image href="original_sprites/Key.png" x="${tail[0]-11}" y="${tail[1]-11}" width="22" height="22"/>`;
+        if (a.special === 'portal') badgeImg = `<g style="transform-origin:${tail[0]}px ${tail[1]}px; animation:portalSpin 2.6s linear infinite;"><image href="original_sprites/Portal_blue.png" x="${tail[0]-12}" y="${tail[1]-12}" width="24" height="24"/></g>`;
+        if (a.special === 'key') badgeImg = `<g style="transform-origin:${tail[0]}px ${tail[1]}px; animation:keyFloat 1.8s ease-in-out infinite;"><image href="original_sprites/Key.png" x="${tail[0]-11}" y="${tail[1]-11}" width="22" height="22"/></g>`;
         if (a.special === 'lock') badgeImg = `<image href="original_sprites/Lock.png" x="${tail[0]-11}" y="${tail[1]-11}" width="22" height="22"/>`;
         if (a.special === 'stop') badgeImg = `<image href="original_sprites/Stop_Dot.png" x="${tail[0]-10}" y="${tail[1]-10}" width="20" height="20"/>`;
-        if (a.special === 'magnet') badgeImg = `<image href="original_sprites/magnet.png" x="${tail[0]-11}" y="${tail[1]-11}" width="22" height="22"/>`;
+        if (a.special === 'magnet') badgeImg = `<g style="transform-origin:${tail[0]}px ${tail[1]}px; animation:magnetPulse 1.6s ease-in-out infinite;"><image href="original_sprites/magnet.png" x="${tail[0]-11}" y="${tail[1]-11}" width="22" height="22"/></g>`;
+
+        const animStyle = launch
+          ? `transform: translate(${launch.dx}px, ${launch.dy}px); opacity: 0; transition: transform 0.3s cubic-bezier(0.3, 0.05, 0.9, 0.6), opacity 0.3s;`
+          : isShaking
+          ? `animation: mistakeShake 0.45s ease-in-out;`
+          : isHinted
+          ? `animation: hintArrowGlow 1.1s ease-in-out infinite;`
+          : '';
 
         arrowsHtml += `
-          <g style="cursor:pointer;" onclick="tapArrow(${a.id})">
+          <g style="cursor:pointer; ${animStyle}" onclick="tapArrow(${a.id})">
             <path d="${d}" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="${strokeW + 2}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 3)" />
-            <path d="${d}" fill="none" stroke="${a.color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" />
             <g transform="translate(${head[0]}, ${head[1]}) rotate(${rot})">
               <polygon points="-4,-10 12,0 -4,10" fill="#FFFFFF" />
             </g>
             ${badgeImg}
           </g>
         `;
+
+        if ((isHinted || (appState.showTutorialFinger && a.id === 1)) && !launch) {
+          fingerHtml = `
+            <g transform="translate(${head[0]}, ${head[1]})" style="pointer-events:none;">
+              <image href="original_sprites/spine_round_wave.png" x="-26" y="-26" width="52" height="52" style="transform-origin:0px 0px; animation:roundWaveExpand 1.2s ease-out infinite;" />
+              <image href="original_sprites/spine_cursor_finger.png" x="-6" y="-4" width="42" height="48" style="transform-origin:10px 10px; animation:cursorFingerTap 1.2s ease-in-out infinite;" />
+            </g>
+          `;
+        }
       });
 
       return `
         <svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" style="max-width:315px; max-height:315px;">
           ${dotsHtml}
           ${arrowsHtml}
+          ${fingerHtml}
         </svg>
       `;
     }
@@ -847,16 +1339,18 @@
                 <div class="orig-widget-card" onclick="appState.mechanicIndex=${idx}; selectScreen('MechanicsTutorialPopup')">
                   <span class="w-tag">Mechanic</span>
                   <div class="w-title">${m.title}</div>
-                  <img class="w-art" src="original_sprites/${m.art}" alt="${m.title}" />
+                  <img class="w-art" style="animation-delay:${idx * 0.25}s" src="original_sprites/${m.art}" alt="${m.title}" />
                 </div>
               `).join('')}
             </div>
 
             <div class="orig-logo-area">
-              <img class="orig-logo-icon" src="original_sprites/AppIcon.png" alt="Arrow Puzzle" />
+              <div class="orig-logo-wrap">
+                <img src="original_sprites/AppIcon.png" alt="Arrow Puzzle" />
+              </div>
               <div class="orig-logo-title">Arrow Puzzle</div>
               <div style="display:flex; align-items:center; gap:8px; background:rgba(53,104,255,0.1); padding:6px 14px; border-radius:999px; font-size:12px; font-weight:800;">
-                <img src="original_sprites/Icn_Heart_Active_Full.png" style="width:18px;height:18px;" alt="Heart" />
+                <img src="original_sprites/Icn_Heart_Active_Full.png" style="width:18px;height:18px; animation:heartBeatIdle 2s infinite;" alt="Heart" />
                 <span>Level ${appState.level} / 1,055 Main Levels</span>
               </div>
               <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
@@ -891,19 +1385,19 @@
           modalHtml = `
             <div class="orig-modal-backdrop">
               <div class="orig-popup-card">
-                <div style="position:relative; width:120px; height:110px; display:flex; align-items:center; justify-content:center;">
-                  <img src="original_sprites/img_boost_rays.png" style="position:absolute; width:150px; height:150px; opacity:0.65;" alt="" />
+                <div style="position:relative; width:125px; height:115px; display:flex; align-items:center; justify-content:center;">
+                  <img src="original_sprites/img_boost_rays.png" style="position:absolute; width:155px; height:155px; opacity:0.7; animation:raysSpinSlow 8s linear infinite;" alt="" />
                   <img src="original_sprites/Face.png" style="width:76px; height:76px; position:relative;" alt="Emoji" />
-                  <img src="original_sprites/imgEM7StarLeft.png" style="width:28px; position:absolute; top:22px; left:24px;" alt="*" />
-                  <img src="original_sprites/imgEM7StarRight.png" style="width:28px; position:absolute; top:22px; right:24px;" alt="*" />
-                  <img src="original_sprites/Mouth.png" style="width:28px; position:absolute; bottom:24px;" alt="" />
+                  <img src="original_sprites/imgEM7StarLeft.png" style="width:28px; position:absolute; top:22px; left:24px; animation:emojiStarEyeSpin 1.2s infinite;" alt="*" />
+                  <img src="original_sprites/imgEM7StarRight.png" style="width:28px; position:absolute; top:22px; right:24px; animation:emojiStarEyeSpin 1.2s infinite reverse;" alt="*" />
+                  <img src="original_sprites/imgEM7Mouth.png" style="width:32px; position:absolute; bottom:24px;" alt="" />
                 </div>
                 <h2 style="font-size:22px; font-weight:900;">Level ${appState.level} Completed!</h2>
                 <div style="display:flex; align-items:center; gap:8px; background:rgba(53,104,255,0.1); padding:8px 18px; border-radius:14px;">
-                  <img src="original_sprites/img_boost_coins.png" style="width:36px; height:36px; object-fit:contain;" alt="Coins" />
+                  <img src="original_sprites/spine_coin_01.png" style="width:34px; height:34px; object-fit:contain; animation:emojiStarEyeSpin 1.6s infinite;" alt="Coins" />
                   <span style="font-size:18px; font-weight:900; color:#F59E0B;">+25 Coins</span>
                 </div>
-                <button class="orig-btn-primary" style="width:100%; background:#10B981;" onclick="appState.coins+=25; loadLevel(appState.level + 1); selectScreen('GameWindow_Standard')">
+                <button class="orig-btn-primary" style="width:100%; background:#10B981;" onclick="triggerCoinFlyVfx(); loadLevel(appState.level + 1); selectScreen('GameWindow_Standard')">
                   <span>Claim x2 Coins (+50)</span>
                 </button>
                 <button class="orig-btn-primary" style="width:100%;" onclick="loadLevel(appState.level + 1); selectScreen('GameWindow_Standard')">
@@ -920,7 +1414,7 @@
                   <img src="original_sprites/ic_close.png" style="width:18px;height:18px;" alt="X" />
                 </button>
                 <h2 style="font-size:21px; font-weight:900; color:#EF4444;">Out of Lives!</h2>
-                <img src="original_sprites/uipkg_img_out_of_lives_heart@3x.png" style="width:108px; height:96px; object-fit:contain;" alt="Out of Lives Heart" />
+                <img src="original_sprites/uipkg_img_out_of_lives_heart@3x.png" style="width:108px; height:96px; object-fit:contain; animation:heartBeatIdle 1.6s infinite;" alt="Out of Lives Heart" />
                 <p style="font-size:13px; opacity:0.8;">Refill your hearts to keep clearing this level!</p>
                 <button class="orig-btn-primary" style="width:100%;" onclick="appState.lives=3; selectScreen('GameWindow_Standard')">
                   <span>Continue • 150 Coins</span>
@@ -940,9 +1434,9 @@
                   <img src="original_sprites/ic_close.png" style="width:18px;height:18px;" alt="X" />
                 </button>
                 <h2 style="font-size:20px; font-weight:900;">Get Boosters</h2>
-                <div style="position:relative; width:120px; height:120px; display:flex; align-items:center; justify-content:center;">
-                  <img src="original_sprites/img_get_booster_ray.png" style="position:absolute; width:130px; height:130px;" alt="" />
-                  <img src="original_sprites/img_booster_hint_light_theme.png" style="width:74px; height:74px; position:relative;" alt="Hint" />
+                <div style="position:relative; width:125px; height:125px; display:flex; align-items:center; justify-content:center;">
+                  <img src="original_sprites/img_get_booster_ray.png" style="position:absolute; width:135px; height:135px; animation:raysSpinSlow 7s linear infinite;" alt="" />
+                  <img src="original_sprites/img_booster_hint_light_theme.png" style="width:74px; height:74px; position:relative; animation:logoFloatBounce 2.2s infinite;" alt="Hint" />
                 </div>
                 <button class="orig-btn-primary" style="width:100%;" onclick="appState.boosters.hint+=3; selectScreen('GameWindow_Standard')">
                   <span>Refill +3 Hints</span>
@@ -956,7 +1450,7 @@
               <div class="orig-popup-card">
                 <span style="font-size:11px; font-weight:800; color:#3568FF; text-transform:uppercase;">Mechanic Guide</span>
                 <h2 style="font-size:21px; font-weight:900;">${m.title}</h2>
-                <img src="original_sprites/${m.art}" style="width:130px; height:130px; object-fit:contain;" alt="${m.title}" />
+                <img src="original_sprites/${m.art}" style="width:130px; height:130px; object-fit:contain; animation:logoFloatBounce 2.4s infinite;" alt="${m.title}" />
                 <p style="font-size:13px; opacity:0.82; line-height:1.45;">${m.desc}</p>
                 <button class="orig-btn-primary" style="width:100%;" onclick="selectScreen('GameWindow_Standard')">
                   <span>Got It! Play Now</span>
@@ -976,30 +1470,30 @@
               </div>
               <div class="orig-hearts-row">
                 ${[1, 2, 3].map(h => `
-                  <img src="original_sprites/${h <= appState.lives ? 'Icn_Heart_Active_Full.png' : 'Icn_Heart_Inactive_Body.png'}" alt="Heart" />
+                  <img
+                    class="${h <= appState.lives ? 'heart-alive' : (appState.heartLostAnim && h === appState.lives + 1 ? 'heart-shatter' : '')}"
+                    src="original_sprites/${h <= appState.lives ? 'Icn_Heart_Active_Full.png' : 'Icn_Heart_Inactive_Body.png'}"
+                    alt="Heart"
+                  />
                 `).join('')}
               </div>
               <div class="orig-difficulty-label">${appState.difficulty}</div>
             </div>
 
             <div class="orig-emoji-strip">
-              <div class="orig-emoji-composite" onclick="playSfx('emoji'); appState.emojiIndex=(appState.emojiIndex+1)%2; renderApp();">
-                <img class="em-face" src="original_sprites/Face.png" alt="Face" />
-                <img class="em-eyes" src="original_sprites/Eyes.png" alt="Eyes" />
-                <img class="em-mouth" src="original_sprites/Mouth.png" alt="Mouth" />
-                ${appState.emojiIndex === 0 ? `<img class="em-glasses" src="original_sprites/imgEM1Glasses@3x.png" alt="Glasses" />` : ''}
-              </div>
+              ${renderCompositeEmojiHtml(appState.activeEmojiId)}
               <div class="orig-emoji-toast">
-                ${appState.activeBooster ? `Tap any arrow to use <b>${appState.activeBooster.toUpperCase()}</b>` : 'Tap unblocked arrows to clear the board!'}
+                ${appState.activeBooster ? `Tap any arrow to use <b>${appState.activeBooster.toUpperCase()}</b>` : `<b>Emoji${appState.activeEmojiId}</b> • Tap unblocked arrows!`}
               </div>
             </div>
 
             <div class="orig-board-card">
+              <div class="orig-error-overlay ${appState.errorFlash ? 'flash' : ''}"></div>
               ${renderBoardSvg()}
             </div>
 
             <div class="orig-boosters-bar">
-              <button class="orig-booster-btn" onclick="useBooster('hint')" title="Hint">
+              <button class="orig-booster-btn ${appState.hintedArrowId ? 'active-tool' : ''}" onclick="useBooster('hint')" title="Hint">
                 <img class="b-icon" src="original_sprites/img_booster_hint_light_theme.png" alt="Hint" />
                 <span class="orig-booster-badge">${appState.boosters.hint}</span>
               </button>
@@ -1007,7 +1501,7 @@
                 <img class="b-icon" src="original_sprites/img_booster_eraser_light_theme.png" alt="Eraser" />
                 <span class="orig-booster-badge">${appState.boosters.eraser}</span>
               </button>
-              <button class="orig-booster-btn ${appState.activeBooster === 'magic' ? 'active-tool' : ''}" onclick="useBooster('magic')" title="Magic Stick">
+              <button class="orig-booster-btn" onclick="useBooster('magic')" title="Magic Stick">
                 <img class="b-icon" src="original_sprites/img_booster_magic_stick_light_theme.png" alt="Magic Stick" />
                 <span class="orig-booster-badge">${appState.boosters.magic}</span>
               </button>
@@ -1030,7 +1524,7 @@
           ${renderTopNav({ showBack: false, title: 'Daily Challenges', showWallet: true, showNoAds: false, showSettings: true })}
           <div class="orig-body" style="padding:10px 14px; gap:10px;">
             <div style="background:#FFFFFF; color:#161A24; border-radius:20px; padding:14px; display:flex; align-items:center; gap:14px; box-shadow:0 6px 18px rgba(0,0,0,0.06);">
-              <img src="original_sprites/dailyChallengeCup1@2x.png" style="width:66px; height:66px; object-fit:contain;" alt="Cup" />
+              <img src="original_sprites/dailyChallengeCup1@2x.png" style="width:66px; height:66px; object-fit:contain; animation:logoFloatBounce 3s infinite;" alt="Cup" />
               <div style="flex:1;">
                 <div style="font-size:15px; font-weight:900;">October Trophy</div>
                 <div style="font-size:12px; color:#6B7280; margin:3px 0 8px;">18 / 31 Days Completed</div>
@@ -1081,22 +1575,22 @@
           ${renderTopNav({ showBack: false, title: 'Store', showWallet: true, showNoAds: false, showSettings: true })}
           <div class="orig-body" style="padding:10px 14px; gap:10px; overflow-y:auto;">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-              <div style="background:linear-gradient(135deg, #3568FF, #1D4ED8); color:#fff; border-radius:18px; padding:12px; cursor:pointer;" onclick="appState.coins+=1000; renderApp();">
+              <div style="background:linear-gradient(135deg, #3568FF, #1D4ED8); color:#fff; border-radius:18px; padding:12px; cursor:pointer;" onclick="triggerCoinFlyVfx();">
                 <div style="font-size:10px; font-weight:800;">SPECIAL BUNDLE</div>
                 <div style="font-size:15px; font-weight:900; margin:2px 0 6px;">Starter Pack</div>
-                <img src="original_sprites/starter_pack_icon_floating.png" style="width:64px; height:64px; object-fit:contain;" alt="" />
+                <img src="original_sprites/starter_pack_icon_floating.png" style="width:64px; height:64px; object-fit:contain; animation:widgetBob 2.6s infinite;" alt="" />
                 <div style="margin-top:6px; background:#fff; color:#1D4ED8; font-weight:900; font-size:12px; padding:5px 10px; border-radius:10px; text-align:center;">+1,000 Coins</div>
               </div>
-              <div style="background:linear-gradient(135deg, #F59E0B, #D97706); color:#fff; border-radius:18px; padding:12px; cursor:pointer;" onclick="appState.coins+=5000; renderApp();">
+              <div style="background:linear-gradient(135deg, #F59E0B, #D97706); color:#fff; border-radius:18px; padding:12px; cursor:pointer;" onclick="triggerCoinFlyVfx();">
                 <div style="font-size:10px; font-weight:800;">BEST VALUE</div>
                 <div style="font-size:15px; font-weight:900; margin:2px 0 6px;">Master Offer</div>
-                <img src="original_sprites/master_offer_icon_floating.png" style="width:64px; height:64px; object-fit:contain;" alt="" />
+                <img src="original_sprites/master_offer_icon_floating.png" style="width:64px; height:64px; object-fit:contain; animation:widgetBob 2.6s infinite reverse;" alt="" />
                 <div style="margin-top:6px; background:#fff; color:#D97706; font-weight:900; font-size:12px; padding:5px 10px; border-radius:10px; text-align:center;">+5,000 Coins</div>
               </div>
             </div>
             <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
               ${packs.map(p => `
-                <div onclick="appState.coins+=${p.coins}; playSfx('button_click'); renderApp();" style="background:#FFFFFF; color:#161A24; border-radius:16px; padding:10px 6px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer;">
+                <div onclick="triggerCoinFlyVfx();" style="background:#FFFFFF; color:#161A24; border-radius:16px; padding:10px 6px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer;">
                   <img src="original_sprites/${p.icon}" style="width:46px; height:46px; object-fit:contain;" alt="" />
                   <div style="font-size:12px; font-weight:900;">${p.coins}</div>
                   <div style="background:#3568FF; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:8px; width:90%; text-align:center;">FREE</div>
@@ -1130,9 +1624,9 @@
               </div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-              ${awards.map(a => `
-                <div style="background:#FFFFFF; color:#161A24; border-radius:16px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:6px;">
-                  <img src="original_sprites/${a.img}" style="width:56px; height:56px; object-fit:contain;" alt="${a.title}" />
+              ${awards.map((a, idx) => `
+                <div onclick="triggerConfettiRainVfx()" style="background:#FFFFFF; color:#161A24; border-radius:16px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;">
+                  <img src="original_sprites/${a.img}" style="width:56px; height:56px; object-fit:contain; animation:widgetBob ${2.5 + idx*0.2}s infinite;" alt="${a.title}" />
                   <div style="font-size:12.5px; font-weight:800;">${a.title}</div>
                 </div>
               `).join('')}
@@ -1165,7 +1659,7 @@
         return;
       }
 
-      // 7. ModulesLabWindow (11 Separated Game Modules in CONVERT/Games/*)
+      // 7. ModulesLabWindow
       if (s === 'ModulesLabWindow') {
         const modules = [
           'CoreArrowEscape', 'DailyChallengeCalendar', 'ArrowMasterCup', 'KeyLockMatrix',
