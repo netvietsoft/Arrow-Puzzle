@@ -1,242 +1,1215 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arrow Puzzle: NextAI Edition — Interactive HTML5 Web Game Portal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arrow Puzzle — Giao Diện Gốc 1:1 &amp; NextAI Edition</title>
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     body {
-      margin: 0;
-      background: #0B0F19;
-      color: #F8FAFC;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: #0d1322;
+      color: #f8fafc;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
     }
-    header {
-      background: #0F172A;
-      border-bottom: 1px solid #1E293B;
-      padding: 12px 24px;
+    /* Top Switcher Bar */
+    .top-switcher {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 16px;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+      z-index: 100;
     }
-    .brand {
+    .top-switcher-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
     }
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0284C7, #38BDF8);
+    .top-switcher-brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+    .ui-switch-group {
+      display: flex;
+      gap: 6px;
+      background: #090d16;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .ui-switch-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ui-switch-btn.active {
+      background: #3568FF;
+      color: #FFFFFF;
+    }
+
+    /* Main Stage Container */
+    .stage-wrap {
+      flex: 1;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 20px;
-      color: #0F172A;
+      padding: 14px;
     }
-    .hud-pills {
+
+    /* ======================================================================
+       1:1 ORIGINAL UNITY GAME CONTAINER (375 x 812 Reference Aspect)
+       ====================================================================== */
+    .game-shell {
+      width: 390px;
+      max-width: 100%;
+      height: 820px;
+      max-height: calc(100vh - 68px);
+      background: #F4F5F8;
+      color: #161A24;
+      border-radius: 36px;
+      border: 8px solid #1e293b;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
-    .pill {
-      background: #1E293B;
-      border: 1px solid #334155;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 700;
+    .game-shell.orig-dark {
+      background: #151924;
+      color: #FFFFFF;
+    }
+    .game-shell.nextai-cyber {
+      background: #0A0E17;
+      color: #F8FAFC;
+      border-color: #10B981;
+      box-shadow: 0 24px 60px rgba(16, 185, 129, 0.22);
+    }
+
+    /* NavBarController_DefaultNoBg (44pt) */
+    .orig-navbar {
+      height: 48px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 15;
+      flex-shrink: 0;
+    }
+    .orig-nav-left, .orig-nav-right {
       display: flex;
       align-items: center;
       gap: 6px;
+      z-index: 2;
     }
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      padding: 10px 24px;
-      background: #111827;
-      border-bottom: 1px solid #1E293B;
-      overflow-x: auto;
-    }
-    .nav-btn {
-      background: #1E293B;
-      color: #CBD5E1;
-      border: 1px solid #334155;
-      padding: 8px 16px;
+    .orig-icon-btn {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-      white-space: nowrap;
-      transition: all 0.15s;
     }
-    .nav-btn:hover {
-      border-color: #38BDF8;
-      color: #F8FAFC;
+    .orig-icon-btn img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
     }
-    main {
+    .game-shell:not(.orig-dark):not(.nextai-cyber) .orig-icon-btn img.tint-adapt {
+      filter: brightness(0.12);
+    }
+    .game-shell.orig-dark .orig-icon-btn img.tint-adapt,
+    .game-shell.nextai-cyber .orig-icon-btn img.tint-adapt {
+      filter: brightness(0) invert(1);
+    }
+    .orig-wallet {
+      height: 30px;
+      background: #FFFFFF;
+      border-radius: 15px;
+      padding: 0 4px 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(22, 26, 36, 0.08);
+      cursor: pointer;
+      border: 1px solid rgba(22, 26, 36, 0.06);
+    }
+    .game-shell.orig-dark .orig-wallet,
+    .game-shell.nextai-cyber .orig-wallet {
+      background: #232A3B;
+      color: #FFFFFF;
+      border-color: rgba(255,255,255,0.08);
+    }
+    .orig-wallet .coin-ic { width: 20px; height: 20px; object-fit: contain; }
+    .orig-wallet .coin-val { font-size: 13px; font-weight: 800; padding-right: 2px; }
+    .orig-wallet .plus-ic { width: 20px; height: 20px; object-fit: contain; }
+    .orig-nav-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    /* Body & Background */
+    .orig-body {
       flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 390px;
-      gap: 20px;
-      padding: 20px 24px;
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    @media (max-width: 980px) {
-      main { grid-template-columns: 1fr; }
-    }
-    .board-stage {
-      background: #0F172A;
-      border: 1px solid #1E293B;
-      border-radius: 16px;
+      position: relative;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
-    .board-topbar {
-      padding: 12px 16px;
-      background: #1E293B;
+    .orig-bg-arrows {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.36;
+      background-image: url('original_sprites/bg_arrows_body.png');
+      background-size: 280px;
+      background-position: center 75px;
+      background-repeat: no-repeat;
+    }
+
+    /* BannersArea */
+    .orig-banners-area {
+      height: 108px;
+      padding: 6px 14px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      z-index: 5;
+      flex-shrink: 0;
     }
-    #arrow-board-canvas {
-      width: 100%;
-      height: 520px;
-      display: block;
-      cursor: pointer;
-    }
-    .booster-dock {
-      padding: 12px 16px;
-      background: #1E293B;
-      border-top: 1px solid #334155;
+    .orig-banners-area::-webkit-scrollbar { display: none; }
+    .orig-widget-card {
+      min-width: 150px;
+      height: 92px;
+      border-radius: 16px;
+      padding: 10px 12px;
+      position: relative;
+      overflow: hidden;
       display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .booster-btn {
-      background: #0F172A;
-      border: 1px solid #334155;
-      color: #F8FAFC;
-      border-radius: 12px;
-      padding: 8px 16px;
+      flex-direction: column;
+      justify-content: space-between;
       cursor: pointer;
+      background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(22, 26, 36, 0.07);
+      border: 1px solid rgba(22,26,36,0.06);
+      flex-shrink: 0;
+    }
+    .game-shell.orig-dark .orig-widget-card,
+    .game-shell.nextai-cyber .orig-widget-card {
+      background: #1F2637;
+      border-color: rgba(255,255,255,0.08);
+    }
+    .orig-widget-card .w-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #3568FF;
+      background: rgba(53,104,255,0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .orig-widget-card .w-title {
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .orig-widget-card .w-art {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    /* LogoArea */
+    .orig-logo-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 5;
+      padding: 8px 20px;
+    }
+    .orig-logo-icon {
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(53, 104, 255, 0.32);
+    }
+    .orig-logo-title {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    /* ButtonsArea */
+    .orig-buttons-area {
+      width: 295px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 5;
+    }
+    .orig-btn-primary {
+      height: 50px;
+      border-radius: 14px;
+      border: none;
+      background: #3568FF;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(53, 104, 255, 0.35);
+    }
+    .orig-btn-primary .sub { font-size: 11px; font-weight: 600; opacity: 0.88; }
+    .orig-btn-white {
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(22,26,36,0.08);
+      background: #FFFFFF;
+      color: #3568FF;
+      font-weight: 800;
+      font-size: 15px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(22, 26, 36, 0.06);
+    }
+    .game-shell.orig-dark .orig-btn-white,
+    .game-shell.nextai-cyber .orig-btn-white {
+      background: #1F2637;
+      color: #60A5FA;
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    /* InAppGameTabBar */
+    .orig-tabbar {
+      height: 56px;
+      background: #FFFFFF;
+      border-top: 1px solid rgba(22, 26, 36, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 20;
+      flex-shrink: 0;
+    }
+    .game-shell.orig-dark .orig-tabbar,
+    .game-shell.nextai-cyber .orig-tabbar {
+      background: #1B2232;
+      border-top-color: rgba(255,255,255,0.08);
+    }
+    .orig-tab-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      color: #8E95A5;
+      font-size: 10.5px;
       font-weight: 700;
+    }
+    .orig-tab-item img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      opacity: 0.55;
+      filter: grayscale(100%);
+    }
+    .orig-tab-item.active { color: #3568FF; }
+    .orig-tab-item.active img { opacity: 1; filter: none; }
+
+    /* GameWindow_Standard */
+    .orig-statsbar {
+      margin: 4px 12px 0;
+      height: 36px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(22, 26, 36, 0.06);
+      flex-shrink: 0;
+    }
+    .game-shell.orig-dark .orig-statsbar,
+    .game-shell.nextai-cyber .orig-statsbar {
+      background: #1F2637;
+    }
+    .orig-arrows-counter {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       font-size: 13px;
+      font-weight: 800;
+      color: #3568FF;
     }
-    .booster-btn:hover {
-      border-color: #38BDF8;
+    .orig-arrows-counter img { width: 18px; height: 18px; object-fit: contain; }
+    .orig-hearts-row { display: flex; align-items: center; gap: 6px; }
+    .orig-hearts-row img { width: 22px; height: 22px; object-fit: contain; }
+    .orig-difficulty-label { font-size: 12px; font-weight: 800; color: #6B7280; }
+
+    .orig-emoji-strip {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
-    .badge {
-      background: #0284C7;
-      color: #fff;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 99px;
+    .orig-emoji-composite {
+      width: 42px;
+      height: 42px;
+      position: relative;
+      cursor: pointer;
     }
-    .side-card {
-      background: #1E293B;
-      border: 1px solid #334155;
+    .orig-emoji-composite img.em-face { width: 42px; height: 42px; object-fit: contain; }
+    .orig-emoji-composite img.em-eyes { position: absolute; width: 22px; top: 12px; left: 10px; object-fit: contain; }
+    .orig-emoji-composite img.em-mouth { position: absolute; width: 16px; bottom: 8px; left: 13px; object-fit: contain; }
+    .orig-emoji-composite img.em-glasses { position: absolute; width: 34px; top: 9px; left: 4px; object-fit: contain; }
+    .orig-emoji-toast {
+      background: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(22,26,36,0.08);
+    }
+    .game-shell.orig-dark .orig-emoji-toast,
+    .game-shell.nextai-cyber .orig-emoji-toast {
+      background: #1F2637;
+    }
+
+    .orig-board-card {
+      flex: 1;
+      margin: 4px 12px 8px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(22, 26, 36, 0.08);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .game-shell.orig-dark .orig-board-card,
+    .game-shell.nextai-cyber .orig-board-card {
+      background: #1B2232;
+    }
+
+    .orig-boosters-bar {
+      height: 84px;
+      padding: 0 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .orig-booster-btn {
+      flex: 1;
+      height: 62px;
+      background: #FFFFFF;
       border-radius: 16px;
-      padding: 16px;
+      border: 1px solid rgba(22, 26, 36, 0.08);
+      box-shadow: 0 4px 12px rgba(22, 26, 36, 0.08);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
-    .admob-test-banner {
-      background: #0F172A;
-      border-top: 1px dashed #334155;
-      text-align: center;
-      padding: 6px;
+    .game-shell.orig-dark .orig-booster-btn,
+    .game-shell.nextai-cyber .orig-booster-btn {
+      background: #232A3B;
+      border-color: rgba(255,255,255,0.08);
+    }
+    .orig-booster-btn.active-tool {
+      border: 2px solid #3568FF;
+      box-shadow: 0 0 0 3px rgba(53, 104, 255, 0.25);
+    }
+    .orig-booster-btn img.b-icon { width: 38px; height: 38px; object-fit: contain; }
+    .orig-booster-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 11px;
+      background: #3568FF;
+      color: #FFFFFF;
       font-size: 11px;
-      color: #64748B;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .orig-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 16, 28, 0.7);
+      backdrop-filter: blur(3px);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .orig-popup-card {
+      width: 100%;
+      background: #FFFFFF;
+      color: #161A24;
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      gap: 12px;
+    }
+    .game-shell.orig-dark .orig-popup-card,
+    .game-shell.nextai-cyber .orig-popup-card {
+      background: #1F2637;
+      color: #FFFFFF;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-logo">➔</div>
-      <div>
-        <div style="font-weight:800;font-size:17px;">Arrow Puzzle: NextAI Edition</div>
-        <div style="font-size:11px;color:#94A3B8;">com.nextai.technology.arrowpuzzle • 1,055 Main + 954 A/B Levels • Procedural Mesh</div>
-      </div>
+
+  <!-- TOP SWITCHER BAR -->
+  <header class="top-switcher">
+    <div class="top-switcher-brand">
+      <img src="original_sprites/AppIcon.png" alt="Arrow Puzzle" />
+      <span>ARROW PUZZLE — GIAO DIỆN GỐC GHÉP CHUẨN 1:1 (UNITY PREFAB + SPRITE GỐC)</span>
     </div>
-    <div class="hud-pills">
-      <div class="pill" style="color:#FBBF24;">🪙 <span id="hud-coins">2,450</span></div>
-      <div class="pill" style="color:#F87171;">❤️ <span id="hud-hearts">3/3</span> <button onclick="window.NextAiGame.refillHearts()" style="background:#EF4444;color:#fff;border:none;border-radius:6px;padding:2px 6px;cursor:pointer;font-size:11px;">+Heart</button></div>
-      <div class="pill" style="color:#38BDF8;">🧠 <span id="hud-iq">IQ 118</span></div>
-      <div class="pill" style="color:#A855F7;">⚡ <span id="hud-mode">CAMPAIGN</span></div>
+    <div class="ui-switch-group">
+      <button class="ui-switch-btn active" onclick="setThemeMode('orig-light', this)">Giao Diện Gốc 1:1 (Light)</button>
+      <button class="ui-switch-btn" onclick="setThemeMode('orig-dark', this)">Giao Diện Gốc 1:1 (Dark)</button>
+      <button class="ui-switch-btn" onclick="setThemeMode('nextai-cyber', this)">Giao Diện Mới (NextAI)</button>
+      <button class="ui-switch-btn" onclick="selectScreen('ModulesLabWindow')">11 Game Modules</button>
     </div>
   </header>
 
-  <nav class="nav-tabs">
-    <button class="nav-btn" onclick="window.NextAiGame.setTab('play')">🎯 Level Browser (1–1,055)</button>
-    <button class="nav-btn" onclick="window.NextAiGame.setTab('modules')">🕹️ 11 Game Modes (CONVERT/Games)</button>
-    <button class="nav-btn" onclick="window.NextAiGame.setTab('daily')">📅 Daily Challenge</button>
-    <button class="nav-btn" onclick="window.NextAiGame.setTab('tournament')">🏆 Star Rush League</button>
-    <button class="nav-btn" onclick="window.NextAiGame.setTab('liveops')">🎲 Dice & Postcards</button>
-    <button class="nav-btn" onclick="window.NextAiGame.setTab('ab_lab')">🔬 954 A/B Levels & Mesh Lab</button>
-  </nav>
-
-  <main>
-    <section class="board-stage">
-      <div class="board-topbar">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <button class="nav-btn" onclick="window.NextAiGame.prevLevel()">◀ Prev</button>
-          <div>
-            <div id="hud-level" style="font-weight:800;font-size:15px;">Level 1 / 1055</div>
-            <div id="hud-diff" style="font-size:12px;color:#94A3B8;">Easy (6×6)</div>
-          </div>
-          <button class="nav-btn" onclick="window.NextAiGame.nextLevel()">Next ▶</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span id="hud-remaining" style="font-size:13px;color:#38BDF8;font-weight:700;">12 Arrows</span>
-          <button class="nav-btn" onclick="window.NextAiGame.resetCamera()">🔍 Fit Zoom</button>
-        </div>
-      </div>
-
-      <canvas id="arrow-board-canvas"></canvas>
-
-      <div class="booster-dock">
-        <button class="booster-btn" onclick="window.NextAiGame.useBoosterHint()">
-          💡 Hint <span class="badge" id="badge-hint">5</span>
-        </button>
-        <button class="booster-btn" onclick="window.NextAiGame.useBoosterEraser()">
-          🧹 Eraser <span class="badge" id="badge-eraser">4</span>
-        </button>
-        <button class="booster-btn" onclick="window.NextAiGame.useBoosterWand()">
-          🪄 Magic Wand <span class="badge" id="badge-wand">3</span>
-        </button>
-        <button class="booster-btn" onclick="window.NextAiGame.useBoosterGrid()">
-          🌐 Grid <span class="badge" id="badge-grid">ON</span>
-        </button>
-      </div>
-      <div class="admob-test-banner">
-        Google AdMob Test Banner Placement (<code>ca-app-pub-3940256099942544/6300978111</code>) — NextAI Sanitized Build
-      </div>
-    </section>
-
-    <aside class="side-card">
-      <div id="dynamic-side-panel"></div>
-    </aside>
+  <!-- MAIN STAGE -->
+  <main class="stage-wrap">
+    <div class="game-shell" id="gameShell">
+      <div id="screenMount" style="flex:1; display:flex; flex-direction:column; overflow:hidden; position:relative;"></div>
+    </div>
   </main>
 
-  <script src="levels-bundle.js"></script>
-  <script src="games-engine.js"></script>
+  <script>
+    // =========================================================================
+    // 1. REAL EXTRACTED AUDIO PLAYER (11 FSB5 VORBIS WAVS)
+    // =========================================================================
+    const appState = {
+      themeMode: 'orig-light',
+      screen: 'MainMenu_InApp',
+      soundOn: true,
+      musicOn: true,
+      hapticOn: true,
+      coins: 1250,
+      level: 1,
+      maxLevels: 1055,
+      lives: 3,
+      showGrid: false,
+      activeBooster: null,
+      boosters: { hint: 3, eraser: 2, magic: 2, grid: '∞' },
+      emojiIndex: 0,
+      mechanicIndex: 0,
+      gridCols: 5,
+      gridRows: 5,
+      difficulty: 'Easy',
+      boardArrows: []
+    };
+
+    function playSfx(name) {
+      if (!appState.soundOn) return;
+      try {
+        const audio = new Audio(`audio/${name}.wav`);
+        audio.volume = 0.75;
+        audio.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    const MECHANIC_BANNERS = [
+      { id: 'portal', title: 'Portal Arrows', art: 'img_portal.png', boardIcon: 'Portal_blue.png', desc: 'Tap an arrow heading into a Portal to teleport it out of the linked exit Portal!' },
+      { id: 'key_lock', title: 'Key & Lock', art: 'img_key_lock.png', boardIcon: 'Key.png', desc: 'Clear the arrow carrying the Golden Key to unlock all Locked arrows on the board.' },
+      { id: 'stop_point', title: 'Stop Points', art: 'img_stop_point.png', boardIcon: 'Stop_Dot.png', desc: 'Arrows pause on Stop Dots if another arrow blocks their path further ahead.' },
+      { id: 'magnetic', title: 'Magnetic Arrows', art: 'img_magnetic_arrows.png', boardIcon: 'magnet.png', desc: 'Magnetic arrows trigger together when their path is clear!' },
+      { id: 'double_arrow', title: 'Double Arrows', art: 'img_double_arrow.png', boardIcon: 'DoubleArrowUpdate.png', desc: 'Double arrows split and clear both directions simultaneously.' },
+      { id: 'turn', title: 'Turn Arrows', art: 'img_turn.png', boardIcon: 'img_turn.png', desc: 'Follow the full bent snake path of each arrow to find which one is unblocked!' }
+    ];
+
+    const ARROW_PALETTE = ['#3568FF', '#10B981', '#F59E0B', '#EC4899', '#8B5CF6', '#06B6D4', '#EF4444'];
+
+    // =========================================================================
+    // 2. LEVEL LOADER (FROM BACKEND API OR DETERMINISTIC LEVEL GENERATOR)
+    // =========================================================================
+    async function loadLevel(levelNum) {
+      appState.level = Math.max(1, Math.min(1055, Number(levelNum) || 1));
+      appState.lives = 3;
+      appState.activeBooster = null;
+
+      try {
+        const res = await fetch(`http://127.0.0.1:3480/api/levels/${appState.level}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.arrows) && data.arrows.length > 0 && data.width <= 12 && data.height <= 12) {
+            appState.gridCols = data.width;
+            appState.gridRows = data.height;
+            appState.difficulty = data.difficultyLabel || 'Medium';
+            appState.boardArrows = data.arrows.map((a, idx) => ({
+              id: idx + 1,
+              cells: a.indices.map(i => [(i % data.width) + 1, Math.floor(i / data.width) + 1]),
+              dir: a.direction === 0 ? 'U' : a.direction === 1 ? 'R' : a.direction === 2 ? 'D' : 'L',
+              color: ARROW_PALETTE[idx % ARROW_PALETTE.length],
+              cleared: false,
+              special: idx === 0 && appState.level >= 5 ? 'key' : idx === 1 && appState.level >= 10 ? 'portal' : null
+            }));
+            renderApp();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // Clean deterministic 5x5 playable board with guaranteed solvable sequence
+      appState.gridCols = 5;
+      appState.gridRows = 5;
+      appState.difficulty = appState.level % 4 === 0 ? 'Hard' : appState.level % 2 === 0 ? 'Medium' : 'Easy';
+      appState.boardArrows = [
+        { id: 1, cells: [[1,1],[2,1],[3,1]], dir: 'R', color: '#3568FF', cleared: false, special: 'key' },
+        { id: 2, cells: [[4,3],[4,2],[4,1]], dir: 'U', color: '#10B981', cleared: false, special: 'portal' },
+        { id: 3, cells: [[1,2],[1,3],[2,3]], dir: 'R', color: '#F59E0B', cleared: false, special: null },
+        { id: 4, cells: [[3,4],[3,3],[3,2]], dir: 'U', color: '#EC4899', cleared: false, special: 'stop' },
+        { id: 5, cells: [[2,4],[1,4]], dir: 'L', color: '#8B5CF6', cleared: false, special: 'lock' },
+        { id: 6, cells: [[4,4],[5,4],[5,3],[5,2]], dir: 'U', color: '#06B6D4', cleared: false, special: 'magnet' }
+      ];
+      renderApp();
+    }
+
+    function isArrowBlocked(arrow) {
+      const occupied = new Set();
+      appState.boardArrows.forEach(a => {
+        if (!a.cleared && a.id !== arrow.id) {
+          a.cells.forEach(([c, r]) => occupied.add(`${c},${r}`));
+        }
+      });
+      const head = arrow.cells[arrow.cells.length - 1];
+      const [cx, cy] = head;
+      const dx = arrow.dir === 'R' ? 1 : arrow.dir === 'L' ? -1 : 0;
+      const dy = arrow.dir === 'D' ? 1 : arrow.dir === 'U' ? -1 : 0;
+      const maxSteps = Math.max(appState.gridCols, appState.gridRows) + 1;
+      for (let step = 1; step <= maxSteps; step++) {
+        const nx = cx + dx * step;
+        const ny = cy + dy * step;
+        if (nx < 1 || nx > appState.gridCols || ny < 1 || ny > appState.gridRows) break;
+        if (occupied.has(`${nx},${ny}`)) return true;
+      }
+      return false;
+    }
+
+    function tapArrow(id) {
+      const arrow = appState.boardArrows.find(a => a.id === id);
+      if (!arrow || arrow.cleared) return;
+
+      if (appState.activeBooster === 'eraser' || appState.activeBooster === 'magic') {
+        arrow.cleared = true;
+        appState.activeBooster = null;
+        playSfx('fill_square');
+        checkBoardWin();
+        return;
+      }
+
+      if (isArrowBlocked(arrow)) {
+        appState.lives = Math.max(0, appState.lives - 1);
+        playSfx('error');
+        if (appState.lives === 0) {
+          playSfx('out_of_lives');
+          appState.screen = 'SecondChancePopup';
+        }
+        renderApp();
+      } else {
+        arrow.cleared = true;
+        playSfx('fill_square');
+        checkBoardWin();
+      }
+    }
+
+    function checkBoardWin() {
+      const remaining = appState.boardArrows.filter(a => !a.cleared).length;
+      if (remaining === 0) {
+        playSfx('win');
+        appState.coins += 25;
+        appState.screen = 'WinScreen';
+      }
+      renderApp();
+    }
+
+    function useBooster(type) {
+      playSfx('button_click');
+      if (type === 'grid') {
+        appState.showGrid = !appState.showGrid;
+        playSfx('grid_toggle');
+        renderApp();
+        return;
+      }
+      if (type === 'hint') {
+        if (appState.boosters.hint <= 0) {
+          appState.screen = 'GetBoosterPopup';
+          renderApp();
+          return;
+        }
+        appState.boosters.hint -= 1;
+        playSfx('hint');
+        const free = appState.boardArrows.find(a => !a.cleared && !isArrowBlocked(a)) || appState.boardArrows.find(a => !a.cleared);
+        if (free) {
+          free.cleared = true;
+          checkBoardWin();
+        }
+        return;
+      }
+      appState.activeBooster = appState.activeBooster === type ? null : type;
+      renderApp();
+    }
+
+    // =========================================================================
+    // 3. UI COMPONENTS (EXACT 1:1 UNITY PREFAB STRUCTURE)
+    // =========================================================================
+    function renderTopNav({ showBack = false, backTarget = 'MainMenu_InApp', title = '', showWallet = true, showNoAds = true, showSettings = true, showTrophy = false }) {
+      return `
+        <div class="orig-navbar">
+          <div class="orig-nav-left">
+            ${showBack ? `
+              <button class="orig-icon-btn" onclick="selectScreen('${backTarget}')" title="Back">
+                <img class="tint-adapt" src="original_sprites/uipkg_icons_navbar_toolbar_icn_navbar_arrow_left_back@3x.png" alt="Back" />
+              </button>
+            ` : ''}
+            ${showWallet ? `
+              <div class="orig-wallet" onclick="selectScreen('StoreFrontWindow')">
+                <img class="coin-ic" src="original_sprites/ing_Coin.png" alt="Coin" />
+                <span class="coin-val">${appState.coins}</span>
+                <img class="plus-ic" src="original_sprites/img_wallet_add_coins.png" alt="+" />
+              </div>
+            ` : ''}
+          </div>
+          ${title ? `<div class="orig-nav-title">${title}</div>` : ''}
+          <div class="orig-nav-right">
+            ${showTrophy ? `
+              <button class="orig-icon-btn" onclick="selectScreen('AwardsScreenPhone')" title="Awards">
+                <img src="original_sprites/uipkg_icons_colored_icn_colored_cup@3x.png" alt="Awards" />
+              </button>
+            ` : ''}
+            ${showNoAds ? `
+              <button class="orig-icon-btn" onclick="selectScreen('StoreFrontWindow')" title="Remove Ads">
+                <img src="original_sprites/img_remove_ad.png" alt="No Ads" />
+              </button>
+            ` : ''}
+            ${showSettings ? `
+              <button class="orig-icon-btn" onclick="selectScreen('SettingsWindow')" title="Settings">
+                <img class="tint-adapt" src="original_sprites/uipkg_icons_navbar_toolbar_icn_navbar_settings@3x.png" alt="Settings" />
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBottomTabBar(activeTab) {
+      const tabs = [
+        { id: 'MainMenu_InApp', label: 'Main', icon: 'icn_main.png' },
+        { id: 'DailyChallengeCalendarWindow', label: 'Daily', icon: 'icn_daily.png' },
+        { id: 'StoreFrontWindow', label: 'Store', icon: 'icn_store.png' },
+        { id: 'MeWindow', label: 'Me', icon: 'icn_me.png' }
+      ];
+      return `
+        <div class="orig-tabbar">
+          ${tabs.map(t => `
+            <button class="orig-tab-item ${activeTab === t.id ? 'active' : ''}" onclick="selectScreen('${t.id}')">
+              <img src="original_sprites/${t.icon}" alt="${t.label}" />
+              <span>${t.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderBoardSvg() {
+      const size = 300;
+      const pad = 34;
+      const cols = appState.gridCols || 5;
+      const rows = appState.gridRows || 5;
+      const stepX = cols > 1 ? (size - pad * 2) / (cols - 1) : 0;
+      const stepY = rows > 1 ? (size - pad * 2) / (rows - 1) : 0;
+      const pt = (c, r) => [pad + (c - 1) * stepX, pad + (r - 1) * stepY];
+
+      let dotsHtml = '';
+      for (let r = 1; r <= rows; r++) {
+        for (let c = 1; c <= cols; c++) {
+          const [x, y] = pt(c, r);
+          if (appState.showGrid) {
+            dotsHtml += `<rect x="${x - stepX/2 + 2}" y="${y - stepY/2 + 2}" width="${stepX - 4}" height="${stepY - 4}" rx="7" fill="none" stroke="rgba(53,104,255,0.18)" stroke-width="1.2"/>`;
+          }
+          dotsHtml += `<circle cx="${x}" cy="${y}" r="4.2" fill="#CBD5E1" />`;
+        }
+      }
+
+      let arrowsHtml = '';
+      const strokeW = Math.max(10, Math.min(18, Math.floor(stepX * 0.34)));
+      appState.boardArrows.forEach(a => {
+        if (a.cleared) return;
+        const points = a.cells.map(([c, r]) => pt(c, r));
+        const d = points.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p[0]} ${p[1]}`).join(' ');
+        const head = points[points.length - 1];
+        const tail = points[0];
+        const rot = a.dir === 'R' ? 0 : a.dir === 'D' ? 90 : a.dir === 'L' ? 180 : -90;
+
+        let badgeImg = '';
+        if (a.special === 'portal') badgeImg = `<image href="original_sprites/Portal_blue.png" x="${tail[0]-12}" y="${tail[1]-12}" width="24" height="24"/>`;
+        if (a.special === 'key') badgeImg = `<image href="original_sprites/Key.png" x="${tail[0]-11}" y="${tail[1]-11}" width="22" height="22"/>`;
+        if (a.special === 'lock') badgeImg = `<image href="original_sprites/Lock.png" x="${tail[0]-11}" y="${tail[1]-11}" width="22" height="22"/>`;
+        if (a.special === 'stop') badgeImg = `<image href="original_sprites/Stop_Dot.png" x="${tail[0]-10}" y="${tail[1]-10}" width="20" height="20"/>`;
+        if (a.special === 'magnet') badgeImg = `<image href="original_sprites/magnet.png" x="${tail[0]-11}" y="${tail[1]-11}" width="22" height="22"/>`;
+
+        arrowsHtml += `
+          <g style="cursor:pointer;" onclick="tapArrow(${a.id})">
+            <path d="${d}" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="${strokeW + 2}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 3)" />
+            <path d="${d}" fill="none" stroke="${a.color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" />
+            <g transform="translate(${head[0]}, ${head[1]}) rotate(${rot})">
+              <polygon points="-4,-10 12,0 -4,10" fill="#FFFFFF" />
+            </g>
+            ${badgeImg}
+          </g>
+        `;
+      });
+
+      return `
+        <svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" style="max-width:315px; max-height:315px;">
+          ${dotsHtml}
+          ${arrowsHtml}
+        </svg>
+      `;
+    }
+
+    function renderApp() {
+      const mount = document.getElementById('screenMount');
+      const s = appState.screen;
+
+      // 1. MainMenu_InApp
+      if (s === 'MainMenu_InApp') {
+        mount.innerHTML = `
+          ${renderTopNav({ showBack: false, showWallet: true, showNoAds: true, showSettings: true, showTrophy: true })}
+          <div class="orig-body">
+            <div class="orig-bg-arrows"></div>
+            <div class="orig-banners-area">
+              ${MECHANIC_BANNERS.map((m, idx) => `
+                <div class="orig-widget-card" onclick="appState.mechanicIndex=${idx}; selectScreen('MechanicsTutorialPopup')">
+                  <span class="w-tag">Mechanic</span>
+                  <div class="w-title">${m.title}</div>
+                  <img class="w-art" src="original_sprites/${m.art}" alt="${m.title}" />
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="orig-logo-area">
+              <img class="orig-logo-icon" src="original_sprites/AppIcon.png" alt="Arrow Puzzle" />
+              <div class="orig-logo-title">Arrow Puzzle</div>
+              <div style="display:flex; align-items:center; gap:8px; background:rgba(53,104,255,0.1); padding:6px 14px; border-radius:999px; font-size:12px; font-weight:800;">
+                <img src="original_sprites/Icn_Heart_Active_Full.png" style="width:18px;height:18px;" alt="Heart" />
+                <span>Level ${appState.level} / 1,055 Main Levels</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
+                <button onclick="loadLevel(appState.level - 1)" style="border:none; background:rgba(148,163,184,0.2); color:inherit; padding:4px 10px; border-radius:8px; font-weight:800; cursor:pointer;">◀ Prev</button>
+                <span style="font-size:12px; font-weight:800;">Select Level: ${appState.level}</span>
+                <button onclick="loadLevel(appState.level + 1)" style="border:none; background:rgba(148,163,184,0.2); color:inherit; padding:4px 10px; border-radius:8px; font-weight:800; cursor:pointer;">Next ▶</button>
+              </div>
+            </div>
+
+            <div class="orig-buttons-area">
+              <button class="orig-btn-primary" onclick="selectScreen('GameWindow_Standard')">
+                <span>Continue Game</span>
+                <span class="sub">Level ${appState.level}</span>
+              </button>
+              <button class="orig-btn-white" onclick="loadLevel(appState.level); selectScreen('GameWindow_Standard')">
+                <span>New Game</span>
+              </button>
+            </div>
+          </div>
+          ${renderBottomTabBar('MainMenu_InApp')}
+        `;
+        return;
+      }
+
+      // 2. GameWindow_Standard & Overlaid Popups
+      if (['GameWindow_Standard', 'WinScreen', 'SecondChancePopup', 'GetBoosterPopup', 'MechanicsTutorialPopup'].includes(s)) {
+        const remainingArrows = appState.boardArrows.filter(a => !a.cleared).length;
+        const m = MECHANIC_BANNERS[appState.mechanicIndex] || MECHANIC_BANNERS[0];
+
+        let modalHtml = '';
+        if (s === 'WinScreen') {
+          modalHtml = `
+            <div class="orig-modal-backdrop">
+              <div class="orig-popup-card">
+                <div style="position:relative; width:120px; height:110px; display:flex; align-items:center; justify-content:center;">
+                  <img src="original_sprites/img_boost_rays.png" style="position:absolute; width:150px; height:150px; opacity:0.65;" alt="" />
+                  <img src="original_sprites/Face.png" style="width:76px; height:76px; position:relative;" alt="Emoji" />
+                  <img src="original_sprites/imgEM7StarLeft.png" style="width:28px; position:absolute; top:22px; left:24px;" alt="*" />
+                  <img src="original_sprites/imgEM7StarRight.png" style="width:28px; position:absolute; top:22px; right:24px;" alt="*" />
+                  <img src="original_sprites/Mouth.png" style="width:28px; position:absolute; bottom:24px;" alt="" />
+                </div>
+                <h2 style="font-size:22px; font-weight:900;">Level ${appState.level} Completed!</h2>
+                <div style="display:flex; align-items:center; gap:8px; background:rgba(53,104,255,0.1); padding:8px 18px; border-radius:14px;">
+                  <img src="original_sprites/img_boost_coins.png" style="width:36px; height:36px; object-fit:contain;" alt="Coins" />
+                  <span style="font-size:18px; font-weight:900; color:#F59E0B;">+25 Coins</span>
+                </div>
+                <button class="orig-btn-primary" style="width:100%; background:#10B981;" onclick="appState.coins+=25; loadLevel(appState.level + 1); selectScreen('GameWindow_Standard')">
+                  <span>Claim x2 Coins (+50)</span>
+                </button>
+                <button class="orig-btn-primary" style="width:100%;" onclick="loadLevel(appState.level + 1); selectScreen('GameWindow_Standard')">
+                  <span>Next Level ${appState.level + 1}</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (s === 'SecondChancePopup') {
+          modalHtml = `
+            <div class="orig-modal-backdrop">
+              <div class="orig-popup-card">
+                <button class="orig-icon-btn" style="position:absolute; top:12px; right:12px;" onclick="loadLevel(appState.level); selectScreen('GameWindow_Standard')">
+                  <img src="original_sprites/ic_close.png" style="width:18px;height:18px;" alt="X" />
+                </button>
+                <h2 style="font-size:21px; font-weight:900; color:#EF4444;">Out of Lives!</h2>
+                <img src="original_sprites/uipkg_img_out_of_lives_heart@3x.png" style="width:108px; height:96px; object-fit:contain;" alt="Out of Lives Heart" />
+                <p style="font-size:13px; opacity:0.8;">Refill your hearts to keep clearing this level!</p>
+                <button class="orig-btn-primary" style="width:100%;" onclick="appState.lives=3; selectScreen('GameWindow_Standard')">
+                  <span>Continue • 150 Coins</span>
+                </button>
+                <button class="orig-btn-white" style="width:100%; gap:8px;" onclick="appState.lives=1; selectScreen('GameWindow_Standard')">
+                  <img src="original_sprites/uipkg_icn_video_adv@3x.png" style="width:20px;height:20px;" alt="Ad" />
+                  <span>Refill +1 Heart Free</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (s === 'GetBoosterPopup') {
+          modalHtml = `
+            <div class="orig-modal-backdrop">
+              <div class="orig-popup-card">
+                <button class="orig-icon-btn" style="position:absolute; top:12px; right:12px;" onclick="selectScreen('GameWindow_Standard')">
+                  <img src="original_sprites/ic_close.png" style="width:18px;height:18px;" alt="X" />
+                </button>
+                <h2 style="font-size:20px; font-weight:900;">Get Boosters</h2>
+                <div style="position:relative; width:120px; height:120px; display:flex; align-items:center; justify-content:center;">
+                  <img src="original_sprites/img_get_booster_ray.png" style="position:absolute; width:130px; height:130px;" alt="" />
+                  <img src="original_sprites/img_booster_hint_light_theme.png" style="width:74px; height:74px; position:relative;" alt="Hint" />
+                </div>
+                <button class="orig-btn-primary" style="width:100%;" onclick="appState.boosters.hint+=3; selectScreen('GameWindow_Standard')">
+                  <span>Refill +3 Hints</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (s === 'MechanicsTutorialPopup') {
+          modalHtml = `
+            <div class="orig-modal-backdrop">
+              <div class="orig-popup-card">
+                <span style="font-size:11px; font-weight:800; color:#3568FF; text-transform:uppercase;">Mechanic Guide</span>
+                <h2 style="font-size:21px; font-weight:900;">${m.title}</h2>
+                <img src="original_sprites/${m.art}" style="width:130px; height:130px; object-fit:contain;" alt="${m.title}" />
+                <p style="font-size:13px; opacity:0.82; line-height:1.45;">${m.desc}</p>
+                <button class="orig-btn-primary" style="width:100%;" onclick="selectScreen('GameWindow_Standard')">
+                  <span>Got It! Play Now</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        mount.innerHTML = `
+          ${renderTopNav({ showBack: true, backTarget: 'MainMenu_InApp', title: `Level ${appState.level}`, showWallet: true, showNoAds: true, showSettings: true })}
+          <div class="orig-body">
+            <div class="orig-statsbar">
+              <div class="orig-arrows-counter">
+                <img src="original_sprites/imgArrowCounter.png" alt="Arrows" />
+                <span>${remainingArrows}</span>
+              </div>
+              <div class="orig-hearts-row">
+                ${[1, 2, 3].map(h => `
+                  <img src="original_sprites/${h <= appState.lives ? 'Icn_Heart_Active_Full.png' : 'Icn_Heart_Inactive_Body.png'}" alt="Heart" />
+                `).join('')}
+              </div>
+              <div class="orig-difficulty-label">${appState.difficulty}</div>
+            </div>
+
+            <div class="orig-emoji-strip">
+              <div class="orig-emoji-composite" onclick="playSfx('emoji'); appState.emojiIndex=(appState.emojiIndex+1)%2; renderApp();">
+                <img class="em-face" src="original_sprites/Face.png" alt="Face" />
+                <img class="em-eyes" src="original_sprites/Eyes.png" alt="Eyes" />
+                <img class="em-mouth" src="original_sprites/Mouth.png" alt="Mouth" />
+                ${appState.emojiIndex === 0 ? `<img class="em-glasses" src="original_sprites/imgEM1Glasses@3x.png" alt="Glasses" />` : ''}
+              </div>
+              <div class="orig-emoji-toast">
+                ${appState.activeBooster ? `Tap any arrow to use <b>${appState.activeBooster.toUpperCase()}</b>` : 'Tap unblocked arrows to clear the board!'}
+              </div>
+            </div>
+
+            <div class="orig-board-card">
+              ${renderBoardSvg()}
+            </div>
+
+            <div class="orig-boosters-bar">
+              <button class="orig-booster-btn" onclick="useBooster('hint')" title="Hint">
+                <img class="b-icon" src="original_sprites/img_booster_hint_light_theme.png" alt="Hint" />
+                <span class="orig-booster-badge">${appState.boosters.hint}</span>
+              </button>
+              <button class="orig-booster-btn ${appState.activeBooster === 'eraser' ? 'active-tool' : ''}" onclick="useBooster('eraser')" title="Eraser">
+                <img class="b-icon" src="original_sprites/img_booster_eraser_light_theme.png" alt="Eraser" />
+                <span class="orig-booster-badge">${appState.boosters.eraser}</span>
+              </button>
+              <button class="orig-booster-btn ${appState.activeBooster === 'magic' ? 'active-tool' : ''}" onclick="useBooster('magic')" title="Magic Stick">
+                <img class="b-icon" src="original_sprites/img_booster_magic_stick_light_theme.png" alt="Magic Stick" />
+                <span class="orig-booster-badge">${appState.boosters.magic}</span>
+              </button>
+              <button class="orig-booster-btn ${appState.showGrid ? 'active-tool' : ''}" onclick="useBooster('grid')" title="Grid Ruler">
+                <img class="b-icon" src="original_sprites/img_booster_grid_light_theme.png" alt="Grid" />
+                <span class="orig-booster-badge">${appState.boosters.grid}</span>
+              </button>
+            </div>
+
+            ${modalHtml}
+          </div>
+        `;
+        return;
+      }
+
+      // 3. DailyChallengeCalendarWindow
+      if (s === 'DailyChallengeCalendarWindow') {
+        const days = Array.from({ length: 31 }, (_, i) => i + 1);
+        mount.innerHTML = `
+          ${renderTopNav({ showBack: false, title: 'Daily Challenges', showWallet: true, showNoAds: false, showSettings: true })}
+          <div class="orig-body" style="padding:10px 14px; gap:10px;">
+            <div style="background:#FFFFFF; color:#161A24; border-radius:20px; padding:14px; display:flex; align-items:center; gap:14px; box-shadow:0 6px 18px rgba(0,0,0,0.06);">
+              <img src="original_sprites/dailyChallengeCup1@2x.png" style="width:66px; height:66px; object-fit:contain;" alt="Cup" />
+              <div style="flex:1;">
+                <div style="font-size:15px; font-weight:900;">October Trophy</div>
+                <div style="font-size:12px; color:#6B7280; margin:3px 0 8px;">18 / 31 Days Completed</div>
+                <div style="height:8px; background:#E5E7EB; border-radius:999px; overflow:hidden;">
+                  <div style="width:62%; height:100%; background:#F59E0B;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#FFFFFF; color:#161A24; border-radius:20px; padding:14px; flex:1; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 6px 18px rgba(0,0,0,0.06);">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:14px;">
+                <span>October 2026</span>
+                <span style="color:#3568FF;">★ 18 Stars</span>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; text-align:center;">
+                ${['M','T','W','T','F','S','S'].map(d => `<div style="font-size:10px; font-weight:800; color:#9CA3AF;">${d}</div>`).join('')}
+                ${days.map(d => {
+                  const done = d <= 18;
+                  const today = d === 19;
+                  return `
+                    <div onclick="selectScreen('GameWindow_Standard')" style="height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; cursor:pointer; background:${today ? '#3568FF' : done ? '#FEF3C7' : '#F3F4F6'}; color:${today ? '#FFF' : done ? '#D97706' : '#374151'};">
+                      ${done ? `<img src="original_sprites/dc_img_dc_calendar_star@3x.png" style="width:20px;height:20px;" alt="★"/>` : d}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <button class="orig-btn-primary" style="width:100%;" onclick="playSfx('DailyChallengeCalendarMonthAnimation'); selectScreen('GameWindow_Standard')">
+                <span>Play Today's Challenge</span>
+              </button>
+            </div>
+          </div>
+          ${renderBottomTabBar('DailyChallengeCalendarWindow')}
+        `;
+        return;
+      }
+
+      // 4. StoreFrontWindow
+      if (s === 'StoreFrontWindow') {
+        const packs = [
+          { coins: 500, icon: 'coins_icon_1.png' },
+          { coins: 1200, icon: 'coins_icon_2.png' },
+          { coins: 2500, icon: 'coins_icon_3.png' },
+          { coins: 5500, icon: 'coins_icon_4.png' },
+          { coins: 12000, icon: 'coins_icon_5.png' },
+          { coins: 30000, icon: 'coins_icon_6.png' }
+        ];
+        mount.innerHTML = `
+          ${renderTopNav({ showBack: false, title: 'Store', showWallet: true, showNoAds: false, showSettings: true })}
+          <div class="orig-body" style="padding:10px 14px; gap:10px; overflow-y:auto;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div style="background:linear-gradient(135deg, #3568FF, #1D4ED8); color:#fff; border-radius:18px; padding:12px; cursor:pointer;" onclick="appState.coins+=1000; renderApp();">
+                <div style="font-size:10px; font-weight:800;">SPECIAL BUNDLE</div>
+                <div style="font-size:15px; font-weight:900; margin:2px 0 6px;">Starter Pack</div>
+                <img src="original_sprites/starter_pack_icon_floating.png" style="width:64px; height:64px; object-fit:contain;" alt="" />
+                <div style="margin-top:6px; background:#fff; color:#1D4ED8; font-weight:900; font-size:12px; padding:5px 10px; border-radius:10px; text-align:center;">+1,000 Coins</div>
+              </div>
+              <div style="background:linear-gradient(135deg, #F59E0B, #D97706); color:#fff; border-radius:18px; padding:12px; cursor:pointer;" onclick="appState.coins+=5000; renderApp();">
+                <div style="font-size:10px; font-weight:800;">BEST VALUE</div>
+                <div style="font-size:15px; font-weight:900; margin:2px 0 6px;">Master Offer</div>
+                <img src="original_sprites/master_offer_icon_floating.png" style="width:64px; height:64px; object-fit:contain;" alt="" />
+                <div style="margin-top:6px; background:#fff; color:#D97706; font-weight:900; font-size:12px; padding:5px 10px; border-radius:10px; text-align:center;">+5,000 Coins</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+              ${packs.map(p => `
+                <div onclick="appState.coins+=${p.coins}; playSfx('button_click'); renderApp();" style="background:#FFFFFF; color:#161A24; border-radius:16px; padding:10px 6px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer;">
+                  <img src="original_sprites/${p.icon}" style="width:46px; height:46px; object-fit:contain;" alt="" />
+                  <div style="font-size:12px; font-weight:900;">${p.coins}</div>
+                  <div style="background:#3568FF; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:8px; width:90%; text-align:center;">FREE</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ${renderBottomTabBar('StoreFrontWindow')}
+        `;
+        return;
+      }
+
+      // 5. MeWindow & AwardsScreenPhone
+      if (s === 'MeWindow' || s === 'AwardsScreenPhone') {
+        const awards = [
+          { title: 'Gold Crown', img: 'awards_leaderboard-crown-gold.png' },
+          { title: 'Silver Crown', img: 'awards_leaderboard-crown-silver.png' },
+          { title: 'Bronze Crown', img: 'awards_leaderboard-crown-bronze.png' },
+          { title: 'Gold Shield', img: 'awards_leaderboard-shield-gold.png' },
+          { title: 'Silver Shield', img: 'awards_leaderboard-shield-silver.png' },
+          { title: 'October Cup', img: 'dailyChallengeCup1@2x.png' }
+        ];
+        mount.innerHTML = `
+          ${renderTopNav({ showBack: s === 'AwardsScreenPhone', backTarget: 'MeWindow', title: s === 'AwardsScreenPhone' ? 'Awards' : 'Me', showWallet: true, showNoAds: false, showSettings: true })}
+          <div class="orig-body" style="padding:12px 14px; gap:10px; overflow-y:auto;">
+            <div style="background:#FFFFFF; color:#161A24; border-radius:20px; padding:14px; display:flex; align-items:center; gap:12px;">
+              <img src="original_sprites/AppIcon.png" style="width:54px; height:54px; border-radius:14px;" alt="" />
+              <div>
+                <div style="font-size:16px; font-weight:900;">Player Profile</div>
+                <div style="font-size:12px; color:#6B7280;">Level ${appState.level} • 1,055 Stages</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              ${awards.map(a => `
+                <div style="background:#FFFFFF; color:#161A24; border-radius:16px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:6px;">
+                  <img src="original_sprites/${a.img}" style="width:56px; height:56px; object-fit:contain;" alt="${a.title}" />
+                  <div style="font-size:12.5px; font-weight:800;">${a.title}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ${renderBottomTabBar('MeWindow')}
+        `;
+        return;
+      }
+
+      // 6. SettingsWindow
+      if (s === 'SettingsWindow') {
+        mount.innerHTML = `
+          ${renderTopNav({ showBack: true, backTarget: 'MainMenu_InApp', title: 'Settings', showWallet: false, showNoAds: false, showSettings: false })}
+          <div class="orig-body" style="padding:12px 14px; gap:8px;">
+            <div onclick="appState.soundOn=!appState.soundOn; renderApp();" style="background:#FFFFFF; color:#161A24; border-radius:14px; padding:12px 14px; display:flex; justify-content:space-between; cursor:pointer;">
+              <span style="font-weight:700;">Sound Effects</span>
+              <span style="font-weight:900; color:#3568FF;">${appState.soundOn ? 'ON' : 'OFF'}</span>
+            </div>
+            <div onclick="setThemeMode(appState.themeMode==='orig-dark'?'orig-light':'orig-dark')" style="background:#FFFFFF; color:#161A24; border-radius:14px; padding:12px 14px; display:flex; justify-content:space-between; cursor:pointer;">
+              <span style="font-weight:700;">Dark Theme</span>
+              <span style="font-weight:900; color:#3568FF;">${appState.themeMode==='orig-dark' ? 'ON' : 'OFF'}</span>
+            </div>
+            <div onclick="selectScreen('MechanicsTutorialPopup')" style="background:#FFFFFF; color:#161A24; border-radius:14px; padding:12px 14px; display:flex; justify-content:space-between; cursor:pointer;">
+              <span style="font-weight:700;">How To Play (Mechanics)</span>
+              <span style="font-weight:900; color:#3568FF;">OPEN ▶</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 7. ModulesLabWindow (11 Separated Game Modules in CONVERT/Games/*)
+      if (s === 'ModulesLabWindow') {
+        const modules = [
+          'CoreArrowEscape', 'DailyChallengeCalendar', 'ArrowMasterCup', 'KeyLockMatrix',
+          'PortalWormhole', 'StopPointRelay', 'MagneticTwinArrows', 'DoubleSplitArrows',
+          'StreakShieldGauntlet', 'EmojiReactionPack', 'BoosterTacticalLab'
+        ];
+        mount.innerHTML = `
+          ${renderTopNav({ showBack: true, backTarget: 'MainMenu_InApp', title: '11 Game Modules', showWallet: false, showNoAds: false, showSettings: false })}
+          <div class="orig-body" style="padding:12px 14px; gap:8px; overflow-y:auto;">
+            ${modules.map((m, i) => `
+              <div onclick="loadLevel(${(i + 1) * 5}); selectScreen('GameWindow_Standard')" style="background:#FFFFFF; color:#161A24; border-radius:14px; padding:11px 14px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+                <div>
+                  <div style="font-size:13px; font-weight:900;">${i + 1}. ${m}</div>
+                  <div style="font-size:11px; color:#6B7280;">CONVERT/Games/${m}</div>
+                </div>
+                <span style="font-size:12px; font-weight:800; color:#3568FF;">Play ▶</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function setThemeMode(mode, btnEl) {
+      appState.themeMode = mode;
+      const shell = document.getElementById('gameShell');
+      shell.classList.remove('orig-dark', 'nextai-cyber');
+      if (mode === 'orig-dark') shell.classList.add('orig-dark');
+      if (mode === 'nextai-cyber') shell.classList.add('nextai-cyber');
+
+      if (btnEl) {
+        document.querySelectorAll('.ui-switch-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      renderApp();
+    }
+
+    function selectScreen(screenName) {
+      playSfx('button_click');
+      appState.screen = screenName;
+      renderApp();
+    }
+
+    loadLevel(1);
+  </script>
 </body>
 </html>
