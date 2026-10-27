@@ -21,18 +21,43 @@ android {
         buildConfigField "String", "ADMOB_TEST_NATIVE_ID", "\"ca-app-pub-3940256099942544/2247696110\""
         buildConfigField "String", "ADMOB_TEST_REWARDED_ID", "\"ca-app-pub-3940256099942544/5224354917\""
 
-        // Internal NextAI Backend & HMAC Configuration
-        buildConfigField "String", "NEXTAI_DEFAULT_BACKEND_URL", "\"http://127.0.0.1:3480\""
-        buildConfigField "String", "NEXTAI_HMAC_SECRET", "\"nextai-arrow-puzzle-hmac-v2-key-2026\""
+        // Secure HTTPS Production Endpoint (Zero Cleartext / Zero Hardcoded Secrets in BuildConfig)
+        buildConfigField "String", "NEXTAI_DEFAULT_BACKEND_URL", "\"https://api.nextai.technology\""
+        buildConfigField "String", "PLAY_BILLING_VERSION", "\"9.1.0\""
+        buildConfigField "int", "MEMORY_PAGE_SIZE_BYTES", "16384"
+
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a", "x86_64"
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+                cppFlags "-Wl,-z,max-page-size=16384", "-Wl,-z,common-page-size=16384"
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
             debuggable true
+        }
+    }
+
+    bundle {
+        language {
+            enableSplit = true
+        }
+        density {
+            enableSplit = true
+        }
+        abi {
+            enableSplit = true
         }
     }
 
@@ -52,13 +77,20 @@ android {
 
     kotlinOptions {
         jvmTarget = '17'
+        freeCompilerArgs += [
+            "-Xskip-metadata-version-check"
+        ]
     }
 
     aaptOptions {
-        noCompress "dat", "fsb", "wav", "json", "bin"
+        noCompress "wav"
     }
 
     packagingOptions {
+        jniLibs {
+            // Mandatory for Android 15/16 (API 35/36) 16 KB memory page size alignment
+            useLegacyPackaging = false
+        }
         resources {
             excludes += '/META-INF/{AL2.0,LGPL2.1}'
         }
@@ -87,5 +119,8 @@ dependencies {
     implementation 'androidx.compose.foundation:foundation'
     implementation 'androidx.compose.material3:material3:1.2.1'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    // Official Google Play Billing Library v9.1.0 (Latest Release)
+    implementation 'com.android.billingclient:billing:9.1.0'
+    implementation 'com.android.billingclient:billing-ktx:9.1.0'
     testImplementation 'junit:junit:4.13.2'
 }

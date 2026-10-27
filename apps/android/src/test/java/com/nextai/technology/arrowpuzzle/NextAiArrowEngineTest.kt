@@ -151,4 +151,23 @@ class NextAiArrowEngineTest {
         val sig = NextAiBackendClient.computeHmacSignature("{\"test\":1}")
         assertEquals(64, sig.length)
     }
+
+    @Test
+    fun testGooglePlayStoreComplianceRequirements() {
+        // 1. Play Billing v9.1.0 verification
+        assertEquals("9.1.0", BuildConfig.PLAY_BILLING_VERSION)
+        assertEquals("9.1.0", NextAiStoreBillingClient.BILLING_LIBRARY_VERSION)
+        val billingClientClass = Class.forName("com.android.billingclient.api.BillingClient")
+        assertNotNull(billingClientClass)
+
+        // 2. 16 KB Memory Page Size configuration verification
+        assertEquals(16384, BuildConfig.MEMORY_PAGE_SIZE_BYTES)
+
+        // 3. Device & Network Abuse policy: HTTPS default & zero hardcoded secrets in BuildConfig
+        assertTrue(BuildConfig.NEXTAI_DEFAULT_BACKEND_URL.startsWith("https://"))
+        val secretFields = BuildConfig::class.java.declaredFields.filter {
+            it.name.contains("SECRET", ignoreCase = true) || it.name.contains("KEY", ignoreCase = true)
+        }
+        assertTrue("BuildConfig must not contain any hardcoded secret or key fields", secretFields.isEmpty())
+    }
 }

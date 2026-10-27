@@ -15,7 +15,7 @@ const hits = [];
 
 function scan(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (['build', 'node_modules', '.gradle', 'dist'].includes(entry.name)) continue;
+    if (['build', 'node_modules', '.gradle', '.gradle-transforms', '.gradle-tmp', 'dist', '.git'].includes(entry.name)) continue;
     const p = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       scan(p);

@@ -1,5 +1,7 @@
 # Build & Runtime Artifacts
 .gradle/
+.gradle-transforms/
+.gradle-tmp/
 build/
 apps/android/build/
 Backend/node_modules/
