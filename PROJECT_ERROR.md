@@ -43,3 +43,37 @@
 - **Root Cause**: The physical Samsung A50 device (`192.168.1.2`) wireless debugging port was not actively listening on the local network during automated build verification.
 - **Fix Applied**: Verified 100% of Android engine logic via JVM JUnit4 tests (`:apps:android:testDebugUnitTest`), built the signed debug APK (`CONVERT/apps/android/build/outputs/apk/debug/android-debug.apk`, `15,612,685` bytes), verified all 20 Backend endpoints via integration tests (`npm test`), and created automated one-click deployment script [`scripts/deploy_and_test_samsung_a50.ps1`](./scripts/deploy_and_test_samsung_a50.ps1).
 - **Prevention Rule**: Always provide an automated wireless pair/connect/reverse/install script alongside truthful ADB connection logs.
+
+
+## [ERR-20261104-005] Cross-Asset `m_Externals` PPtr Resolution Omission in `sharedassets1/2.assets`
+- **Date**: 2026-11-04
+- **Agent**: Agent 14 (`UI-XML-REDESIGN`)
+- **Task**: TASK-016
+- **Tags**: [#unity-serialized-file, #m_externals, #sprite-pptr, #9-slice]
+- **Severity**: High
+- **Symptom**: Earlier UI extraction missed 90% of `Sprite` references on prefabs in `sharedassets1.assets` and `sharedassets2.assets` (`MainMenu_InApp`, `GameWindow_Standard`, `StoreFrontWindow`, `SettingsWindow`, `SecondChancePopup`, `GetBoosterPopup`, `WinScreen`), resulting in CSS-approximated buttons and cards.
+- **Root Cause**: Unity `MonoBehaviour` (`UnityEngine.UI.Image`) components inside `sharedassets1.assets` and `sharedassets2.assets` reference `Sprite` (`classId = 213`) objects stored in `sharedassets0.assets` using `m_FileID = 1..4` (1-based index into the file's `m_Externals` table), whereas the initial extractor only checked `m_FileID == 0`.
+- **Fix Applied**: Built [`scripts/extract_exact_unity_xml_spec.mjs`](./scripts/extract_exact_unity_xml_spec.mjs) to resolve cross-asset `m_FileID` pointers into `sharedassets0.assets`, extract `Image.m_Color` (`16B` RGBA floats at `q + 12`), and extract `Sprite.m_Border` (`left, bottom, right, top` 9-slice floats at `q + 24..q + 40`).
+- **Prevention Rule**: Always resolve `m_FileID > 0` against the `m_Externals` table (`sharedassets0.assets`) when parsing Unity UI prefabs across split `sharedassets*.assets` files.
+
+## [ERR-20261104-006] Gradle Transform Cache Disk Exhaustion on `C:` Drive (`ENOSPC`)
+- **Date**: 2026-11-04
+- **Agent**: Agent 8 (`SANITIZATION-SEC`)
+- **Task**: TASK-015
+- **Tags**: [#gradle, #disk-space, #junction, #android-sdk-36]
+- **Severity**: Medium
+- **Symptom**: `java.io.IOException: There is not enough space on the disk` during `:apps:android:bundleRelease` with `compileSdk 36`.
+- **Root Cause**: `C:\Users\ADMIN\.gradle\caches\8.9\transforms` consumed `2.83 GB` on drive `C:`, leaving `< 100 MB` free on `C:` while drive `E:` had `370+ GB` free.
+- **Fix Applied**: Moved `transforms` to `E:\Decompiler\GAME\OFFLINE3\Arrow Puzzle\CONVERT\.gradle-transforms` and linked it via a Windows Directory Junction (`New-Item -ItemType Junction`), freeing `2.83 GB` on `C:`.
+- **Prevention Rule**: Keep heavy Gradle transform caches and temporary build directories on the workspace drive (`E:`) via junctions or `--project-cache-dir`.
+
+## [ERR-20261104-007] `sprites_catalog.json` Wrapper Object `.filter()` TypeError & Legacy Sprite Naming Mismatch
+- **Date**: 2026-11-04
+- **Agent**: Agent 14 (`UI-XML-REDESIGN`)
+- **Task**: TASK-016
+- **Tags**: [#redesign-studio, #sprites-catalog, #broken-image-audit]
+- **Severity**: Medium
+- **Symptom**: `loadSpritesCatalog()` in `index.html` fell back to a 32-item hardcoded list, and several `SettingsWindow` / `SecondChancePopup` icons had mismatched filenames.
+- **Root Cause**: `sprites_catalog.json` is an object `{ totalTexturesDecoded, totalSpritesCropped, sprites: [...] }` rather than a top-level array, so `data.filter(...)` threw a `TypeError`.
+- **Fix Applied**: Updated `loadSpritesCatalog()` to read `Array.isArray(rawData) ? rawData : (rawData.sprites || [])` and created [`scripts/fix_and_audit_redesign_sprites.mjs`](./scripts/fix_and_audit_redesign_sprites.mjs) to enforce `0` missing `.png` files across all `186` HTML sprite references and `95` Kotlin sprite references.
+- **Prevention Rule**: Run `node scripts/fix_and_audit_redesign_sprites.mjs` after any UI template change to guarantee `0` broken image references.

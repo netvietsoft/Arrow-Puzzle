@@ -38,3 +38,44 @@
   - `0x14f40` (`19168B`): `DailyChallengeCalendarMonthAnimation`
   - `0x19a80` (`45792B`): `DailyChallengeCupScreenAnimation`
 - **Evidence**: Extracted both raw `.fsb` banks (`assets/audio/fsb_banks/`) and playable 16-bit PCM `.wav` files (`assets/audio/*.wav`).
+
+
+## [ACQ-20261104-003] Cross-Asset Unity UI Prefab, ThemeSettings & 9-Slice `m_Border` Specification (`sharedassets0..2.assets`)
+- **Date**: 2026-11-04
+- **Agent**: Agent 14 (`UI-XML-REDESIGN`)
+- **Tags**: [#unity-ui, #9-slice, #theme-settings, #xml-resources]
+- **Context**: Extracting 100% accurate colors, 9-slice borders, and sprite layers for all 33 UI prefabs across `sharedassets0.assets`, `sharedassets1.assets`, and `sharedassets2.assets`.
+- **Rule / Pattern**:
+  - **`Sprite` (`classId = 213`) 9-Slice Offset**: After aligned `m_Name`, `m_Rect` (`16B` floats `x, y, w, h`) + `m_Offset` (`8B` floats), `m_Border` (`left, bottom, right, top` floats in pixels) is stored at `q + 24 .. q + 40`.
+  - **`UnityEngine.UI.Image` (`MonoBehaviour`) Layout**: After `m_Script` (`12B`) and `m_Name` (`4B` len + aligned), `m_Material` (`12B` PPtr) is followed by `m_Color` (`16B` RGBA floats at `q + 12 .. q + 28`), `m_RaycastTarget` (`4B`), `m_RaycastPadding` (`16B`), `m_Maskable` (`4B`), and `m_Sprite` (`12B` PPtr: `fId = int32LE`, `pId = int64LE` at `q + 52 .. q + 64`).
+  - **21 `ThemeSettings` ScriptableObjects**: Contain `580` named color tokens (`MainBackgroundColor = #F3F6FA` Light / `#10142A` Dark, `MainColor = #2E86ED` Light / `#3E95FF` Dark, `HeadlineColor = #0A2049` Light / `#FFFFFF` Dark, `tab_bar_enable = #2E86ED`, `tab_bar_disable = #868D9B`, `back_calendar_cup = #237EE8`, `store_front_bg = #DCE8F9`, `easykit_winscreen_background_top/middle/bottom = #0D6FE1 / #2BBCFF / #0D6FE1`).
+- **Evidence**: [`SOURCE/Redesign/original_assets/original_theme_colors_and_9slice.json`](../SOURCE/Redesign/original_assets/original_theme_colors_and_9slice.json) and [`SOURCE/Redesign/original_assets/original_ui_screens_spec.json`](../SOURCE/Redesign/original_assets/original_ui_screens_spec.json).
+
+## [ACQ-20261104-004] 100% Authentic 3D/9-Slice Sprite Layering & Designer Drop-In Redesign System
+- **Date**: 2026-11-04
+- **Agent**: Agent 14 (`UI-XML-REDESIGN`)
+- **Tags**: [#redesign-system, #android-xml, #9-slice-sprites, #alpha8-mask]
+- **Context**: Enabling UI/UX designers to restyle the entire game by dropping in replacement PNGs or editing `colors.xml` without touching code.
+- **Rule / Pattern**:
+  - **18 Core Designer Asset Slots** mapped in [`design_tokens_and_slots.json`](../SOURCE/Redesign/design_tokens_and_slots.json) and [`DESIGNER_REDESIGN_GUIDE.md`](../SOURCE/Redesign/DESIGNER_REDESIGN_GUIDE.md):
+    - Primary 3D Blue Button: `uipkg_btn_shadow_50_pt@3x.png` (`9-slice: 125,135,125,135`) + `btn_primary_full.png` (`252x164`, `9-slice: 81,78,81,76`).
+    - Dialog 3D Green & White Buttons: `btn_primary_shadow_soft.png` + `img_dialog_primary_button_body_full.png` (`181x156`, `9-slice: 84,0,84,0`) & `img_dialog_secondary_button_body_full.png`.
+    - `CoinsWallet_Light`: `img_wallet_shadow.png` (`68,65,68,65`) + `img_wallet_full.png` (`44,0,44,0`) + `uipkg_icons_colored_colored_coin@3x.png` + `img_wallet_add_coins.png`.
+    - `GameStatsBar`: 4-layer 9-slice `Img_Info_Bar_Shadow.png` + `img_info_bar_body.png` (`#F9F6F0`) + `img_info_bar_inner_shadow.png` + `img_info_bar_glow.png`.
+    - 4 Gameplay Boosters: `Btn_Booster_Shadow.png` + `btn_booster_full_light_theme.png` + icon + `img_add_boosters_badge_body_full.png` (`44,43,44,42`).
+    - 3D Popups (`SecondChancePopup` / `GetBoosterPopup`): `img_get_booster_body_full.png` (`69,75,69,72`) + `img_get_booster_glow.png` + `img_get_booster_ray.png`.
+    - `StoreFrontWindow`: `remove_ad_body.png` (`37,128,37,128`) & `store_coins_body_full.png` (`37,37,37,37`).
+- **Evidence**: Verified in [`apps/android/src/main/res/`](./apps/android/src/main/res/), [`WebGame/index.html`](./WebGame/index.html), and [`SOURCE/Redesign/index.html`](../SOURCE/Redesign/index.html).
+
+## [ACQ-20261104-005] Google Play Console 5-Point Compliance Blueprint (API 36, Billing 9.1.0, 16KB Page, Security)
+- **Date**: 2026-11-04
+- **Agent**: Agent 8 (`SANITIZATION-SEC`)
+- **Tags**: [#play-store-compliance, #api-36, #play-billing-9-1-0, #16kb-page-size, #android-keystore]
+- **Context**: Passing all 5 mandatory Google Play Console pre-launch & policy checks.
+- **Rule / Pattern**:
+  1. `compileSdk = 36` & `targetSdk = 36` in `apps/android/build.gradle`.
+  2. `com.android.billingclient:billing-ktx:9.1.0` with `PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()`.
+  3. Release `.aab` size kept at `16.44 MB` (`< 500 MB` limit) via R8 minification, resource shrinking, and bundle splits.
+  4. `useLegacyPackaging = false`, `enableUncompressedNativeLibs = true`, and `-Wl,-z,max-page-size=16384` for 16 KB page size support.
+  5. `usesCleartextTraffic="false"`, `allowBackup="false"`, `network_security_config.xml`, and `AndroidKeyStore` hardware-backed `HmacSHA256`.
+- **Evidence**: Automated verification in [`scripts/verify_play_store_compliance.mjs`](./scripts/verify_play_store_compliance.mjs) (`overallPassed: true`).
