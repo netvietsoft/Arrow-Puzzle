@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: MainMenu_InApp (sharedassets1.assets) -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screen_main_menu_inapp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/MainBackgroundColor">
+
+    <!-- Top Header: Settings Gear + CoinsWallet_Light -->
+    <RelativeLayout
+        android:id="@+id/main_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/top_bar_height"
+        android:paddingHorizontal="@dimen/screen_horizontal_padding">
+
+        <include
+            layout="@layout/include_coins_wallet"
+            android:layout_width="@dimen/wallet_pill_width"
+            android:layout_height="@dimen/wallet_pill_height"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true" />
+
+        <ImageView
+            android:id="@+id/btn_open_settings"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:tint="@color/MainColor"
+            app:spriteAsset="uipkg_icons_navbar_toolbar_icn_navbar_settings@3x.png" />
+    </RelativeLayout>
+
+    <!-- Unlockable Mechanic Widget Banner (Portal / KeyLock / StopPoint / Magnetic / DoubleArrow / Turn) -->
+    <FrameLayout
+        android:id="@+id/mechanic_widget_banner"
+        android:layout_width="@dimen/mechanic_banner_width"
+        android:layout_height="@dimen/mechanic_banner_height"
+        android:layout_below="@id/main_top_bar"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="12dp"
+        app:redesignSlotId="slot_widget_portal">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:spriteAsset="img_widget_portal.png" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:spriteAsset="img_widget_hilight.png" />
+
+        <ImageView
+            android:layout_width="@dimen/mechanic_banner_art_width"
+            android:layout_height="@dimen/mechanic_banner_art_height"
+            android:layout_gravity="end|center_vertical"
+            app:spriteAsset="img_portal.png" />
+    </FrameLayout>
+
+    <!-- Primary 3D Play Button: uipkg_btn_shadow_50_pt@3x.png + btn_primary_full.png -->
+    <FrameLayout
+        android:id="@+id/btn_tap_to_play"
+        android:layout_width="@dimen/btn_play_width"
+        android:layout_height="@dimen/btn_play_height"
+        android:layout_above="@+id/bottom_tab_include"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="32dp"
+        app:redesignSlotId="slot_btn_primary_body">
+
+        <ImageView
+            android:id="@+id/btn_play_shadow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tint="@color/btn_primary_shadow_tint"
+            app:redesignSlotId="slot_btn_primary_shadow"
+            app:spriteAsset="uipkg_btn_shadow_50_pt@3x.png"
+            app:nineSliceBorder="125,135,125,135" />
+
+        <ImageView
+            android:id="@+id/btn_play_body"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tint="@color/btn_primary_body_tint"
+            app:spriteAsset="btn_primary_full.png"
+            app:nineSliceBorder="81,78,81,76" />
+
+        <TextView
+            android:id="@+id/btn_play_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Level 14"
+            android:textColor="#FFFFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <include
+        android:id="@+id/bottom_tab_include"
+        layout="@layout/include_inapp_game_tabbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_bar_height"
+        android:layout_alignParentBottom="true" />
+</RelativeLayout>

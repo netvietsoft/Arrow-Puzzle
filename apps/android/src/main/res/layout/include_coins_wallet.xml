@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: CoinsWallet_Light (sharedassets0.assets) -->
+<!-- 9-Slice Shadow: img_wallet_shadow.png (68,65,68,65) | 9-Slice Body: img_wallet_full.png (44,0,44,0) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/coins_wallet_root"
+    android:layout_width="@dimen/wallet_pill_width"
+    android:layout_height="@dimen/wallet_pill_height"
+    app:redesignSlotId="slot_wallet_body">
+
+    <ImageView
+        android:id="@+id/wallet_shadow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:tint="@color/wallet_shadow_tint"
+        app:spriteAsset="img_wallet_shadow.png"
+        app:nineSliceBorder="68,65,68,65" />
+
+    <ImageView
+        android:id="@+id/wallet_body"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:tint="@color/wallet_body_tint"
+        app:spriteAsset="img_wallet_full.png"
+        app:nineSliceBorder="44,0,44,0" />
+
+    <ImageView
+        android:id="@+id/wallet_coin_icon"
+        android:layout_width="@dimen/wallet_coin_icon_size"
+        android:layout_height="@dimen/wallet_coin_icon_size"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="5dp"
+        app:redesignSlotId="slot_wallet_coin_icon"
+        app:spriteAsset="uipkg_icons_colored_colored_coin@3x.png" />
+
+    <TextView
+        android:id="@+id/wallet_balance_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="1,250"
+        android:textColor="@color/wallet_text_color"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/wallet_add_coins_btn"
+        android:layout_width="@dimen/wallet_plus_icon_size"
+        android:layout_height="@dimen/wallet_plus_icon_size"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="5dp"
+        app:redesignSlotId="slot_wallet_add_btn"
+        app:spriteAsset="img_wallet_add_coins.png" />
+</FrameLayout>

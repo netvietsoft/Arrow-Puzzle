@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Custom Designer & Unity 9-Slice XML Attributes for AAPT2 & Redesign Inspector -->
+<resources>
+    <attr name="redesignSlotId" format="string" />
+    <attr name="spriteAsset" format="string" />
+    <attr name="nineSliceBorder" format="string" />
+</resources>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: InAppGameTabBar (sharedassets0.assets) -->
+<!-- Active Tint: @color/tab_bar_enable (#2E86ED) | Inactive Tint: @color/tab_bar_disable (#868D9B) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/inapp_game_tabbar"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/tab_bar_height"
+    android:background="@color/tab_bar_background"
+    android:orientation="horizontal"
+    android:weightSum="4">
+
+    <!-- Tab 1: Home (MainMenu_InApp) -->
+    <LinearLayout
+        android:id="@+id/tab_home"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+        <ImageView
+            android:layout_width="@dimen/tab_bar_icon_size"
+            android:layout_height="@dimen/tab_bar_icon_size"
+            android:tint="@color/tab_bar_enable"
+            app:spriteAsset="uipkg_icn_tabbar_home@3x.png" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Home"
+            android:textColor="@color/tab_bar_enable"
+            android:textSize="@dimen/tab_bar_text_size"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Tab 2: Daily Challenge (DailyChallengeCalendarWindow) -->
+    <LinearLayout
+        android:id="@+id/tab_daily"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+        <ImageView
+            android:layout_width="@dimen/tab_bar_icon_size"
+            android:layout_height="@dimen/tab_bar_icon_size"
+            android:tint="@color/tab_bar_disable"
+            app:spriteAsset="uipkg_icn_tabbar_daily_challenge@3x.png" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Daily"
+            android:textColor="@color/tab_bar_disable"
+            android:textSize="@dimen/tab_bar_text_size" />
+    </LinearLayout>
+
+    <!-- Tab 3: StoreFront (StoreFrontWindow) -->
+    <LinearLayout
+        android:id="@+id/tab_store"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+        <ImageView
+            android:layout_width="@dimen/tab_bar_icon_size"
+            android:layout_height="@dimen/tab_bar_icon_size"
+            android:tint="@color/tab_bar_disable"
+            app:spriteAsset="icn_store.png" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Shop"
+            android:textColor="@color/tab_bar_disable"
+            android:textSize="@dimen/tab_bar_text_size" />
+    </LinearLayout>
+
+    <!-- Tab 4: Me / Awards / Stats (MeWindow) -->
+    <LinearLayout
+        android:id="@+id/tab_me"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+        <ImageView
+            android:layout_width="@dimen/tab_bar_icon_size"
+            android:layout_height="@dimen/tab_bar_icon_size"
+            android:tint="@color/tab_bar_disable"
+            app:spriteAsset="uipkg_icn_tabbar_user_profile@3x.png" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Me"
+            android:textColor="@color/tab_bar_disable"
+            android:textSize="@dimen/tab_bar_text_size" />
+    </LinearLayout>
+</LinearLayout>

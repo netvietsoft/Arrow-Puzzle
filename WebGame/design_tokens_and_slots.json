@@ -1,0 +1,684 @@
+{
+  "generatedAt": "2026-11-04T05:44:18.679Z",
+  "unityVersion": "6000.0.58f2",
+  "baseResolution": {
+    "widthDp": 393,
+    "heightDp": 852,
+    "scaleFactor": 3
+  },
+  "totalLightColorTokens": 580,
+  "totalDarkColorTokens": 580,
+  "totalNineSliceSprites": 0,
+  "totalDesignSlots": 18,
+  "coreColorTokens": [
+    {
+      "name": "MainBackgroundColor",
+      "light": "#F3F6FA",
+      "dark": "#10142A",
+      "desc": "Main screen & board background (Unity LightBlue vs Dark Theme)"
+    },
+    {
+      "name": "HeaderColor",
+      "light": "#F3F6FA",
+      "dark": "#10142A",
+      "desc": "Top navigation bar background"
+    },
+    {
+      "name": "MainColor",
+      "light": "#2E86ED",
+      "dark": "#3E95FF",
+      "desc": "Primary interactive blue accent (buttons, active tabs, icons)"
+    },
+    {
+      "name": "HeadlineColor",
+      "light": "#0A2049",
+      "dark": "#FFFFFF",
+      "desc": "Primary headline & level title text color"
+    },
+    {
+      "name": "SubtitleColor",
+      "light": "#868D9B",
+      "dark": "#8E97B4",
+      "desc": "Secondary subtitle, labels & inactive text color"
+    },
+    {
+      "name": "SurfaceCardColor",
+      "light": "#FFFFFF",
+      "dark": "#1B2140",
+      "desc": "Elevated card surface background"
+    },
+    {
+      "name": "SurfacePillColor",
+      "light": "#F0F4F9",
+      "dark": "#202446",
+      "desc": "Inner counter pill background (ArrowsCounter, Difficulty, Settings rows)"
+    },
+    {
+      "name": "DividerLineColor",
+      "light": "#DCE1EB",
+      "dark": "#2A3158",
+      "desc": "1dp separator line (uipkg_pixel_4pt tint)"
+    },
+    {
+      "name": "tab_bar_background",
+      "light": "#FFFFFF",
+      "dark": "#181D38",
+      "desc": "Bottom 5-tab navigation bar surface"
+    },
+    {
+      "name": "tab_bar_enable",
+      "light": "#2E86ED",
+      "dark": "#3E95FF",
+      "desc": "Active tab icon & label tint"
+    },
+    {
+      "name": "tab_bar_disable",
+      "light": "#868D9B",
+      "dark": "#687193",
+      "desc": "Inactive tab icon & label tint"
+    },
+    {
+      "name": "btn_primary_body_tint",
+      "light": "#FFFFFF",
+      "dark": "#FFFFFF",
+      "desc": "Tint for btn_primary_full.png (keep #FFFFFF to preserve 3D blue bevel)"
+    },
+    {
+      "name": "btn_primary_shadow_tint",
+      "light": "#326FB7D6",
+      "dark": "#061028E6",
+      "desc": "Drop shadow tint for uipkg_btn_shadow_50_pt@3x.png under Play button"
+    },
+    {
+      "name": "btn_dialog_green_shadow_tint",
+      "light": "#0A20776B",
+      "dark": "#050E3B99",
+      "desc": "Drop shadow tint for btn_primary_shadow_soft.png under Green CTA button"
+    },
+    {
+      "name": "btn_booster_shadow_tint",
+      "light": "#CEDAE8",
+      "dark": "#0B0E21",
+      "desc": "Drop shadow tint for Btn_Booster_Shadow.png under 4 gameplay booster buttons"
+    },
+    {
+      "name": "badge_shadow_tint",
+      "light": "#003C8275",
+      "dark": "#00183899",
+      "desc": "Drop shadow tint for img_Badge_Shadow.png under booster count badge"
+    },
+    {
+      "name": "wallet_body_tint",
+      "light": "#FFFFFF",
+      "dark": "#202648",
+      "desc": "Tint for img_wallet_full.png pill body"
+    },
+    {
+      "name": "wallet_shadow_tint",
+      "light": "#0037781F",
+      "dark": "#00081866",
+      "desc": "Tint for img_wallet_shadow.png 9-slice drop shadow"
+    },
+    {
+      "name": "wallet_text_color",
+      "light": "#0A2049",
+      "dark": "#FFFFFF",
+      "desc": "Coins balance text color inside wallet pill"
+    },
+    {
+      "name": "info_bar_body_tint",
+      "light": "#F9F6F0",
+      "dark": "#191F3C",
+      "desc": "Tint for img_info_bar_body.png 9-slice stats bar"
+    },
+    {
+      "name": "info_bar_shadow_tint",
+      "light": "#3370B829",
+      "dark": "#05081680",
+      "desc": "Tint for Img_Info_Bar_Shadow.png 9-slice outer shadow"
+    },
+    {
+      "name": "info_bar_inner_shadow_tint",
+      "light": "#F1EDE4",
+      "dark": "#12162E",
+      "desc": "Tint for img_info_bar_inner_shadow.png"
+    },
+    {
+      "name": "info_bar_glow_tint",
+      "light": "#FFFFFF",
+      "dark": "#28315E",
+      "desc": "Tint for img_info_bar_glow.png top rim highlight"
+    },
+    {
+      "name": "heart_active_shadow_tint",
+      "light": "#99213540",
+      "dark": "#99213566",
+      "desc": "Tint for Icn_Heart_Active_Shadow.png"
+    },
+    {
+      "name": "difficulty_easy_text",
+      "light": "#1FB866",
+      "dark": "#2CE07F",
+      "desc": "Easy level difficulty badge text"
+    },
+    {
+      "name": "difficulty_medium_text",
+      "light": "#2E86ED",
+      "dark": "#4DA1FF",
+      "desc": "Medium level difficulty badge text"
+    },
+    {
+      "name": "difficulty_hard_text",
+      "light": "#F59E0B",
+      "dark": "#FBBF24",
+      "desc": "Hard level difficulty badge text"
+    },
+    {
+      "name": "difficulty_expert_text",
+      "light": "#EF4358",
+      "dark": "#F87171",
+      "desc": "Expert / Very Hard level difficulty badge text"
+    },
+    {
+      "name": "board_grid_dot_color",
+      "light": "#CBD5E1",
+      "dark": "#2E365F",
+      "desc": "Grid intersection dot color on puzzle board"
+    },
+    {
+      "name": "arrow_body_default",
+      "light": "#0A2049",
+      "dark": "#6E85B7",
+      "desc": "Default movable arrow shaft & head color"
+    },
+    {
+      "name": "arrow_body_highlight",
+      "light": "#2E86ED",
+      "dark": "#4DA1FF",
+      "desc": "Selected / hinted / flying arrow color"
+    },
+    {
+      "name": "arrow_body_blocked",
+      "light": "#EF4358",
+      "dark": "#FF5A6E",
+      "desc": "Blocked / collision error arrow color"
+    },
+    {
+      "name": "arrow_body_double",
+      "light": "#F59E0B",
+      "dark": "#FBBF24",
+      "desc": "Double-Tap mechanic arrow color"
+    },
+    {
+      "name": "arrow_body_magnetic",
+      "light": "#8B5CF6",
+      "dark": "#A78BFA",
+      "desc": "Magnetic linked mechanic arrow color"
+    },
+    {
+      "name": "arrow_body_stop_point",
+      "light": "#10B981",
+      "dark": "#34D399",
+      "desc": "Stop-Point gate mechanic accent color"
+    },
+    {
+      "name": "arrow_body_portal",
+      "light": "#06B6D4",
+      "dark": "#22D3EE",
+      "desc": "Portal teleport ring mechanic accent color"
+    },
+    {
+      "name": "back_calendar_cup",
+      "light": "#237EE8",
+      "dark": "#1859B4",
+      "desc": "Top trophy pedestal sky-blue header background"
+    },
+    {
+      "name": "back_calendar_month",
+      "light": "#FFFFFF",
+      "dark": "#181D38",
+      "desc": "Bottom calendar grid sheet background"
+    },
+    {
+      "name": "calendar_day_completed_gold",
+      "light": "#FFB800",
+      "dark": "#FFC72C",
+      "desc": "Completed day star & progress fill gold"
+    },
+    {
+      "name": "calendar_day_selected_border",
+      "light": "#2E86ED",
+      "dark": "#4DA1FF",
+      "desc": "Selected day ring tint (dc_imgDcImageDaySelectionBorder@3x)"
+    },
+    {
+      "name": "easykit_winscreen_background_top",
+      "light": "#0D6FE1",
+      "dark": "#094FA8",
+      "desc": "WinScreen full-screen gradient top stop"
+    },
+    {
+      "name": "easykit_winscreen_background_middle",
+      "light": "#2BBCFF",
+      "dark": "#1B8FE0",
+      "desc": "WinScreen full-screen gradient center glow"
+    },
+    {
+      "name": "easykit_winscreen_background_bottom",
+      "light": "#0D6FE1",
+      "dark": "#094FA8",
+      "desc": "WinScreen full-screen gradient bottom stop"
+    },
+    {
+      "name": "winscreen_ray_tint",
+      "light": "#FFFFFF24",
+      "dark": "#FFFFFF1F",
+      "desc": "24 rotating rays tint (uipkg_img_ray_poly_texture@3x)"
+    },
+    {
+      "name": "popup_scrim_overlay",
+      "light": "#051129B8",
+      "dark": "#020714D9",
+      "desc": "Modal popup backdrop scrim overlay"
+    },
+    {
+      "name": "popup_booster_glow_tint",
+      "light": "#00DEFF94",
+      "dark": "#00DEFF94",
+      "desc": "Corner cyan glow tint (img_get_booster_glow.png)"
+    },
+    {
+      "name": "popup_booster_ray_tint",
+      "light": "#00DEFF36",
+      "dark": "#00DEFF36",
+      "desc": "Radial burst ray tint (img_get_booster_ray.png)"
+    },
+    {
+      "name": "popup_close_icon_tint",
+      "light": "#D4E9FC",
+      "dark": "#D4E9FC",
+      "desc": "Close X icon tint on blue 3D popup (um_rate_close.png)"
+    },
+    {
+      "name": "store_front_bg",
+      "light": "#DCE8F9",
+      "dark": "#10142A",
+      "desc": "StoreFront scrollable background"
+    },
+    {
+      "name": "store_section_header_text",
+      "light": "#0A2049",
+      "dark": "#FFFFFF",
+      "desc": "Store section header title color"
+    },
+    {
+      "name": "store_card_title_text",
+      "light": "#FFFFFF",
+      "dark": "#FFFFFF",
+      "desc": "3D Store bundle & coin pack title text"
+    }
+  ],
+  "designSlots": [
+    {
+      "slotId": "slot_btn_primary_body",
+      "title": "Primary 3D Pill Button Body (Tap to Play / Primary CTA)",
+      "category": "Buttons & 9-Slice Controls",
+      "xmlLayout": "layout/screen_main_menu_inapp.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "btn_primary_full.png",
+      "widthPx": 252,
+      "heightPx": 164,
+      "nineSlice": [
+        81,
+        78,
+        81,
+        76
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "3D glossy blue pill button with built-in dark-blue bottom lip. Export replacement at 252x164px PNG with 9-slice safe zone L:81, B:78, R:81, T:76."
+    },
+    {
+      "slotId": "slot_btn_primary_shadow",
+      "title": "Primary 3D Pill Button Drop Shadow",
+      "category": "Buttons & 9-Slice Controls",
+      "xmlLayout": "layout/screen_main_menu_inapp.xml",
+      "xmlColorToken": "@color/btn_primary_shadow_tint",
+      "defaultColorHex": "#326FB7D6",
+      "spriteFile": "uipkg_btn_shadow_50_pt@3x.png",
+      "widthPx": 267,
+      "heightPx": 289,
+      "nineSlice": [
+        125,
+        135,
+        125,
+        135
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Soft 9-slice drop shadow placed behind btn_primary_full.png, tinted via @color/btn_primary_shadow_tint."
+    },
+    {
+      "slotId": "slot_btn_dialog_green",
+      "title": "Dialog Primary 3D Green Pill Button (Claim / Refill / Buy)",
+      "category": "Buttons & 9-Slice Controls",
+      "xmlLayout": "layout/popup_second_chance.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "img_dialog_primary_button_body_full.png",
+      "widthPx": 181,
+      "heightPx": 156,
+      "nineSlice": [
+        84,
+        0,
+        84,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "3D green pill button with dark-green bottom bevel used in SecondChancePopup, GetBoosterPopup, and StoreFront offers. Horizontal 9-slice L:84, R:84."
+    },
+    {
+      "slotId": "slot_btn_dialog_white",
+      "title": "Dialog Secondary 3D White/Ice Pill Button (Next Level / Continue)",
+      "category": "Buttons & 9-Slice Controls",
+      "xmlLayout": "layout/popup_win_screen.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "img_dialog_secondary_button_body_full.png",
+      "widthPx": 181,
+      "heightPx": 156,
+      "nineSlice": [
+        84,
+        0,
+        84,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "3D white pill button with ice-blue (#DCE8F9) bottom lip used on WinScreen and secondary dialog actions. Horizontal 9-slice L:84, R:84."
+    },
+    {
+      "slotId": "slot_wallet_body",
+      "title": "Coins Wallet 9-Slice Pill Body",
+      "category": "Top Header & Stats Bar",
+      "xmlLayout": "layout/include_coins_wallet.xml",
+      "xmlColorToken": "@color/wallet_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "img_wallet_full.png",
+      "widthPx": 100,
+      "heightPx": 96,
+      "nineSlice": [
+        44,
+        0,
+        44,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Top-right coin balance capsule body paired with img_wallet_shadow.png (L:68, B:65, R:68, T:65)."
+    },
+    {
+      "slotId": "slot_wallet_coin_icon",
+      "title": "Coins Wallet Gold Coin Icon",
+      "category": "Top Header & Stats Bar",
+      "xmlLayout": "layout/include_coins_wallet.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "uipkg_icons_colored_colored_coin@3x.png",
+      "widthPx": 72,
+      "heightPx": 72,
+      "nineSlice": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Gold star coin icon inside CoinsWallet_Light and coin rewards."
+    },
+    {
+      "slotId": "slot_wallet_add_btn",
+      "title": "Coins Wallet Green/Blue Plus Button",
+      "category": "Top Header & Stats Bar",
+      "xmlLayout": "layout/include_coins_wallet.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "img_wallet_add_coins.png",
+      "widthPx": 66,
+      "heightPx": 68,
+      "nineSlice": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Plus button on the right edge of CoinsWallet_Light."
+    },
+    {
+      "slotId": "slot_info_bar_body",
+      "title": "Gameplay Top Stats Bar 9-Slice Body (GameStatsBar)",
+      "category": "Top Header & Stats Bar",
+      "xmlLayout": "layout/screen_game_window_standard.xml",
+      "xmlColorToken": "@color/info_bar_body_tint",
+      "defaultColorHex": "#F9F6F0",
+      "spriteFile": "img_info_bar_body.png",
+      "widthPx": 180,
+      "heightPx": 180,
+      "nineSlice": [
+        84,
+        84,
+        84,
+        84
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Layered with Img_Info_Bar_Shadow.png, img_info_bar_inner_shadow.png, and img_info_bar_glow.png to form the tactile recessed stats bar."
+    },
+    {
+      "slotId": "slot_heart_active",
+      "title": "Gameplay Active Red 3D Heart Icon",
+      "category": "Top Header & Stats Bar",
+      "xmlLayout": "layout/screen_game_window_standard.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "Icn_Heart_Active_Full.png",
+      "widthPx": 60,
+      "heightPx": 54,
+      "nineSlice": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Active life heart icon layered over Icn_Heart_Active_Shadow.png; switches to Icn_Heart_Inactive_Body.png when lost."
+    },
+    {
+      "slotId": "slot_booster_btn_body",
+      "title": "Gameplay 3D Circular Booster Button Body",
+      "category": "Gameplay Boosters & Board",
+      "xmlLayout": "layout/screen_game_window_standard.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "btn_booster_full_light_theme.png",
+      "widthPx": 198,
+      "heightPx": 200,
+      "nineSlice": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "3D circular button with bottom lip used for the 4 bottom boosters (Hint, Eraser, Magic Stick, Grid). Dark mode uses btn_booster_full_dark_theme.png."
+    },
+    {
+      "slotId": "slot_booster_badge_body",
+      "title": "Booster Quantity / Plus Badge 9-Slice Body",
+      "category": "Gameplay Boosters & Board",
+      "xmlLayout": "layout/screen_game_window_standard.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "img_add_boosters_badge_body_full.png",
+      "widthPx": 92,
+      "heightPx": 89,
+      "nineSlice": [
+        44,
+        43,
+        44,
+        42
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Blue 3D pill badge on the top-right corner of each booster button, paired with img_Badge_Shadow.png."
+    },
+    {
+      "slotId": "slot_popup_booster_body",
+      "title": "3D Blue Popup Window Frame (SecondChance & GetBooster)",
+      "category": "Popups & WinScreen",
+      "xmlLayout": "layout/popup_second_chance.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "img_get_booster_body_full.png",
+      "widthPx": 147,
+      "heightPx": 158,
+      "nineSlice": [
+        69,
+        75,
+        69,
+        72
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Tall 3D royal-blue dialog frame with built-in bottom bevel, decorated with 4 img_get_booster_glow.png corners and 8 img_get_booster_ray.png beams."
+    },
+    {
+      "slotId": "slot_second_chance_heart",
+      "title": "Second Chance 3D Broken/Shielded Heart Hero Art",
+      "category": "Popups & WinScreen",
+      "xmlLayout": "layout/popup_second_chance.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "img_second_chance_heart.png",
+      "widthPx": 480,
+      "heightPx": 480,
+      "nineSlice": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Centerpiece 3D heart artwork inside SecondChancePopup, paired with floating img_get_more_lives.png (Heart +1)."
+    },
+    {
+      "slotId": "slot_win_double_coins",
+      "title": "WinScreen x2 Boost Coins Hero Graphic",
+      "category": "Popups & WinScreen",
+      "xmlLayout": "layout/popup_win_screen.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "img_boost_coins.png",
+      "widthPx": 426,
+      "heightPx": 303,
+      "nineSlice": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "3D gold coins + x2 multiplier badge displayed on WinScreen / DoubleCoinsScreen over img_boost_rays.png."
+    },
+    {
+      "slotId": "slot_widget_portal",
+      "title": "Main Menu Mechanic Card Background (Portal / Unlockable)",
+      "category": "Main Menu & Mechanic Widgets",
+      "xmlLayout": "layout/screen_main_menu_inapp.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "img_widget_portal.png",
+      "widthPx": 1059,
+      "heightPx": 318,
+      "nineSlice": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Gradient card banner on MainMenu_InApp (siblings: img_widget_key_lock.png, img_widget_stop_point.png, img_widget_magnetic.png, img_widget_double_arrow.png, img_widget_turn.png)."
+    },
+    {
+      "slotId": "slot_store_remove_ads_body",
+      "title": "StoreFront Remove Ads 3D Purple Card Body",
+      "category": "StoreFront & Bundles",
+      "xmlLayout": "layout/screen_store_front.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "remove_ad_body.png",
+      "widthPx": 84,
+      "heightPx": 348,
+      "nineSlice": [
+        37,
+        128,
+        37,
+        128
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "9-slice purple gradient 3D card for Remove Ads banner in StoreFrontWindow, paired with remove_ads_icon_floating.png."
+    },
+    {
+      "slotId": "slot_store_coins_body",
+      "title": "StoreFront Bundle & Coin Pack 3D Blue Card Body",
+      "category": "StoreFront & Bundles",
+      "xmlLayout": "layout/screen_store_front.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "store_coins_body_full.png",
+      "widthPx": 84,
+      "heightPx": 84,
+      "nineSlice": [
+        37,
+        37,
+        37,
+        37
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "9-slice royal-blue 3D card body used for Starter Pack, Master Offer, and all 6 coin packs in StoreFrontWindow."
+    },
+    {
+      "slotId": "slot_dc_cup_hero",
+      "title": "Daily Challenge Gold Trophy Cup Artwork",
+      "category": "Daily Challenge & Awards",
+      "xmlLayout": "layout/screen_daily_challenge_calendar.xml",
+      "xmlColorToken": "@color/btn_primary_body_tint",
+      "defaultColorHex": "#FFFFFF",
+      "spriteFile": "dailyChallengeCup1@2x.png",
+      "widthPx": 290,
+      "heightPx": 332,
+      "nineSlice": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha8Mask": false,
+      "designerNotes": "Monthly trophy cup displayed in the #237EE8 header surrounded by 24 dc_item2@3x.png and dc_item3@3x.png sparkles."
+    }
+  ],
+  "nineSliceSprites": [],
+  "xmlFilesGenerated": [
+    "values/colors.xml",
+    "values-night/colors.xml",
+    "values/dimens.xml",
+    "values/themes.xml",
+    "values/attrs.xml",
+    "layout/include_coins_wallet.xml",
+    "layout/include_inapp_game_tabbar.xml",
+    "layout/screen_main_menu_inapp.xml",
+    "layout/screen_game_window_standard.xml",
+    "layout/screen_daily_challenge_calendar.xml",
+    "layout/screen_store_front.xml",
+    "layout/popup_win_screen.xml",
+    "layout/popup_second_chance.xml",
+    "layout/popup_get_booster.xml",
+    "layout/screen_me_awards.xml",
+    "layout/screen_settings_window.xml"
+  ]
+}

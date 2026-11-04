@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: StoreFrontWindow (sharedassets1.assets) -->
+<!-- RemoveAds: remove_ad_body.png (37,128,37,128) | Bundles & Coins: store_coins_body_full.png (37,37,37,37) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screen_store_front"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/store_front_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_horizontal_padding">
+
+        <!-- Remove Ads 3D Purple Card -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/store_remove_ads_height"
+            app:redesignSlotId="slot_store_remove_ads_body">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:spriteAsset="remove_ad_body.png"
+                app:nineSliceBorder="37,128,37,128" />
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="start|center_vertical"
+                app:spriteAsset="remove_ads_icon_floating.png" />
+        </FrameLayout>
+
+        <!-- Starter Pack & Coin Packs 3D Royal Blue Cards -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/store_bundle_card_height"
+            android:layout_marginTop="14dp"
+            app:redesignSlotId="slot_store_coins_body">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:spriteAsset="store_coins_body_full.png"
+                app:nineSliceBorder="37,37,37,37" />
+            <ImageView
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                app:spriteAsset="starter_pack_icon_floating.png" />
+        </FrameLayout>
+    </LinearLayout>
+</ScrollView>

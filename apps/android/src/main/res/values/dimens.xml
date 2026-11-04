@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 100% Original Unity RectTransform & 9-Slice Dimensions (Base Viewport: 393dp x 852dp) -->
+<resources>
+    <!-- Viewport & Safe Area -->
+    <dimen name="unity_ref_width">393dp</dimen>
+    <dimen name="unity_ref_height">852dp</dimen>
+    <dimen name="screen_horizontal_padding">16dp</dimen>
+
+    <!-- Top Header & CoinsWallet_Light (Prefab: CoinsWallet_Light) -->
+    <dimen name="top_bar_height">52dp</dimen>
+    <dimen name="wallet_pill_width">115dp</dimen>
+    <dimen name="wallet_pill_height">32dp</dimen>
+    <dimen name="wallet_coin_icon_size">24dp</dimen>
+    <dimen name="wallet_plus_icon_size">22dp</dimen>
+    <dimen name="wallet_9slice_horiz">15dp</dimen>
+
+    <!-- Bottom Navigation Bar (Prefab: InAppGameTabBar) -->
+    <dimen name="tab_bar_height">62dp</dimen>
+    <dimen name="tab_bar_icon_size">26dp</dimen>
+    <dimen name="tab_bar_text_size">11sp</dimen>
+    <dimen name="tab_bar_badge_size">18dp</dimen>
+
+    <!-- MainMenu_InApp (Prefab: MainMenu_InApp) -->
+    <dimen name="main_logo_size">118dp</dimen>
+    <dimen name="btn_play_width">234dp</dimen>
+    <dimen name="btn_play_height">62dp</dimen>
+    <dimen name="btn_play_9slice_left">27dp</dimen>
+    <dimen name="btn_play_9slice_bottom">26dp</dimen>
+    <dimen name="btn_play_9slice_right">27dp</dimen>
+    <dimen name="btn_play_9slice_top">25dp</dimen>
+    <dimen name="mechanic_banner_width">361dp</dimen>
+    <dimen name="mechanic_banner_height">106dp</dimen>
+    <dimen name="mechanic_banner_art_width">148dp</dimen>
+    <dimen name="mechanic_banner_art_height">102dp</dimen>
+
+    <!-- GameWindow_Standard (Prefab: GameWindow_Standard + GameStatsBar) -->
+    <dimen name="game_stats_bar_width">361dp</dimen>
+    <dimen name="game_stats_bar_height">54dp</dimen>
+    <dimen name="game_stats_bar_9slice">28dp</dimen>
+    <dimen name="game_stats_pill_width">72dp</dimen>
+    <dimen name="game_stats_pill_height">32dp</dimen>
+    <dimen name="game_heart_width">20dp</dimen>
+    <dimen name="game_heart_height">18dp</dimen>
+    <dimen name="booster_btn_width">66dp</dimen>
+    <dimen name="booster_btn_height">67dp</dimen>
+    <dimen name="booster_icon_size">34dp</dimen>
+    <dimen name="booster_badge_size">26dp</dimen>
+
+    <!-- 3D Popups (Prefab: SecondChancePopup & GetBoosterPopup) -->
+    <dimen name="popup_booster_body_width">343dp</dimen>
+    <dimen name="popup_booster_body_height">432dp</dimen>
+    <dimen name="popup_booster_9slice_left">23dp</dimen>
+    <dimen name="popup_booster_9slice_bottom">25dp</dimen>
+    <dimen name="popup_booster_9slice_right">23dp</dimen>
+    <dimen name="popup_booster_9slice_top">24dp</dimen>
+    <dimen name="popup_hero_icon_size">152dp</dimen>
+    <dimen name="popup_heart_plus_badge_width">62dp</dimen>
+    <dimen name="popup_heart_plus_badge_height">58dp</dimen>
+    <dimen name="dialog_cta_btn_width">278dp</dimen>
+    <dimen name="dialog_cta_btn_height">56dp</dimen>
+    <dimen name="dialog_cta_btn_9slice_horiz">28dp</dimen>
+
+    <!-- StoreFrontWindow (Prefab: StoreFrontWindow) -->
+    <dimen name="store_remove_ads_height">118dp</dimen>
+    <dimen name="store_bundle_card_height">182dp</dimen>
+    <dimen name="store_coin_grid_card_width">112dp</dimen>
+    <dimen name="store_coin_grid_card_height">148dp</dimen>
+    <dimen name="store_card_9slice">13dp</dimen>
+</resources>

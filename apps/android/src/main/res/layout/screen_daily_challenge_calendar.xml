@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: DailyChallengeCalendarWindow (sharedassets1.assets) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screen_daily_challenge_calendar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Top Trophy Pedestal Section (#237EE8 @color/back_calendar_cup) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:background="@color/back_calendar_cup"
+        app:redesignSlotId="slot_dc_cup_hero">
+
+        <ImageView
+            android:layout_width="145dp"
+            android:layout_height="166dp"
+            android:layout_gravity="center"
+            app:spriteAsset="dailyChallengeCup1@2x.png" />
+    </FrameLayout>
+
+    <!-- Bottom Calendar Month Section (#FFFFFF @color/back_calendar_month) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/back_calendar_month" />
+</LinearLayout>

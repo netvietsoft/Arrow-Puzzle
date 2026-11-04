@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: GetBoosterPopup (sharedassets1.assets) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/popup_get_booster"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/popup_scrim_overlay">
+
+    <FrameLayout
+        android:layout_width="@dimen/popup_booster_body_width"
+        android:layout_height="@dimen/popup_booster_body_height"
+        android:layout_gravity="center"
+        app:redesignSlotId="slot_popup_booster_body">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:spriteAsset="img_get_booster_body_full.png"
+            app:nineSliceBorder="69,75,69,72" />
+
+        <ImageView
+            android:layout_width="136dp"
+            android:layout_height="136dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="84dp"
+            app:spriteAsset="img_get_booster_hint.png" />
+    </FrameLayout>
+</FrameLayout>

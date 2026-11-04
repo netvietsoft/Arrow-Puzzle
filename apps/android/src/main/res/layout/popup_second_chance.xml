@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: SecondChancePopup (sharedassets1.assets) -->
+<!-- 3D Blue Frame: img_get_booster_body_full.png (69,75,69,72) + img_get_booster_glow.png + img_get_booster_ray.png -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/popup_second_chance"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/popup_scrim_overlay">
+
+    <FrameLayout
+        android:layout_width="@dimen/popup_booster_body_width"
+        android:layout_height="@dimen/popup_booster_body_height"
+        android:layout_gravity="center"
+        app:redesignSlotId="slot_popup_booster_body">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:spriteAsset="img_get_booster_body_full.png"
+            app:nineSliceBorder="69,75,69,72" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tint="@color/popup_booster_glow_tint"
+            app:spriteAsset="img_get_booster_glow.png" />
+
+        <ImageView
+            android:layout_width="@dimen/popup_hero_icon_size"
+            android:layout_height="@dimen/popup_hero_icon_size"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="78dp"
+            app:redesignSlotId="slot_second_chance_heart"
+            app:spriteAsset="img_second_chance_heart.png" />
+
+        <ImageView
+            android:layout_width="@dimen/popup_heart_plus_badge_width"
+            android:layout_height="@dimen/popup_heart_plus_badge_height"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="52dp"
+            android:layout_marginTop="68dp"
+            app:spriteAsset="img_get_more_lives.png" />
+    </FrameLayout>
+</FrameLayout>

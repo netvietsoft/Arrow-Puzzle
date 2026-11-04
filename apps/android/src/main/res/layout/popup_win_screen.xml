@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: WinScreen + DoubleCoinsScreen (sharedassets2.assets) -->
+<!-- Gradient: @color/easykit_winscreen_background_top -> middle -> bottom -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/popup_win_screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/easykit_winscreen_background_top">
+
+    <!-- 24 Rotating Sunburst Rays (uipkg_img_ray_poly_texture@3x.png) -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:tint="@color/winscreen_ray_tint"
+        app:spriteAsset="uipkg_img_ray_poly_texture@3x.png" />
+
+    <!-- Double Coins x2 Hero Graphic (img_boost_coins.png + img_boost_rays.png) -->
+    <ImageView
+        android:id="@+id/win_boost_coins"
+        android:layout_width="142dp"
+        android:layout_height="101dp"
+        android:layout_centerHorizontal="true"
+        app:redesignSlotId="slot_win_double_coins"
+        app:spriteAsset="img_boost_coins.png" />
+
+    <!-- Secondary 3D White Button (img_dialog_secondary_button_body_full.png) -->
+    <ImageView
+        android:layout_width="@dimen/dialog_cta_btn_width"
+        android:layout_height="@dimen/dialog_cta_btn_height"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="32dp"
+        app:redesignSlotId="slot_btn_dialog_white"
+        app:spriteAsset="img_dialog_secondary_button_body_full.png"
+        app:nineSliceBorder="84,0,84,0" />
+</RelativeLayout>

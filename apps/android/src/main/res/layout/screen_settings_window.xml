@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: SettingsWindow (sharedassets1.assets) -->
+<!-- Switch Knob Shadow: uipkg_img_switch_knob_sh@3x.png | Icons: Alpha8 tinted @color/MainColor -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screen_settings_window"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/MainBackgroundColor"
+    android:orientation="vertical" />

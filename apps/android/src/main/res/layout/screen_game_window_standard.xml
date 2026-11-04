@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Unity Prefab: GameWindow_Standard + GameStatsBar (sharedassets1.assets) -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screen_game_window_standard"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/MainBackgroundColor">
+
+    <!-- Top Layered 9-Slice GameStatsBar -->
+    <FrameLayout
+        android:id="@+id/game_stats_bar"
+        android:layout_width="@dimen/game_stats_bar_width"
+        android:layout_height="@dimen/game_stats_bar_height"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        app:redesignSlotId="slot_info_bar_body">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tint="@color/info_bar_shadow_tint"
+            app:spriteAsset="Img_Info_Bar_Shadow.png"
+            app:nineSliceBorder="138,138,138,138" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tint="@color/info_bar_body_tint"
+            app:spriteAsset="img_info_bar_body.png"
+            app:nineSliceBorder="84,84,84,84" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tint="@color/info_bar_inner_shadow_tint"
+            app:spriteAsset="img_info_bar_inner_shadow.png"
+            app:nineSliceBorder="86,86,86,85" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tint="@color/info_bar_glow_tint"
+            app:spriteAsset="img_info_bar_glow.png"
+            app:nineSliceBorder="92,92,92,92" />
+    </FrameLayout>
+
+    <!-- Bottom 4 3D Circular Boosters: Hint, Eraser, MagicStick, Grid -->
+    <LinearLayout
+        android:id="@+id/game_boosters_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="20dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:redesignSlotId="slot_booster_btn_body">
+
+        <!-- Booster 1: Hint (img_booster_hint_light_theme.png) -->
+        <FrameLayout
+            android:layout_width="@dimen/booster_btn_width"
+            android:layout_height="@dimen/booster_btn_height"
+            android:layout_marginHorizontal="8dp">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:tint="@color/btn_booster_shadow_tint"
+                app:spriteAsset="Btn_Booster_Shadow.png" />
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:spriteAsset="btn_booster_full_light_theme.png" />
+            <ImageView
+                android:layout_width="@dimen/booster_icon_size"
+                android:layout_height="@dimen/booster_icon_size"
+                android:layout_gravity="center"
+                app:spriteAsset="img_booster_hint_light_theme.png" />
+        </FrameLayout>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Unity-Matched Theme for Arrow Puzzle Redesign -->
+    <style name="Theme.ArrowPuzzle.OriginalUnity" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/MainBackgroundColor</item>
+        <item name="android:statusBarColor">@color/HeaderColor</item>
+        <item name="android:navigationBarColor">@color/tab_bar_background</item>
+        <item name="android:colorPrimary">@color/MainColor</item>
+        <item name="android:textColorPrimary">@color/HeadlineColor</item>
+        <item name="android:textColorSecondary">@color/SubtitleColor</item>
+    </style>
+</resources>

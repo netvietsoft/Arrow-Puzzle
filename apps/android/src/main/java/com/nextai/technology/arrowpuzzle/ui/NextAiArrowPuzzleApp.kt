@@ -58,13 +58,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nextai.technology.arrowpuzzle.R
 import com.nextai.technology.arrowpuzzle.engine.AbMeshExperimentConfig
 import com.nextai.technology.arrowpuzzle.engine.ArrowBoardLevel
 import com.nextai.technology.arrowpuzzle.engine.ArrowSegmentEntity
@@ -99,7 +103,8 @@ fun OriginalSpriteImage(
     spriteFileName: String,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
-    contentScale: ContentScale = ContentScale.Fit
+    contentScale: ContentScale = ContentScale.Fit,
+    colorFilter: ColorFilter? = null
 ) {
     val bitmap = rememberOriginalSprite(spriteFileName)
     if (bitmap != null) {
@@ -107,8 +112,65 @@ fun OriginalSpriteImage(
             bitmap = bitmap,
             contentDescription = contentDescription ?: spriteFileName,
             modifier = modifier,
-            contentScale = contentScale
+            contentScale = contentScale,
+            colorFilter = colorFilter
         )
+    }
+}
+
+@Composable
+fun Unity3dSpriteButton(
+    label: String,
+    subLabel: String? = null,
+    variant: String = "blue",
+    height: Dp = 56.dp,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val bodySprite = when (variant) {
+        "green" -> "img_dialog_primary_button_body_full.png"
+        "green-store" -> "img_dialog_primary_button_body_full_storefront.png"
+        "white" -> "img_dialog_secondary_button_body_full.png"
+        else -> "btn_primary_full.png"
+    }
+    val shadowSprite = if (variant.startsWith("green")) "btn_primary_shadow_soft.png" else "uipkg_btn_shadow_50_pt@3x.png"
+    val textColor = if (variant == "white") colorResource(R.color.MainColor) else Color.White
+
+    Box(
+        modifier = modifier
+            .height(height)
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        OriginalSpriteImage(
+            spriteFileName = shadowSprite,
+            modifier = Modifier.fillMaxSize().offset(y = 3.dp),
+            contentScale = ContentScale.FillBounds
+        )
+        OriginalSpriteImage(
+            spriteFileName = bodySprite,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.FillBounds
+        )
+        Column(
+            modifier = Modifier.padding(bottom = 3.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = label,
+                color = textColor,
+                fontWeight = FontWeight.Black,
+                fontSize = 15.sp
+            )
+            if (subLabel != null) {
+                Text(
+                    text = subLabel,
+                    color = textColor.copy(alpha = 0.88f),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 10.5.sp
+                )
+            }
+        }
     }
 }
 
@@ -479,16 +541,22 @@ fun NextAiArrowPuzzleApp() {
         }
     }
 
+    val xmlMainBg = colorResource(R.color.MainBackgroundColor)
+    val xmlMainAccent = colorResource(R.color.MainColor)
+    val xmlHeadline = colorResource(R.color.HeadlineColor)
+    val xmlSubtitle = colorResource(R.color.SubtitleColor)
+    val xmlCardSurface = colorResource(R.color.SurfaceCardColor)
+
     val bgPrimary = if (!useOriginal1to1Ui) {
         Color(0xFF0B0F19)
     } else if (originalDarkTheme) {
-        Color(0xFF151924)
+        Color(0xFF10142A)
     } else {
-        Color(0xFFF4F5F8)
+        xmlMainBg
     }
-    val cardSurface = if (!useOriginal1to1Ui || originalDarkTheme) Color(0xFF1F2637) else Color.White
-    val textPrimary = if (!useOriginal1to1Ui || originalDarkTheme) Color.White else Color(0xFF161A24)
-    val textSecondary = if (!useOriginal1to1Ui || originalDarkTheme) Color(0xFF94A3B8) else Color(0xFF6B7280)
+    val cardSurface = if (!useOriginal1to1Ui || originalDarkTheme) Color(0xFF1B2140) else xmlCardSurface
+    val textPrimary = if (!useOriginal1to1Ui || originalDarkTheme) Color.White else xmlHeadline
+    val textSecondary = if (!useOriginal1to1Ui || originalDarkTheme) Color(0xFF8E97B4) else xmlSubtitle
 
     MaterialTheme {
         Scaffold(
@@ -648,39 +716,55 @@ fun NextAiArrowPuzzleApp() {
                                     contentAlignment = Alignment.Center
                                 ) {
                                     OriginalSpriteImage(
-                                        spriteFileName = "uipkg_icons_navbar_toolbar_icn_navbar_arrow_left_back@3x.png",
-                                        modifier = Modifier.size(22.dp)
+                                        spriteFileName = "uipkg_icn_back.png",
+                                        modifier = Modifier.size(22.dp),
+                                        colorFilter = ColorFilter.tint(xmlMainAccent)
                                     )
                                 }
                             }
-                            // CoinsWallet_Light with Animated Bounce
-                            Row(
+                            // CoinsWallet_Light with Real 9-Slice img_wallet_shadow.png + img_wallet_full.png
+                            Box(
                                 modifier = Modifier
                                     .scale(walletScale)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(cardSurface)
-                                    .border(1.dp, Color(0x1A000000), RoundedCornerShape(16.dp))
+                                    .width(115.dp)
+                                    .height(32.dp)
                                     .clickable {
                                         triggerSpineCoinFlyVfx(25)
-                                    }
-                                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                    },
+                                contentAlignment = Alignment.Center
                             ) {
                                 OriginalSpriteImage(
-                                    spriteFileName = "ing_Coin.png",
-                                    modifier = Modifier.size(20.dp)
-                                )
-                                Text(
-                                    text = "$coins",
-                                    color = textPrimary,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 13.sp
+                                    spriteFileName = "img_wallet_shadow.png",
+                                    modifier = Modifier.fillMaxSize().offset(y = 2.dp),
+                                    contentScale = ContentScale.FillBounds
                                 )
                                 OriginalSpriteImage(
-                                    spriteFileName = "img_wallet_add_coins.png",
-                                    modifier = Modifier.size(18.dp)
+                                    spriteFileName = "img_wallet_full.png",
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentScale = ContentScale.FillBounds
                                 )
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(horizontal = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    OriginalSpriteImage(
+                                        spriteFileName = "uipkg_icons_colored_colored_coin@3x.png",
+                                        modifier = Modifier.size(22.dp)
+                                    )
+                                    Text(
+                                        text = "$coins",
+                                        color = Color(0xFF0A2049),
+                                        fontWeight = FontWeight.Black,
+                                        fontSize = 13.sp
+                                    )
+                                    OriginalSpriteImage(
+                                        spriteFileName = "img_wallet_add_coins.png",
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
                             }
                         }
 
@@ -742,7 +826,8 @@ fun NextAiArrowPuzzleApp() {
                             ) {
                                 OriginalSpriteImage(
                                     spriteFileName = "uipkg_icons_navbar_toolbar_icn_navbar_settings@3x.png",
-                                    modifier = Modifier.size(22.dp)
+                                    modifier = Modifier.size(22.dp),
+                                    colorFilter = ColorFilter.tint(xmlMainAccent)
                                 )
                             }
                         }
@@ -872,58 +957,36 @@ fun NextAiArrowPuzzleApp() {
                                         }
                                     }
 
-                                    // ButtonsArea (Continue Game + New Game)
+                                    // ButtonsArea (3D Beveled Unity Sprites: btn_primary_full.png + img_dialog_secondary_button_body_full.png)
                                     Column(
                                         modifier = Modifier
-                                            .width(295.dp)
+                                            .width(265.dp)
                                             .padding(bottom = 14.dp),
                                         verticalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
-                                        Button(
+                                        Unity3dSpriteButton(
+                                            label = "Level $currentLevelNumber",
+                                            subLabel = "Tap to Play",
+                                            variant = "blue",
+                                            height = 60.dp,
+                                            modifier = Modifier.fillMaxWidth(),
                                             onClick = {
                                                 soundManager.play("button_click")
                                                 inGameplayScreen = true
-                                            },
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .height(52.dp),
-                                            shape = RoundedCornerShape(14.dp),
-                                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3568FF))
-                                        ) {
-                                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                                Text(
-                                                    text = "Continue Game",
-                                                    color = Color.White,
-                                                    fontWeight = FontWeight.ExtraBold,
-                                                    fontSize = 15.sp
-                                                )
-                                                Text(
-                                                    text = "Level $currentLevelNumber",
-                                                    color = Color(0xFFE0E7FF),
-                                                    fontSize = 11.sp
-                                                )
                                             }
-                                        }
+                                        )
 
-                                        Button(
+                                        Unity3dSpriteButton(
+                                            label = "New Game",
+                                            variant = "white",
+                                            height = 50.dp,
+                                            modifier = Modifier.fillMaxWidth(),
                                             onClick = {
                                                 soundManager.play("button_click")
                                                 startNewLevel(currentLevelNumber)
                                                 inGameplayScreen = true
-                                            },
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .height(50.dp),
-                                            shape = RoundedCornerShape(14.dp),
-                                            colors = ButtonDefaults.buttonColors(containerColor = cardSurface)
-                                        ) {
-                                            Text(
-                                                text = "New Game",
-                                                color = Color(0xFF3568FF),
-                                                fontWeight = FontWeight.ExtraBold,
-                                                fontSize = 15.sp
-                                            )
-                                        }
+                                            }
+                                        )
                                     }
                                 }
                             } else {
@@ -1601,46 +1664,34 @@ fun NextAiArrowPuzzleApp() {
                                 fontWeight = FontWeight.Black,
                                 fontSize = 21.sp
                             )
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                OriginalSpriteImage(
-                                    spriteFileName = "spine_coin_01.png",
-                                    modifier = Modifier
-                                        .size(34.dp)
-                                        .scale(heartPulseScale)
-                                )
-                                Text(
-                                    text = "+25 Coins",
-                                    color = Color(0xFFF59E0B),
-                                    fontWeight = FontWeight.Black,
-                                    fontSize = 18.sp
-                                )
-                            }
-                            Button(
+                            OriginalSpriteImage(
+                                spriteFileName = "img_boost_coins.png",
+                                modifier = Modifier
+                                    .width(136.dp)
+                                    .height(96.dp)
+                                    .scale(heartPulseScale)
+                            )
+                            Unity3dSpriteButton(
+                                label = "Claim x2 Coins (+50)",
+                                variant = "green-store",
+                                height = 52.dp,
+                                modifier = Modifier.fillMaxWidth(),
                                 onClick = {
                                     triggerSpineCoinFlyVfx(25)
                                     startNewLevel(currentLevelNumber + 1)
-                                },
-                                modifier = Modifier.fillMaxWidth().height(48.dp),
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
-                            ) {
-                                Text("Claim x2 Coins (+50)", color = Color.White, fontWeight = FontWeight.ExtraBold)
-                            }
-                            Button(
-                                onClick = { startNewLevel(currentLevelNumber + 1) },
-                                modifier = Modifier.fillMaxWidth().height(48.dp),
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3568FF))
-                            ) {
-                                Text("Next Level ${currentLevelNumber + 1}", color = Color.White, fontWeight = FontWeight.ExtraBold)
-                            }
+                                }
+                            )
+                            Unity3dSpriteButton(
+                                label = "Next Level ${currentLevelNumber + 1}",
+                                variant = "white",
+                                height = 50.dp,
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = { startNewLevel(currentLevelNumber + 1) }
+                            )
                         }
                     }
                 } else if (activeTab == 0 && inGameplayScreen && hearts == 0) {
-                    // Original SecondChancePopup
+                    // Original SecondChancePopup (img_get_booster_body_full.png + img_second_chance_heart.png + img_get_more_lives.png)
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -1648,50 +1699,70 @@ fun NextAiArrowPuzzleApp() {
                             .padding(22.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Column(
+                        Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(24.dp))
-                                .background(cardSurface)
-                                .padding(20.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                                .height(390.dp)
+                                .clip(RoundedCornerShape(28.dp)),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "Out of Lives!",
-                                color = Color(0xFFEF4444),
-                                fontWeight = FontWeight.Black,
-                                fontSize = 21.sp
+                            OriginalSpriteImage(
+                                spriteFileName = "img_get_booster_body_full.png",
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = ContentScale.FillBounds
                             )
                             OriginalSpriteImage(
-                                spriteFileName = "uipkg_img_out_of_lives_heart@3x.png",
+                                spriteFileName = "img_get_booster_ray.png",
                                 modifier = Modifier
-                                    .size(104.dp)
-                                    .scale(heartPulseScale)
+                                    .size(220.dp)
+                                    .rotate(raysRotation)
                             )
-                            Text(
-                                text = "Refill your hearts to keep your Win Streak alive and continue playing!",
-                                color = textSecondary,
-                                fontSize = 13.sp
-                            )
-                            Button(
-                                onClick = {
-                                    hearts = maxHearts
-                                    soundManager.play("win")
-                                },
-                                modifier = Modifier.fillMaxWidth().height(48.dp),
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3568FF))
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(20.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text("Continue • Refill 3 Hearts", color = Color.White, fontWeight = FontWeight.ExtraBold)
-                            }
-                            Button(
-                                onClick = { startNewLevel(currentLevelNumber) },
-                                modifier = Modifier.fillMaxWidth().height(46.dp),
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE5E7EB))
-                            ) {
-                                Text("Restart Level", color = Color(0xFF161A24), fontWeight = FontWeight.Bold)
+                                Text(
+                                    text = "Out of Lives!",
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Black,
+                                    fontSize = 22.sp
+                                )
+                                Box(contentAlignment = Alignment.Center) {
+                                    OriginalSpriteImage(
+                                        spriteFileName = "img_second_chance_heart.png",
+                                        modifier = Modifier
+                                            .size(126.dp)
+                                            .scale(heartPulseScale)
+                                    )
+                                    OriginalSpriteImage(
+                                        spriteFileName = "img_get_more_lives.png",
+                                        modifier = Modifier
+                                            .size(54.dp)
+                                            .offset(x = 36.dp, y = (-26).dp)
+                                    )
+                                }
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Unity3dSpriteButton(
+                                        label = "Refill +3 Hearts • 150",
+                                        variant = "green",
+                                        height = 52.dp,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        onClick = {
+                                            hearts = maxHearts
+                                            soundManager.play("win")
+                                        }
+                                    )
+                                    Unity3dSpriteButton(
+                                        label = "Restart Level",
+                                        variant = "white",
+                                        height = 48.dp,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        onClick = { startNewLevel(currentLevelNumber) }
+                                    )
+                                }
                             }
                         }
                     }
@@ -1770,35 +1841,39 @@ private fun OriginalBoosterButton(
 ) {
     Box(
         modifier = modifier
-            .height(62.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(cardSurface)
-            .border(
-                width = if (isActive) 2.dp else 1.dp,
-                color = if (isActive) Color(0xFF3568FF) else Color(0x1A000000),
-                shape = RoundedCornerShape(16.dp)
-            )
-            .clickable { onClick() }
-            .padding(6.dp),
+            .height(66.dp)
+            .scale(if (isActive) 1.07f else 1f)
+            .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
         OriginalSpriteImage(
+            spriteFileName = "Btn_Booster_Shadow.png",
+            modifier = Modifier.size(66.dp).offset(y = 3.dp)
+        )
+        OriginalSpriteImage(
+            spriteFileName = "btn_booster_full_light_theme.png",
+            modifier = Modifier.size(64.dp)
+        )
+        OriginalSpriteImage(
             spriteFileName = spriteName,
-            modifier = Modifier.size(38.dp)
+            modifier = Modifier.size(34.dp).offset(y = (-2).dp)
         )
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .clip(CircleShape)
-                .background(Color(0xFF3568FF))
-                .padding(horizontal = 6.dp, vertical = 2.dp),
+                .size(26.dp),
             contentAlignment = Alignment.Center
         ) {
+            OriginalSpriteImage(
+                spriteFileName = "img_add_boosters_badge_body_full.png",
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.FillBounds
+            )
             Text(
                 text = badgeText,
                 color = Color.White,
                 fontSize = 10.sp,
-                fontWeight = FontWeight.ExtraBold
+                fontWeight = FontWeight.Black
             )
         }
     }
