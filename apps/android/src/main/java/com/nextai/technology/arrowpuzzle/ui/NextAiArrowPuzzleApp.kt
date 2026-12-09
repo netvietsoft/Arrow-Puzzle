@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -566,6 +567,7 @@ fun NextAiArrowPuzzleApp() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(Color(0xFF0F172A))
+                        .statusBarsPadding()
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
@@ -928,7 +930,7 @@ fun NextAiArrowPuzzleApp() {
                                                     .clip(RoundedCornerShape(24.dp))
                                             )
                                             Text(
-                                                text = "Arrow Puzzle",
+                                                text = "Arrow Puzzlee",
                                                 color = textPrimary,
                                                 fontSize = 28.sp,
                                                 fontWeight = FontWeight.Black

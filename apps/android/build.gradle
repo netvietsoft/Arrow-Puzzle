@@ -103,7 +103,7 @@ configurations.all {
         force 'org.jetbrains.kotlin:kotlin-stdlib-common:1.9.24'
         force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.20'
         force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.20'
-        force 'com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava'
+        force 'com.google.guava:listenablefuture:1.0'
     }
 }
 
@@ -122,5 +122,6 @@ dependencies {
     // Official Google Play Billing Library v9.1.0 (Latest Release)
     implementation 'com.android.billingclient:billing:9.1.0'
     implementation 'com.android.billingclient:billing-ktx:9.1.0'
+    implementation 'com.google.guava:listenablefuture:1.0'
     testImplementation 'junit:junit:4.13.2'
 }
